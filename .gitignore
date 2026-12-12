@@ -8,4 +8,4 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-paper_1b/main.pdf
+paper/main.pdf

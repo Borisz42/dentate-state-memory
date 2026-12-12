@@ -1,5 +1,7 @@
 # Computed State, Presentation, or Task Modules? Decomposing a State Memory's Gain for Small Language Models
 
+**Paper (PDF):** [`paper/Borbely-2026-Computed-State-Presentation-or-Task-Modules.pdf`](paper/Borbely-2026-Computed-State-Presentation-or-Task-Modules.pdf)
+
 This is the reproducibility release for the paper. It contains the subset of the Dentate research codebase that the
 paper needs, together with the run records behind every reported number, table and figure. The full Dentate
 codebase is not public. [`MANIFEST.md`](MANIFEST.md) lists every file here and the path it has in that codebase.
@@ -183,6 +185,7 @@ The test and development question ids are in `data/splits/`. These files hold id
 
 ```
 paper/                 paper source, generated tables (p9_*.tex), figures, post-hoc analysis outputs
+                       (rendered paper: paper/Borbely-2026-Computed-State-Presentation-or-Task-Modules.pdf)
 output/v9_runs/        run records: the report JSONs the claims are anchored to, and paper_claims.json
 output/v8_runs/        one earlier record the paper cites (RA1b slice)
 output/v7_runs/        final run configs of the EXP-74 fixed-id runs
