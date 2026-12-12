@@ -4,7 +4,11 @@ This is the reproducibility release for the paper. It contains the subset of the
 paper needs, together with the run records behind every reported number, table and figure. The full Dentate
 codebase is not public. [`MANIFEST.md`](MANIFEST.md) lists every file here and the path it has in that codebase.
 
-The memory system is called Dentate in the code. The paper's arms are:
+The memory system is called Dentate in the code. The name comes from the dentate gyrus, a region of the hippocampal
+formation in the brain's temporal lobe that helps process incoming information for memory formation, pattern
+separation and mood regulation.
+
+The paper's arms are:
 
 - **Dentate**: a typed store with interval closure, a state view and derived task modules.
 - **Render-matched**: the same store, with interval closure off before retrieval and rendering.
