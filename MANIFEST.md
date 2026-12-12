@@ -14,6 +14,7 @@ Every file in this repository and the path it has in the private Dentate develop
 | `requirements.txt` | dependencies for this subset |
 | `.gitignore` | Python caches, LaTeX build files |
 | `.gitattributes` | no line-ending conversion (the claims file stores each record's sha256) |
+| `.github/workflows/verify-claims.yml` | GitHub Actions workflow running the stdlib Level 1 verification checks |
 | `scripts/paper/check_claims_export.py` | rebuilds paper_claims.json from the records and compares (ignores the post-hoc raw.p1b_* blocks) |
 
 ## Changed on copy
@@ -196,10 +197,11 @@ Every file in this repository and the path it has in the private Dentate develop
 | `config/plan08_final.json` | `config/plan08_final.json` |
 | `config/plan09_final.json` | `config/plan09_final.json` |
 
-## Run config (EXP-74 fixed-id runs) (3)
+## Run config (EXP-36 tuned retrieval & EXP-74 fixed-id runs) (4)
 
 | File | Source path |
 | :-- | :-- |
+| `output/v7_runs/EXP-36/dense_hybrid_tuning.json` | `output/v7_runs/EXP-36/dense_hybrid_tuning.json` |
 | `output/v7_runs/EXP-74/final_fixid.json` | `output/v7_runs/EXP-74/final_fixid.json` |
 | `output/v7_runs/EXP-74/plan08_final_fixid.json` | `output/v7_runs/EXP-74/plan08_final_fixid.json` |
 | `output/v7_runs/EXP-74/plan09_final_fixid.json` | `output/v7_runs/EXP-74/plan09_final_fixid.json` |

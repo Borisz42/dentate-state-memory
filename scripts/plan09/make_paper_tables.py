@@ -115,7 +115,7 @@ def t_audit(c: dict) -> str:
         p = a["e_v1"]["dentate"]["pooled"]
         body.append(f"{name} & {p['n']} & {p['n_certified']} & {pct(p['coverage'])}\\% & {pct(p['certified_precision'])}\\% & "
                     f"{pct(p['accuracy'])}\\% & {a['e_n2']['dentate']['soundness_violations']} \\\\")
-    cap = ("The audit on test (LongMemEval rows excluded: their answers are judged). Cert.: certified answers; cov.: "
+    cap = ("The audit on test (LongMemEval\\_S rows excluded: their answers are judged). Cert.: certified answers; cov.: "
            "share of answers certified; cert.\\ prec.: share of certified answers that are correct; acc.: accuracy of "
            "the arm; viol.: certificates that do not hold in the store at $t_q$.")
     return wrap(body, cap, "tab:audit", "lrrrrrr", size="\\scriptsize", pos="!ht")
@@ -193,8 +193,11 @@ def t_ledger() -> str:
         rule = e["rule"].replace("-", "--")  # rule ids typeset with an en dash (lab identifiers, supplement only)
         body.append(f"{rule} & {e['class'].replace('_', ' ')} & {why} \\\\")
     cap = ("Pre-registered predictions (one per rule, committed before any test or calibration number of this study) and "
-           "their outcome. Process and budget rules are not counted. Numbers in the rightmost column record the pre-fix "
-           "values when each rule was closed; every outcome class (held, partly, missed) is unchanged on the rebuilt stores.")
+           "their outcome. Full rule specifications are in \\texttt{plans/plan09/rules.md} of the code release "
+           "(prefixes: P primary, R reader scaling, O/L ontology and store gates, V/N audit and invariance, S controls "
+           "and sensitivity, A ablations and diagnostics). Process and budget rules are not counted. Numbers in the "
+           "rightmost column record the pre-fix values when each rule was closed; every outcome class (held, partly, "
+           "missed) is unchanged on the rebuilt stores.")
     return wrap(body, cap, "tab:ledger", "llp{12.0cm}", star=True, size="\\scriptsize")
 
 
@@ -225,7 +228,9 @@ def t_allowlist() -> str:
     body.append("all & " + " & ".join(str(sum(1 for e in entries if e["kind"] == k)) for k in kinds) + f" & {len(entries)} \\\\")
     cap = ("Audited English-language literals in the method path (word lists, regular expressions, string comparisons, "
            "affixes), per source file. A lint fails on any literal not in this list, so no new language rule enters "
-           "the method; the method is English-only.")
+           "the method; the method is English-only. Module files map to Table~\\ref{tab:modules} as follows: "
+           "\\texttt{time\\_scope.py} (time-scoped state), \\texttt{p8c.py} (deduction), \\texttt{p8k.py} (precedence "
+           "sentence), and \\texttt{p8m4.py} (list answer).")
     return wrap(body, cap, "tab:allowlist", "l" + "r" * (len(kinds) + 1), star=True, size="\\scriptsize")
 
 

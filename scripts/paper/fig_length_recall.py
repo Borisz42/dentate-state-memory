@@ -1,4 +1,4 @@
-"""Paper 1b Figure 4: 2-panel length stability (dev 8K..128K) and retrieval recall vs accuracy (test n=100).
+"""Paper Figure 3: 2-panel length stability (dev 8K..128K) and retrieval recall vs accuracy (test n=100).
 
 Reads ``paper/length_recall.json`` (written by ``scripts/paper/paper1b_diagnostics.py``) and writes
 ``paper/figures/fig_length_recall.pdf`` (and ``.png``).
@@ -26,7 +26,7 @@ plt.rcParams.update({
     "axes.linewidth": 0.6,
 })
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.3, 1.54), gridspec_kw={"width_ratios": [1.05, 1.15]})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.3, 1.66), gridspec_kw={"width_ratios": [1.05, 1.15]})
 
 # Panel (a): Dev BABILong accuracy across context lengths 8K..128K
 lengths = DATA["lengths"]
@@ -45,14 +45,25 @@ for key, label, color, ls, marker, lw in SERIES:
 ax1.set_xticks(x_len, [L.upper() for L in lengths])
 ax1.set_xlabel("Context length (tokens)")
 ax1.set_ylabel("Accuracy (%)")
-ax1.set_ylim(0, 108)
-ax1.set_title("(a) Dev BABILong accuracy vs. length", fontsize=7.5, pad=4)
+ax1.set_ylim(0, 105)
+ax1.set_yticks([0, 25, 50, 75, 100])
+ax1.set_title("(a) Dev BABILong accuracy vs. length", fontsize=7.5, pad=17)
 ax1.yaxis.grid(True, color="#e6e6e6", linewidth=0.5)
 ax1.set_axisbelow(True)
 for s in ("top", "right"):
     ax1.spines[s].set_visible(False)
 ax1.tick_params(length=2, width=0.5)
-ax1.legend(ncol=2, fontsize=5.2, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.03), handlelength=1.5, columnspacing=0.6, borderpad=0.1)
+ax1.legend(
+    ncol=3,
+    fontsize=5.0,
+    frameon=False,
+    loc="lower center",
+    bbox_to_anchor=(0.5, 1.00),
+    handlelength=1.35,
+    columnspacing=0.55,
+    handletextpad=0.35,
+    borderpad=0.02,
+)
 
 # Panel (b): Test BABILong (n=100) gold recall vs exact-match accuracy
 ARMS = [
@@ -87,16 +98,27 @@ for j, (mkey, mlabel, color) in enumerate(METRICS):
 
 ax2.set_xticks(range(len(ARMS)), [lbl for _, lbl in ARMS], fontsize=6.2)
 ax2.set_ylabel("Percent (%)")
-ax2.set_ylim(0, 114)
-ax2.set_title("(b) Test BABILong: retrieval recall vs. accuracy", fontsize=7.5, pad=4)
+ax2.set_ylim(0, 108)
+ax2.set_yticks([0, 25, 50, 75, 100])
+ax2.set_title("(b) Test BABILong: retrieval recall vs. accuracy", fontsize=7.5, pad=17)
 ax2.yaxis.grid(True, color="#e6e6e6", linewidth=0.5)
 ax2.set_axisbelow(True)
 for s in ("top", "right"):
     ax2.spines[s].set_visible(False)
 ax2.tick_params(length=0)
-ax2.legend(ncol=3, fontsize=5.3, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.02), handlelength=1.1, columnspacing=0.7)
+ax2.legend(
+    ncol=3,
+    fontsize=5.2,
+    frameon=False,
+    loc="lower center",
+    bbox_to_anchor=(0.5, 1.02),
+    handlelength=1.1,
+    columnspacing=0.65,
+    handletextpad=0.35,
+    borderpad=0.02,
+)
 
-fig.tight_layout(pad=0.35, w_pad=1.0)
+fig.tight_layout(pad=0.18, w_pad=0.85)
 out = ROOT / "paper" / "figures" / "fig_length_recall.pdf"
 out.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out)

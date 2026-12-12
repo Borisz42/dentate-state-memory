@@ -1,7 +1,6 @@
 # Fidelity note: date-recency Hybrid (`date_recency_hybrid`; plan09 S.9c, added 2026-11-22)
 
-Status: written in plan09 step 1.12 before any dev run (step 3.8). The arm does not exist in code yet. Needs the S.1
-timestamps (step 3.1 must have landed).
+Status: written in plan09 step 1.12 before any dev run (step 3.8); implemented as `DateRecencyHybridArm` (`src/evaluation/literature_baselines.py`) and `src/retrieval/date_recency.py` (with S.1 timestamps).
 
 ## Source and commit
 

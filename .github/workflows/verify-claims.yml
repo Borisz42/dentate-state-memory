@@ -1,0 +1,20 @@
+name: Level 1 Reproducibility Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify paper claims against run records
+        run: python scripts/verify_claims_plan09.py --main paper/main.tex
+      - name: Check generated LaTeX tables
+        run: python scripts/plan09/make_paper_tables.py --out-dir paper/tables --check
+      - name: Check claims export from run records
+        run: python scripts/paper/check_claims_export.py

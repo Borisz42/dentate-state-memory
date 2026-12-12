@@ -1,6 +1,6 @@
 # Fidelity note: supersession filter (`supersession_filter`; plan09 S.9a)
 
-Status: written in plan09 step 1.12 before any dev run (step 3.8). The arm does not exist in code yet.
+Status: written in plan09 step 1.12 before any dev run (step 3.8); implemented as `SupersessionFilterArm` in `src/evaluation/literature_baselines.py`.
 
 ## Source and commit
 

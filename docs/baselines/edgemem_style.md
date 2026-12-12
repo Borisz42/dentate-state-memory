@@ -1,6 +1,6 @@
 # Fidelity note: EdgeMem-style memory (`edgemem_style`; plan09 S.9b)
 
-Status: written in plan09 step 1.12 before any dev run (step 3.8). The arm does not exist in code yet.
+Status: written in plan09 step 1.12 before any dev run (step 3.8); implemented as `EdgeMemStyleArm` (`src/evaluation/literature_baselines.py`) and `src/retrieval/edgemem_style.py`.
 
 ## Source and commit
 
