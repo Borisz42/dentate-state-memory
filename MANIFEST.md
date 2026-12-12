@@ -68,6 +68,8 @@ Every file in this repository and the path it has in the private Dentate develop
 | `paper/acl_natbib.bst` | `paper_1b/acl_natbib.bst` |
 | `paper/citation_check.md` | `paper_1b/citation_check.md` |
 | `paper/main.tex` | `paper_1b/main.tex` |
+| `paper/main_review.tex` | `paper_1b/main_review.tex` |
+| `paper/Computed-State-Presentation-or-Task-Modules-review-copy.pdf` | `paper_1b/main_review.pdf` (built) |
 | `paper/references.bib` | `paper_1b/references.bib` |
 
 ## Paper figure (5)

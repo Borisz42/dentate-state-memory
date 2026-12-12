@@ -9,3 +9,4 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 paper/main.pdf
+paper/main_review.pdf

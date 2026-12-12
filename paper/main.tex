@@ -1,5 +1,10 @@
 \documentclass[11pt]{article}
-\usepackage[preprint]{acl}
+% Review copy (line numbers, author shown, draft note): build main_review.tex, which defines \reviewcopy.
+\ifdefined\reviewcopy
+  \usepackage[review]{acl}\csname acl@anonymizefalse\endcsname
+\else
+  \usepackage[preprint]{acl}
+\fi
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage[T1]{fontenc}
@@ -24,7 +29,7 @@
 
 
 \title{Computed State, Presentation, or Task Modules? Decomposing a State Memory's Gain for Small Language Models}
-\author{D\'avid Borb\'ely \\ Independent researcher}
+\author{D\'avid Borb\'ely \\ Independent researcher\ifdefined\reviewcopy \\ \normalfont\itshape \reviewcopy\fi}
 
 \begin{document}
 
