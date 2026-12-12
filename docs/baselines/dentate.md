@@ -1,0 +1,4 @@
+# Fidelity note: Dentate (`dentate`; the proposed system)
+
+- **Source and commit:** the project's own method (store v9, Stream 1, Stream 2 retrieval, critics, repair loop); no external system, nothing is named after another system. Code: `DentateV7Arm` (`src/evaluation/literature_baselines.py`) and `DentateV7Engine` (`src/pipeline/dentate_engine.py`); the frozen configuration hash is recorded in plan09 step 4.1.
+- **Classified changes:** none against an external reference. Its controls carry their own notes: `dentate_minus_s1.md`, `dentate_hybrid_r.md`, `esr_render_matched.md`; the A.4 fired-row ablations and A.6 token-matched arms are described in `dense_rag.md` / `hybrid_rag.md` and the plan. Shared protocol for every arm: Reader, R2 contract, B = 4096 packing, judge (budget-matching); local serving (hardware / platform).

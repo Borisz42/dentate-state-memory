@@ -1,0 +1,66 @@
+{
+ "rule": "E-R0",
+ "inputs_hash": "86baade0a01c8c2b517277dcfd1ef76784d76482214d17a552aeddebb0c9f846",
+ "config_hash_fields": {},
+ "verdict": "PASS",
+ "clauses": {
+  "i_thinking_off_and_r2_parse_ge_99pct": {
+   "value": {
+    "no_reasoning_content": true,
+    "r2_parse_rate": 1.0
+   },
+   "threshold": 0.99,
+   "pass": true
+  },
+  "ii_cross_disagreement_le_within_plus_5pp": {
+   "value": 0.04081632653061224,
+   "threshold": 0.05,
+   "pass": true,
+   "within": 0.0
+  },
+  "ii_accuracy_diff_ci_inside_run_to_run_plus_3pp": {
+   "value": {
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "mean": 0.0
+   },
+   "threshold": 0.03,
+   "pass": true
+  },
+  "iii_longest_prompt_served_ge_1_slot": {
+   "value": {
+    "served_without_truncation": true,
+    "slots": 1,
+    "per_slot_context": 196608,
+    "prompt_tokens_served": 111070,
+    "prompt_tokens_reference": 111054,
+    "reference": "llama-server /tokenize",
+    "required_context_tokens": 111242,
+    "largest_slot_count_fitting_long_ctx": 1,
+    "finish_reason": "stop",
+    "error": null
+   },
+   "threshold": ">= 1 slot, no truncation",
+   "pass": true
+  },
+  "iv_median_s_per_question_le_lfm3": {
+   "value": 1.7439535999728832,
+   "threshold": 1.7800460999715142,
+   "pass": true
+  }
+ },
+ "details": {
+  "decision": "R_dev = Qwen3.5-2B",
+  "mtp": {
+   "within": 0.0,
+   "cross": 0.04081632653061224,
+   "run_to_run_acc_diff": 0.0,
+   "acc_diff_ci": {
+    "n": 49,
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+   }
+  }
+ }
+}

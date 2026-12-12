@@ -1,0 +1,11 @@
+{
+ "directional_with_outcome": 27,
+ "held": 2,
+ "missed": 15,
+ "not_tested": 4,
+ "partly": 10,
+ "process_rules_not_counted": 14,
+ "total": 32,
+ "undirected": 1,
+ "with_outcome": 28
+}

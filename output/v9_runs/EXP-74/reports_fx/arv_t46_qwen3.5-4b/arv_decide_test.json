@@ -1,0 +1,410 @@
+{
+ "split": "test",
+ "mode": "report-only (G16)",
+ "verdict_label": "report-only (G16)",
+ "v2b_nli_adopted": false,
+ "ids_path": "data\\splits\\plan08_main_ids_lfm3.json",
+ "run_tag_prefix": "t46_qwen3.5-4b_",
+ "lme_scoring": "judge",
+ "arms": [
+  "dentate"
+ ],
+ "arm_runs": {
+  "dentate": {
+   "syn": "run_20261130_200510_t46_qwen3.5-4b_syn_dentate",
+   "ctl": "run_20261130_231336_t46_qwen3.5-4b_ctl_dentate",
+   "lme": "run_20261201_005753_t46_qwen3.5-4b_lme_dentate"
+  }
+ },
+ "skipped_arms": {},
+ "e_v1": {
+  "dentate": {
+   "pooled": {
+    "n": 640,
+    "accuracy": 0.7125,
+    "counts": {
+     "CERTIFIED": 16,
+     "CONTRADICTED": 46,
+     "UNSUPPORTED": 576,
+     "UNVERIFIABLE": 2
+    },
+    "n_certified": 16,
+    "certified_precision": 0.875,
+    "coverage": 0.025,
+    "n_contradicted": 46,
+    "contradicted_precision": 0.4782608695652174,
+    "contradicted_recall": 0.11956521739130435,
+    "certified_wrong": 2,
+    "false_contradictions": 24,
+    "false_contradiction_rate": 0.05263157894736842
+   },
+   "risk_coverage": {
+    "accuracy_full_coverage": 0.7125,
+    "accuracy_certified_only": 0.875,
+    "coverage": 0.025
+   },
+   "per_suite": {
+    "2wikimultihopqa_corpus": {
+     "n": 100,
+     "accuracy": 0.47,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 6,
+      "UNSUPPORTED": 93,
+      "UNVERIFIABLE": 1
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 6,
+     "contradicted_precision": 0.8333333333333334,
+     "contradicted_recall": 0.09433962264150944,
+     "certified_wrong": 0,
+     "false_contradictions": 1,
+     "false_contradiction_rate": 0.02127659574468085
+    },
+    "babilong_qa1": {
+     "n": 20,
+     "accuracy": 1.0,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 1,
+      "UNSUPPORTED": 19,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 1,
+     "contradicted_precision": 0.0,
+     "contradicted_recall": null,
+     "certified_wrong": 0,
+     "false_contradictions": 1,
+     "false_contradiction_rate": 0.05
+    },
+    "babilong_qa15": {
+     "n": 20,
+     "accuracy": 1.0,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 0,
+      "UNSUPPORTED": 20,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 0,
+     "contradicted_precision": null,
+     "contradicted_recall": null,
+     "certified_wrong": 0,
+     "false_contradictions": 0,
+     "false_contradiction_rate": 0.0
+    },
+    "babilong_qa16": {
+     "n": 20,
+     "accuracy": 1.0,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 0,
+      "UNSUPPORTED": 20,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 0,
+     "contradicted_precision": null,
+     "contradicted_recall": null,
+     "certified_wrong": 0,
+     "false_contradictions": 0,
+     "false_contradiction_rate": 0.0
+    },
+    "babilong_qa2": {
+     "n": 20,
+     "accuracy": 0.9,
+     "counts": {
+      "CERTIFIED": 11,
+      "CONTRADICTED": 2,
+      "UNSUPPORTED": 7,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 11,
+     "certified_precision": 1.0,
+     "coverage": 0.55,
+     "n_contradicted": 2,
+     "contradicted_precision": 1.0,
+     "contradicted_recall": 1.0,
+     "certified_wrong": 0,
+     "false_contradictions": 0,
+     "false_contradiction_rate": 0.0
+    },
+    "babilong_qa3": {
+     "n": 20,
+     "accuracy": 0.8,
+     "counts": {
+      "CERTIFIED": 1,
+      "CONTRADICTED": 18,
+      "UNSUPPORTED": 1,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 1,
+     "certified_precision": 0.0,
+     "coverage": 0.05,
+     "n_contradicted": 18,
+     "contradicted_precision": 0.1111111111111111,
+     "contradicted_recall": 0.5,
+     "certified_wrong": 1,
+     "false_contradictions": 16,
+     "false_contradiction_rate": 1.0
+    },
+    "hotpotqa_corpus": {
+     "n": 100,
+     "accuracy": 0.53,
+     "counts": {
+      "CERTIFIED": 4,
+      "CONTRADICTED": 6,
+      "UNSUPPORTED": 90,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 4,
+     "certified_precision": 0.75,
+     "coverage": 0.04,
+     "n_contradicted": 6,
+     "contradicted_precision": 0.3333333333333333,
+     "contradicted_recall": 0.0425531914893617,
+     "certified_wrong": 1,
+     "false_contradictions": 4,
+     "false_contradiction_rate": 0.07547169811320754
+    },
+    "musique_corpus": {
+     "n": 100,
+     "accuracy": 0.23,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 13,
+      "UNSUPPORTED": 86,
+      "UNVERIFIABLE": 1
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 13,
+     "contradicted_precision": 0.8461538461538461,
+     "contradicted_recall": 0.14285714285714285,
+     "certified_wrong": 0,
+     "false_contradictions": 2,
+     "false_contradiction_rate": 0.08695652173913043
+    },
+    "ruler_niah_multikey_3": {
+     "n": 120,
+     "accuracy": 1.0,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 0,
+      "UNSUPPORTED": 120,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 0,
+     "contradicted_precision": null,
+     "contradicted_recall": null,
+     "certified_wrong": 0,
+     "false_contradictions": 0,
+     "false_contradiction_rate": 0.0
+    },
+    "ruler_vt": {
+     "n": 120,
+     "accuracy": 0.9916666666666667,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 0,
+      "UNSUPPORTED": 120,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": 0.0,
+     "n_contradicted": 0,
+     "contradicted_precision": null,
+     "contradicted_recall": 0.0,
+     "certified_wrong": 0,
+     "false_contradictions": 0,
+     "false_contradiction_rate": 0.0
+    }
+   },
+   "state_natural_units": {
+    "state_natural": {
+     "n": 0,
+     "accuracy": null,
+     "counts": {
+      "CERTIFIED": 0,
+      "CONTRADICTED": 0,
+      "UNSUPPORTED": 0,
+      "UNVERIFIABLE": 0
+     },
+     "n_certified": 0,
+     "certified_precision": null,
+     "coverage": null,
+     "n_contradicted": 0,
+     "contradicted_precision": null,
+     "contradicted_recall": null,
+     "certified_wrong": 0,
+     "false_contradictions": 0,
+     "false_contradiction_rate": null
+    }
+   },
+   "checks": {
+    "pooled_certified_precision_ge_0.95": false,
+    "state_natural_units_ge_0.90_where_ge20_certified": {
+     "state_natural": null
+    },
+    "pooled_coverage_ge_0.40": false,
+    "contradicted_precision_ge_0.80": false
+   },
+   "all_checks_pass": false
+  }
+ },
+ "e_n2": {
+  "dentate": {
+   "n_certified": 16,
+   "soundness_violations": 0,
+   "soundness_violation_rows": [],
+   "soundness_checked": 16,
+   "per_suite": {
+    "babilong_qa2": {
+     "n": 11,
+     "necessity": 0.45454545454545453,
+     "n_necessity": 11,
+     "sufficiency": 0.09090909090909091,
+     "n_sufficiency": 11
+    },
+    "babilong_qa3": {
+     "n": 1,
+     "necessity": 1.0,
+     "n_necessity": 1,
+     "sufficiency": 1.0,
+     "n_sufficiency": 1
+    },
+    "hotpotqa_corpus": {
+     "n": 4,
+     "necessity": 0.5,
+     "n_necessity": 4,
+     "sufficiency": 1.0,
+     "n_sufficiency": 4
+    }
+   },
+   "pooled": {
+    "n": 16,
+    "necessity": 0.5,
+    "n_necessity": 16,
+    "sufficiency": 0.375,
+    "n_sufficiency": 16
+   },
+   "certified_correct": {
+    "n": 14,
+    "necessity": 0.42857142857142855,
+    "n_necessity": 14,
+    "sufficiency": 0.2857142857142857,
+    "n_sufficiency": 14
+   },
+   "certified_wrong": {
+    "n": 2,
+    "necessity": 1.0,
+    "n_necessity": 2,
+    "sufficiency": 1.0,
+    "n_sufficiency": 2
+   },
+   "necessity_separates_ge80_vs_le50": false,
+   "ra1b_slice": "not available in this offline replay (RA1b slice stores are not part of the dev traces)"
+  }
+ },
+ "four_bucket": {
+  "dentate": {
+   "label": "proxy: in_log = gold string occurs in a provenance sentence of the store; value_in_context = the trace's packed text contains the gold (any_gold); policy_ok not measured (policy bucket is empty by construction; needs per-row Layer-3 r_cur gold, available only for the state-natural slice)",
+   "per_group": {
+    "ALL": {
+     "n": 640,
+     "counts": {
+      "correct": 456,
+      "ingestion": 0,
+      "policy": 0,
+      "retrieval_budget": 19,
+      "reader": 165,
+      "unattributed": 0
+     },
+     "shares": {
+      "correct": 0.7125,
+      "ingestion": 0.0,
+      "policy": 0.0,
+      "retrieval_budget": 0.0297,
+      "reader": 0.2578,
+      "unattributed": 0.0
+     }
+    },
+    "controls": {
+     "n": 420,
+     "counts": {
+      "correct": 243,
+      "ingestion": 0,
+      "policy": 0,
+      "retrieval_budget": 17,
+      "reader": 160,
+      "unattributed": 0
+     },
+     "shares": {
+      "correct": 0.5786,
+      "ingestion": 0.0,
+      "policy": 0.0,
+      "retrieval_budget": 0.0405,
+      "reader": 0.381,
+      "unattributed": 0.0
+     }
+    },
+    "state_synthetic": {
+     "n": 220,
+     "counts": {
+      "correct": 213,
+      "ingestion": 0,
+      "policy": 0,
+      "retrieval_budget": 2,
+      "reader": 5,
+      "unattributed": 0
+     },
+     "shares": {
+      "correct": 0.9682,
+      "ingestion": 0.0,
+      "policy": 0.0,
+      "retrieval_budget": 0.0091,
+      "reader": 0.0227,
+      "unattributed": 0.0
+     }
+    }
+   },
+   "wrong_rows_arv_verdict_by_bucket": {
+    "reader": {
+     "UNSUPPORTED": 144,
+     "CONTRADICTED": 20,
+     "CERTIFIED": 1
+    },
+    "retrieval_budget": {
+     "UNSUPPORTED": 15,
+     "CONTRADICTED": 2,
+     "CERTIFIED": 1,
+     "UNVERIFIABLE": 1
+    }
+   }
+  }
+ },
+ "errors": {
+  "dentate": 0
+ },
+ "plan08_s7_test": {
+  "label": "plan08 S7 test, reported measurement (report-only (G16))",
+  "available": false,
+  "run_dirs": [],
+  "note": "no plan08 S7 test replay rows found"
+ }
+}

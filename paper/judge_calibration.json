@@ -1,0 +1,97 @@
+{
+ "paper1b_lme": {
+  "judge_model": [
+   "gemini-4-hydrogen-low"
+  ],
+  "n_items": 100,
+  "n_labelled": 100,
+  "n_unsure": 4,
+  "all": {
+   "n": 96,
+   "agreement": 0.9895833333333334,
+   "kappa": 0.9767441860465117,
+   "kappa_ci95": [
+    0.9219088937093275,
+    1.0
+   ]
+  },
+  "accuracy_human": 0.34375,
+  "accuracy_judge": 0.3333333333333333,
+  "natural_state_rows": {
+   "n": 45,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "kappa_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "other_rows": {
+   "n": 51,
+   "agreement": 0.9803921568627451,
+   "kappa": 0.9576059850374063,
+   "kappa_ci95": [
+    0.8560677328316086,
+    1.0
+   ]
+  },
+  "by_reader": {
+   "lfm3-1.7b": {
+    "n": 25,
+    "agreement": 1.0,
+    "kappa": 1.0,
+    "kappa_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "qwen3.5-2b": {
+    "n": 47,
+    "agreement": 0.9787234042553191,
+    "kappa": 0.9501590668080593,
+    "kappa_ci95": [
+     0.828258221680877,
+     1.0
+    ]
+   },
+   "qwen3.5-4b": {
+    "n": 24,
+    "agreement": 1.0,
+    "kappa": 1.0,
+    "kappa_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "closure_correctness": {
+  "judge_model": [
+   "gemini-3.8-flash-medium"
+  ],
+  "n_items": 50,
+  "n_labelled": 50,
+  "n_unsure": 2,
+  "three_class": {
+   "n": 48,
+   "agreement": 0.7708333333333334,
+   "kappa": 0.05376344086021521,
+   "kappa_ci95": [
+    0.0,
+    0.17596566523605103
+   ]
+  },
+  "genuine_update_vs_not": {
+   "n": 48,
+   "agreement": 0.9166666666666666,
+   "kappa": 0.0,
+   "kappa_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "human_genuine_k": 4,
+  "judge_genuine_k": 0
+ },
+ "target_kappa": 0.7
+}

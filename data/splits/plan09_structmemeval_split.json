@@ -1,0 +1,137 @@
+{
+ "categories": {
+  "ledger": {
+   "dev": [
+    "accounting/accounting_10%_2",
+    "accounting/accounting_10%_5",
+    "accounting/accounting_30%_1",
+    "accounting/accounting_30%_2",
+    "accounting/accounting_30%_4",
+    "accounting/accounting_30%_5",
+    "accounting/accounting_50%_3"
+   ],
+   "test": [
+    "accounting/accounting_10%_1",
+    "accounting/accounting_10%_3",
+    "accounting/accounting_10%_4",
+    "accounting/accounting_30%_3",
+    "accounting/accounting_50%_1",
+    "accounting/accounting_50%_2",
+    "accounting/accounting_50%_4",
+    "accounting/accounting_50%_5"
+   ]
+  },
+  "state": {
+   "dev": [
+    "state_machine_location/big_bench/static_001",
+    "state_machine_location/big_bench/static_002",
+    "state_machine_location/big_bench/static_004",
+    "state_machine_location/big_bench/static_005",
+    "state_machine_location/big_bench/transition_003",
+    "state_machine_location/big_bench/transition_004",
+    "state_machine_location/big_bench/transition_007",
+    "state_machine_location/big_bench/transition_2tr_001",
+    "state_machine_location/big_bench/transition_2tr_002",
+    "state_machine_location/big_bench/transition_2tr_005",
+    "state_machine_location/big_bench/transition_3tr_001",
+    "state_machine_location/big_bench/transition_3tr_002",
+    "state_machine_location/big_bench/transition_3tr_006",
+    "state_machine_location/big_bench/transition_4tr_002",
+    "state_machine_location/big_bench/transition_4tr_005",
+    "state_machine_location/big_bench/transition_4tr_006",
+    "state_machine_location/big_bench/transition_5tr_001",
+    "state_machine_location/big_bench/transition_5tr_003",
+    "state_machine_location/big_bench/transition_5tr_004",
+    "state_machine_location/big_bench/transition_5tr_005",
+    "state_machine_location/big_bench/transition_5tr_006",
+    "state_machine_location/small_bench/transition_4tr_001",
+    "state_machine_location/small_bench/transition_4tr_003",
+    "state_machine_location/small_bench/transition_4tr_004",
+    "state_machine_location/small_bench/transition_4tr_005",
+    "state_machine_location/small_bench/transition_5tr_001",
+    "state_machine_location/small_bench/transition_5tr_004",
+    "state_machine_location/small_bench/transition_5tr_005"
+   ],
+   "test": [
+    "state_machine_location/big_bench/static_003",
+    "state_machine_location/big_bench/static_006",
+    "state_machine_location/big_bench/static_007",
+    "state_machine_location/big_bench/transition_001",
+    "state_machine_location/big_bench/transition_002",
+    "state_machine_location/big_bench/transition_005",
+    "state_machine_location/big_bench/transition_006",
+    "state_machine_location/big_bench/transition_2tr_003",
+    "state_machine_location/big_bench/transition_2tr_004",
+    "state_machine_location/big_bench/transition_2tr_006",
+    "state_machine_location/big_bench/transition_2tr_007",
+    "state_machine_location/big_bench/transition_3tr_003",
+    "state_machine_location/big_bench/transition_3tr_004",
+    "state_machine_location/big_bench/transition_3tr_005",
+    "state_machine_location/big_bench/transition_3tr_007",
+    "state_machine_location/big_bench/transition_4tr_001",
+    "state_machine_location/big_bench/transition_4tr_003",
+    "state_machine_location/big_bench/transition_4tr_004",
+    "state_machine_location/big_bench/transition_4tr_007",
+    "state_machine_location/big_bench/transition_5tr_002",
+    "state_machine_location/big_bench/transition_5tr_007",
+    "state_machine_location/small_bench/transition_4tr_002",
+    "state_machine_location/small_bench/transition_4tr_006",
+    "state_machine_location/small_bench/transition_4tr_007",
+    "state_machine_location/small_bench/transition_5tr_002",
+    "state_machine_location/small_bench/transition_5tr_003",
+    "state_machine_location/small_bench/transition_5tr_006",
+    "state_machine_location/small_bench/transition_5tr_007"
+   ]
+  },
+  "tree": {
+   "dev": [
+    "tree_based/big_bench/graph_0_trimmed_250",
+    "tree_based/big_bench/graph_2_trimmed_250",
+    "tree_based/big_bench/graph_5_trimmed_250",
+    "tree_based/big_bench/graph_6_trimmed_250",
+    "tree_based/big_bench/graph_7_trimmed_250",
+    "tree_based/big_bench/graph_9_trimmed_250",
+    "tree_based/small_bench/graph_0_trimmed_250",
+    "tree_based/small_bench/graph_2_trimmed_250",
+    "tree_based/small_bench/graph_5_trimmed_250",
+    "tree_based/small_bench/graph_6_trimmed_250",
+    "tree_based/small_bench/graph_7_trimmed_250"
+   ],
+   "test": [
+    "tree_based/big_bench/graph_0_trimmed_10_with_path_1",
+    "tree_based/big_bench/graph_0_trimmed_20",
+    "tree_based/big_bench/graph_1_trimmed_250",
+    "tree_based/big_bench/graph_3_trimmed_250",
+    "tree_based/big_bench/graph_4_trimmed_250",
+    "tree_based/big_bench/graph_8_trimmed_250",
+    "tree_based/small_bench/graph_1_trimmed_250",
+    "tree_based/small_bench/graph_3_trimmed_250",
+    "tree_based/small_bench/graph_4_trimmed_250",
+    "tree_based/small_bench/graph_8_trimmed_250",
+    "tree_based/small_bench/graph_9_trimmed_250"
+   ]
+  }
+ },
+ "content_sha256": "51ff063de78e1472476555058761f7fbbe12e7721d3e20848cbf8ddc8a5015d4",
+ "counts": {
+  "ledger": {
+   "dev": 7,
+   "n_cases": 15,
+   "test": 8
+  },
+  "state": {
+   "dev": 28,
+   "n_cases": 56,
+   "test": 28
+  },
+  "tree": {
+   "dev": 11,
+   "n_cases": 22,
+   "test": 11
+  }
+ },
+ "name": "plan09_structmemeval_split",
+ "seed": 20261123,
+ "structmemeval_commit": "64d2c9b242deb394e3ef94a318868a55261e141b",
+ "unit": "case (one JSON file), stratified per category, floor(n/2) dev, rest test"
+}

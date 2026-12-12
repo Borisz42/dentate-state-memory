@@ -1,0 +1,36 @@
+{
+  "name": "plan08_final",
+  "plan_section": "plan08 S7.0",
+  "levers": "RB2,P8K,P8C,P8M4",
+  "routing_mode": "wavefront_only",
+  "extractor_id": "gliner_relex_v9_0",
+  "budget": 4096,
+  "allowed_budgets": [1024, 4096, 16384, "full"],
+  "reasoning_cap": 500,
+  "labels": "core (E1)",
+  "off": [
+    "G2D",
+    "G2D_RANDOM",
+    "S1H",
+    "QP",
+    "P8JA",
+    "RB5"
+  ],
+  "decisions": [
+    {
+      "plan_section": "S4",
+      "decision": "labels = core (E1); RB1, I6, RB6 dropped",
+      "commit": "S4 close 2026-11-16"
+    },
+    {
+      "plan_section": "S5",
+      "decision": "Dentate levers RB2 (E16), P8K (user override, E21 + E21a reported), P8C (E22), P8M4 (E21 under E21a) adopted; routing wavefront_only (E11 T1); reasoning cap 500 (E24)",
+      "commit": "ff45855"
+    },
+    {
+      "plan_section": "S5",
+      "decision": "not adopted: RB5 (E19), QP (E25), P8JA, S1H (E21), G2D (E9); store extractor gliner_relex_v9_0; B = 4096",
+      "commit": "ff45855"
+    }
+  ]
+}

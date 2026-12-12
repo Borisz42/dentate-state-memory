@@ -1,0 +1,82 @@
+# Citation verification (checked 2026-11-10; Paper 1b 2026-12-05 full-name & URL pass)
+
+Every entry cited in `main.tex` was checked against a primary source (arXiv abstract page or API record, ACL Anthology, NeurIPS proceedings, Crossref/DOI registry, or the project repository). Venue claims are only made where a primary page states the venue; otherwise the entry is cited as an arXiv preprint. DBLP could not be queried (it serves a bot-detection challenge, which was not bypassed), so no DBLP data was used.
+
+Unverified citations: 0 (none removed; entries whose venue could not be confirmed are cited as arXiv preprints).
+
+| Key | Verified metadata | Verification URL | Notes |
+| :-- | :-- | :-- | :-- |
+| gutierrez2025from | From RAG to Memory: Non-Parametric Continual Learning for Large Language Models; Gutierrez, Shu, Qi, Zhou, Su; ICML 2025; arXiv:2502.14802 | https://arxiv.org/abs/2502.14802 | Corrected title (old entry: "Continual Memory with HippoRAG 2"), authors (old entry named "McNeela") and arXiv ID (old: 2502.14959). Venue from the arXiv comment "ICML 2025". |
+| gutierrez2024hipporag | HippoRAG: Neurobiologically Inspired Long-Term Memory for LLMs; Gutierrez, Shu, Gu, Yasunaga, Su; NeurIPS 2024; arXiv:2405.14831 | https://arxiv.org/abs/2405.14831 | Corrected authors (old entry listed unrelated co-authors) and removed unverified volume/pages. |
+| kambhampati2024llms | LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks; 8 authors; ICML 2024 (PMLR 235); arXiv:2402.01817 | https://arxiv.org/abs/2402.01817 ; https://export.arxiv.org/api/query?id_list=2402.01817 | Title and author list corrected; venue from the arXiv journal reference. The old CACM volume/pages could not be verified and were removed. |
+| valmeekam2023planbench | PlanBench; Valmeekam, Marquez, Olmo, Sreedharan, Kambhampati; NeurIPS 2023 Datasets and Benchmarks; arXiv:2206.10498 | https://arxiv.org/abs/2206.10498 | Author names corrected; unverified volume/pages removed. |
+| edge2024from | From Local to Global: A Graph RAG Approach to Query-Focused Summarization; 10 authors; arXiv:2404.16130 | https://arxiv.org/abs/2404.16130 | arXiv preprint. |
+| guo2024lightrag | LightRAG: Simple and Fast Retrieval-Augmented Generation; Guo, Xia, Yu, Ao, Huang; arXiv:2410.05779 | https://arxiv.org/abs/2410.05779 | Author list corrected. |
+| he2024gretriever | G-Retriever; 8 authors (He, Tian, Sun, Chawla, Laurent, LeCun, Bresson, Hooi); arXiv:2402.07630 | https://arxiv.org/abs/2402.07630 | Cited as preprint; venue not stated on the arXiv page. |
+| packer2023memgpt | MemGPT: Towards LLMs as Operating Systems; 7 authors; arXiv:2310.08560 | https://arxiv.org/abs/2310.08560 | Author list corrected. |
+| behrouz2024titans | Titans: Learning to Memorize at Test Time; Behrouz, Zhong, Mirrokni; arXiv:2501.00663 | https://arxiv.org/abs/2501.00663 | Old entry had a wrong arXiv ID (2412.20320 is an unrelated robotics paper) and a wrong author. |
+| zaratiana2024gliner | GLiNER; Zaratiana, Tomeh, Holat, Charnois; NAACL-HLT 2024, pp. 5364-5376 | https://aclanthology.org/2024.naacl-long.300/ | |
+| boylan2025glirel | GLiREL - Generalist Model for Zero-Shot Relation Extraction; Boylan, Hokamp, Ghalandari; arXiv:2501.03172 | https://arxiv.org/abs/2501.03172 | Old entry had wrong authors, title and venue (EMNLP) that the arXiv page does not support. |
+| stepanov2026glinerrelex | GLiNER-Relex: A Unified Framework for Joint Named Entity Recognition and Relation Extraction; Stepanov, Lukashov, Shtopko, Kalyanarangan; arXiv:2605.10108 (2026-05-11) | https://arxiv.org/abs/2605.10108 | Replaces the informal `knowledgator2025glinerrelex` entry. |
+| shi2025dualresearch | DualResearch: Entropy-Gated Dual-Graph Retrieval for Answer Reconstruction; Shi et al.; arXiv:2510.08959 (under review) | https://arxiv.org/abs/2510.08959 | New. |
+| wan2026decisionrag | Retriever-Free Retrieval: Navigating Documents with Decision Models; Wan, Junger, Du, Liu, Krishnan, Weinberger; arXiv:2610.35868; the abstract introduces "DecisionRAG" | https://arxiv.org/abs/2610.35868 | New. Found via web search and confirmed on the arXiv API record. |
+| shanahan1999event | The Event Calculus Explained; Shanahan; in Artificial Intelligence Today, Springer, 1999, pp. 409-430 | https://doi.org/10.1007/3-540-48317-9_17 (Crossref record) | Old entry gave a journal and volume; the DOI record shows a book chapter. |
+| arp2015building | Building Ontologies with Basic Formal Ontology; Arp, Smith, Spear; MIT Press, 2015 | https://api.crossref.org/works?query.bibliographic=Building+Ontologies+with+Basic+Formal+Ontology+Arp+Smith+Spear | Crossref lists the book's chapters (container "Building Ontologies With Basic Formal Ontology", MIT Press, 2015). |
+| gangemi2002sweetening | Sweetening Ontologies with DOLCE; Gangemi, Guarino, Masolo, Oltramari, Schneider; EKAW 2002 (Springer), pp. 166-181 | https://api.crossref.org/works/10.1007/3-540-45810-7_18 | |
+| shinn2023reflexion | Reflexion: Language Agents with Verbal Reinforcement Learning; NeurIPS 2023 (vol. 36), pp. 8634-8652 | https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html | Author list follows the proceedings page (5 authors). |
+| madaan2023selfrefine | Self-Refine: Iterative Refinement with Self-Feedback; 16 authors; arXiv:2303.17651 | https://arxiv.org/abs/2303.17651 | Cited as preprint; venue not stated on the arXiv page. |
+| kuratov2024babilong | BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack; 7 authors; NeurIPS 2024 Datasets and Benchmarks | https://arxiv.org/abs/2406.10149 | Title and authors corrected. |
+| hsieh2024ruler | RULER: What's the Real Context Size of Your Long-Context Language Models?; 8 authors; COLM 2024 | https://arxiv.org/abs/2404.06654 | Title and authors corrected. |
+| wu2025longmemeval | LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory; Wu, Wang, Yu, Zhang, Chang, Yu; ICLR 2025; arXiv:2410.10813 | https://arxiv.org/abs/2410.10813 | Old entry used a nonexistent ID (2407.12345 is an unrelated vision paper) and wrong authors. |
+| tafjord2021proofwriter | ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language; Findings of ACL-IJCNLP 2021, pp. 3621-3634 | https://aclanthology.org/2021.findings-acl.317/ | Title and pages corrected. |
+| trivedi2022musique | MuSiQue; TACL 10, pp. 539-554, 2022 | https://aclanthology.org/2022.tacl-1.31/ | |
+| ho20202wikimultihopqa | Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps; COLING 2020, pp. 6609-6625 | https://aclanthology.org/2020.coling-main.580/ | |
+| yang2018hotpotqa | HotpotQA; EMNLP 2018, pp. 2369-2380 | https://aclanthology.org/D18-1259/ | |
+| kusupati2022matryoshka | Matryoshka Representation Learning; 11 authors; arXiv:2205.13147 | https://arxiv.org/abs/2205.13147 | Cited as preprint; authors corrected. |
+| oconnor2020blake3 | BLAKE3 hash function; project repository README (designers listed there) | https://github.com/BLAKE3-team/BLAKE3 | Cited as a repository (BLAKE3 Team, no year): the README gives no publication year, so none is claimed. |
+| rasmussen2025zep | Zep: A Temporal Knowledge Graph Architecture for Agent Memory; Rasmussen, Paliychuk, Beauvais, Ryan, Chalef; arXiv:2501.13956 v1 (20 Jan 2025) | https://arxiv.org/abs/2501.13956 | Checked 2026-11-14 (abstract + HTML full text: bi-temporal edges, edge invalidation, LongMemEval_S). No venue stated; cited as preprint. |
+| chhikara2025mem0 | Mem0; 5 authors; arXiv:2504.19413 v1 (28 Apr 2025) | https://arxiv.org/abs/2504.19413 | Checked 2026-11-14; no venue stated; preprint. |
+| xu2025amem | A-MEM: Agentic Memory for LLM Agents; 6 authors; arXiv:2502.12110 v11 | https://arxiv.org/abs/2502.12110 | Checked 2026-11-14; arXiv comments: "Advances in Neural Information Processing Systems (NeurIPS 2025)". |
+| zhong2023memorybank | MemoryBank; 5 authors; arXiv:2305.10250 v3 | https://arxiv.org/abs/2305.10250 | Checked 2026-11-14; no venue stated; preprint. |
+| li2024graphreader | GraphReader; 12 authors; arXiv:2406.14550 v2 | https://arxiv.org/abs/2406.14550 | Checked 2026-11-14; arXiv comments: "[EMNLP 2024]". Cited as EMNLP 2024 exactly as the arXiv comment states (main vs Findings track to be confirmed in the ACL Anthology before camera-ready). |
+| qian2025memorag | MemoRAG; 7 authors; arXiv:2409.05591 v3 | https://arxiv.org/abs/2409.05591 | Checked 2026-11-14; arXiv comments: "theWebConf 2025". |
+| kim2023entity | Entity Tracking in Language Models; Kim, Schuster; arXiv:2305.02363 v2 | https://arxiv.org/abs/2305.02363 | Checked 2026-11-14; arXiv comments: "ACL 2023 Camera-ready". |
+| anokhin2024arigraph | AriGraph; 7 authors; arXiv:2407.04363 v3 | https://arxiv.org/abs/2407.04363 | Checked 2026-11-14; no venue stated; preprint. |
+| li2025tgrag | T-GRAG; 6 authors; arXiv:2508.01680 v1 | https://arxiv.org/abs/2508.01680 | Checked 2026-11-14; no venue stated; preprint. |
+| han2025temporalgraphrag | RAG Meets Temporal Graphs (TG-RAG); 7 authors; arXiv:2510.13590 v1 | https://arxiv.org/abs/2510.13590 | Checked 2026-11-14; no venue stated; preprint. |
+| kocisky2018narrativeqa | The NarrativeQA Reading Comprehension Challenge; Kočiský, Schwarz, Blunsom, Dyer, Hermann, Melis, Grefenstette; arXiv:1712.07040 v1 (19 Dec 2017) | https://arxiv.org/abs/1712.07040 | Checked 2026-11-21 (abstract page: title, 7 authors); no venue on the arXiv page; cited as preprint. |
+| bai2024longbench2 | LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks; 12 authors (Bai, Tu, Zhang, Peng, Wang, Lv, Cao, Xu, Hou, Dong, Tang, Li); arXiv:2412.15204 v2 (3 Jan 2025) | https://arxiv.org/abs/2412.15204 | Checked 2026-11-21 (abstract page: title, 12 authors); no venue on the arXiv page; cited as preprint. |
+
+## plan09 session F additions (2026-12-01)
+
+Metadata from `plans/plan09_related_work_notes.md` (papers read in plan09 step 0) and `output/v9_runs/EXP-54/reading/C_citations.md` (session E, resolved through search summaries). Where only surnames were recorded, the .bib entry carries surnames only; first names were not verified. No venue is claimed unless a primary page stated it.
+
+| jiang2026esr | Presentation, Not Mechanism: A Render Confound in Deprecation-Aware Memory Evaluation; Zhaoyang Jiang, Zhizhong Fu, Zicheng Li, Yunsoo Kim, Jiacong Mi, Xuanqi Peng, Fei Teng, Honghan Wu; arXiv:2607.16019 v1 (17 Jul 2026) | https://arxiv.org/abs/2607.16019 | Preprint; full author names & URL verified 2026-12-05. |
+| cui2026edgemem | EdgeMem: LLM-Free Agent Memory Construction and Retrieval via Evidence-Preserving Multi-Anchor Hypergraph; Zeyang Cui, Jiannong Cao, Zhiyuan Wen, Bo Yuan, Junlan Feng, Shengyuan Chen; arXiv:2609.05553 v1 (3 Sep 2026) | https://arxiv.org/abs/2609.05553 | Preprint; full author names, title prefix & URL verified 2026-12-05. |
+| shi2026atma | A-TMA: Decoupling State-Aware Memory Failures in Long-Term Agent Memory; Zitong Shi, Yixuan Tang, Anthony Kum Hoe Tung; arXiv:2607.01935 (Jul 2026) | https://arxiv.org/abs/2607.01935 | Preprint; full author names & URL verified 2026-12-05. |
+| yadav2026memstrata | Temporal Validity in Retrieval Memory: Eliminating Stale-Fact Errors for AI Agents over Evolving Knowledge; Neeraj Yadav; arXiv:2606.26511 v1 (25 Jun 2026) | https://arxiv.org/abs/2606.26511 | Draft preprint; URL verified 2026-12-05. |
+| zerhoudi2026nuggetindex | NuggetIndex: Governed Atomic Retrieval for Maintainable RAG; Saber Zerhoudi, Michael Granitzer, Jelena Mitrović; SIGIR '26, DOI 10.1145/3805712.3809687; arXiv:2604.27306 | https://arxiv.org/abs/2604.27306 | Full author names, DOI & URL verified 2026-12-05. |
+| zhang2026tgms | TGMS: An Agent-Native Bi-Temporal Graph Management System: Validated Temporal Operators and Trace-Grounded Answer Checking; Xiaofei Zhang; arXiv:2607.10265 v2 (24 Jul 2026) | https://arxiv.org/abs/2607.10265 | Preprint; title prefix & URL verified 2026-12-05. |
+| wang2026toki | TOKI: A Bitemporal Operator Algebra for Contradiction Resolution in LLM-Agent Persistent Memory; Ziming Wang; arXiv:2606.06240 v1 (4 Jun 2026) | https://arxiv.org/abs/2606.06240 | Preprint; verified 2026-12-05. |
+| park2026kumiho | Graph-Native Cognitive Memory for AI Agents: Formal Belief Revision Semantics for Versioned Memory Architectures; Young Bin Park; arXiv:2603.17244 v1 (18 Mar 2026) | https://arxiv.org/abs/2603.17244 | Preprint; proves AGM/Hansson revision postulates (not KM update); verified 2026-12-05. |
+| lee2026minteval | MINTEval: Evaluating Memory under Multi-Target Interference in Long-Horizon Agent Systems; Hyunji Lee, Justin Chih-Yao Chen, Joykirat Singh, Zaid Khan, Elias Stengel-Eskin, Mohit Bansal; arXiv:2605.18565 v2 | https://arxiv.org/abs/2605.18565 | Preprint; full author names, title prefix & URL verified 2026-12-05. |
+| shutova2026structmemeval | Evaluating Memory Structure in LLM Agents (StructMemEval); Shutova, Olenina, Vinogradov, Sinitsin; arXiv:2602.11243 (11 Feb 2026) | https://arxiv.org/abs/2602.11243 | Preprint. |
+| xiang2026graphs | When to use Graphs in RAG: A Comprehensive Analysis for Graph Retrieval-Augmented Generation; Xiang, Wu, Zhang, Chen, Hong, Huang, Su; ICLR 2026; arXiv:2506.05690 | https://arxiv.org/abs/2506.05690 | Venue ICLR 2026 per C_citations.md. |
+| tavakoli2026beam | Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs (BEAM); Tavakoli, Salemi, Ye, Abdalla, Zamani, Mitchell; ICLR 2026; arXiv:2510.27246 | https://arxiv.org/abs/2510.27246 | Venue ICLR 2026 per C_citations.md. |
+| katsuno1991difference | On the Difference between Updating a Knowledge Base and Revising It; Katsuno, Mendelzon; KR-91, pp. 387-394 (reprinted in Belief Revision, CUP 1992, DOI 10.1017/CBO9780511526664.007) | https://doi.org/10.1017/CBO9780511526664.007 | Cited as KR-91. |
+
+
+## Paper 1b 2026-12-06 additions (mechanistic state tracking & 2026 SLM/agent-memory positioning)
+
+All 7 entries below were primary-source verified on 2026-12-06 against arXiv / PMLR / ACL Anthology.
+
+| li2025trackstate | (How) Do Language Models Track State?; Belinda Z. Li, Zifan Carl Guo, Jacob Andreas; ICML 2025, PMLR 267, pp. 34429-34452; arXiv:2503.02854 | https://arxiv.org/abs/2503.02854 | Verified ICML 2025 proceedings. |
+| tang2026entities | Do Language Models Track Entities Across State Changes?; Zilu Tang, Qiao Zhao, Gabriel Franco, Derry Tanti Wijaya, Aaron Mueller, Sebastian Schuster, Najoung Kim; ICML 2026, PMLR 306; arXiv:2605.30233 | https://arxiv.org/abs/2605.30233 | Verified ICML 2026 proceedings. |
+| drozdz2026subbillion | Entity Tracking Emerges in Sub-Billion Parameter Language Models and Exceeds Human Performance in Naturalistic Narratives; Karolina Drożdż, Micha Heilbron; EMNLP 2026, pp. 50787-50800; arXiv:2608.18083 | https://aclanthology.org/2026.emnlp-main.2231/ | Verified EMNLP 2026 main proceedings. |
+| bao2026naiverag | Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought; Zhengye Bao, Shengtao Zhang, Haokai Zhang, Shiqi Lou, Muning Wen, Minnan Luo; arXiv:2610.30755 | https://arxiv.org/abs/2610.30755 | Verified arXiv preprint. |
+| patel2026supersede | Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents; Vedant Patel; arXiv:2606.27472 | https://arxiv.org/abs/2606.27472 | Verified arXiv preprint. |
+| chen2026memflow | MemFlow: Intent-Driven Memory Orchestration for Small Language Model Agents; Jiayi Chen, Yingcong Li, Guiling Wang; arXiv:2605.03312 | https://arxiv.org/abs/2605.03312 | Verified arXiv preprint. |
+| chao2026stale | STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?; Hanxiang Chao, Yihan Bai, Rui Sheng, Tianle Li, Yushi Sun; arXiv:2605.06527 | https://arxiv.org/abs/2605.06527 | Verified arXiv preprint. |
+| weston2015memory | Memory Networks; Weston, Chopra, Bordes; ICLR 2015; arXiv:1410.3916 | https://arxiv.org/abs/1410.3916 | Added 2026-12-12 (review: bAbI memory baselines). |
+| sukhbaatar2015end | End-To-End Memory Networks; Sukhbaatar, Szlam, Weston, Fergus; NeurIPS 2015; arXiv:1503.08895 | https://arxiv.org/abs/1503.08895 | Added 2026-12-12. |
+| henaff2017tracking | Tracking the World State with Recurrent Entity Networks; Henaff, Weston, Szlam, Bordes, LeCun; ICLR 2017; arXiv:1612.03969 | https://arxiv.org/abs/1612.03969 | Added 2026-12-12. |

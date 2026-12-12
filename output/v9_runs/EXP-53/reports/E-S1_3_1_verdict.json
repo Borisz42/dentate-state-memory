@@ -1,0 +1,57 @@
+{
+ "clauses": {
+  "i_judge_kappa_ge_0.75": {
+   "flash": {
+    "agreement": 0.9333333333333333,
+    "degenerate": false,
+    "kappa": 0.8566308243727598,
+    "n": 60
+   },
+   "haiku": null,
+   "judge_used": "flash",
+   "pass": true,
+   "threshold": 0.75,
+   "value": 0.8566308243727598
+  },
+  "i_spot_check_60_items_incl_10_abstention_6_preference": {
+   "pass": true,
+   "threshold": {
+    "abstention": 10,
+    "n": 60,
+    "preference": 6
+   },
+   "value": {
+    "abstention": 10,
+    "n": 60,
+    "preference": 6
+   }
+  },
+  "ii_unknown_is_abstention_on_6_abs_rows": {
+   "pass": true,
+   "threshold": 6,
+   "value": 6
+  },
+  "iii_g21_no_metadata_suites_byte_identical": {
+   "pass": true,
+   "threshold": true,
+   "value": true
+  },
+  "iii_timestamps_and_question_date_official_format": {
+   "pass": true,
+   "threshold": true,
+   "value": {
+    "official_format": true,
+    "question_date_in_prompt": true,
+    "timestamps_in_passages": true
+   }
+  }
+ },
+ "config_hash_fields": {},
+ "details": {
+  "fallback": null,
+  "judge": "flash"
+ },
+ "inputs_hash": "f640d21bee99c3bc7b8a7b8c88d5c7e7418467dd621bc49a6ea94b5cebe2dd11",
+ "rule": "E-S1",
+ "verdict": "PASS"
+}

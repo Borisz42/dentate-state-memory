@@ -1,0 +1,91 @@
+{
+ "rule": "E-D1",
+ "inputs_hash": "10d779050f3cd2539de1e2d4572debf66348ce97dab155b49144ed74b1fc8f86",
+ "config_hash_fields": {},
+ "verdict": "PASS",
+ "clauses": {
+  "a_cell_qualifies": {
+   "value": "llamaserver_cache-on_slots-1_mtp-on",
+   "threshold": ">= 98 % identical raw and <= 1 % score flips",
+   "pass": true,
+   "identical_raw_rate": 1.0,
+   "score_flip_rate": 0.0
+  }
+ },
+ "details": {
+  "cells": [
+   {
+    "cell": "llamaserver_cache-off_slots-1_mtp-on",
+    "throughput": 0.432681882614647,
+    "n_prompts": 49,
+    "identical_raw_rate": 1.0,
+    "score_flip_rate": 0.0,
+    "qualifies": true
+   },
+   {
+    "cell": "llamaserver_cache-off_slots-6_mtp-on",
+    "throughput": 0.5709289421345649,
+    "n_prompts": 49,
+    "identical_raw_rate": 0.2653061224489796,
+    "score_flip_rate": 0.14285714285714285,
+    "qualifies": false
+   },
+   {
+    "cell": "llamaserver_cache-on_slots-1_mtp-off",
+    "throughput": 0.4161014898594264,
+    "n_prompts": 49,
+    "identical_raw_rate": 1.0,
+    "score_flip_rate": 0.0,
+    "qualifies": true
+   },
+   {
+    "cell": "llamaserver_cache-on_slots-1_mtp-on",
+    "throughput": 0.5267251148587296,
+    "n_prompts": 49,
+    "identical_raw_rate": 1.0,
+    "score_flip_rate": 0.0,
+    "qualifies": true
+   },
+   {
+    "cell": "llamaserver_cache-on_slots-6_mtp-on",
+    "throughput": 0.748876384344563,
+    "n_prompts": 49,
+    "identical_raw_rate": 0.24489795918367346,
+    "score_flip_rate": 0.12244897959183673,
+    "qualifies": false
+   },
+   {
+    "cell": "lmstudio_cache-off_slots-6_mtp-on",
+    "throughput": 0.7870116716250181,
+    "n_prompts": 49,
+    "identical_raw_rate": 0.3673469387755102,
+    "score_flip_rate": 0.10204081632653061,
+    "qualifies": false
+   },
+   {
+    "cell": "lmstudio_cache-on_slots-1_mtp-on",
+    "throughput": 0.5043925266804054,
+    "n_prompts": 49,
+    "identical_raw_rate": 1.0,
+    "score_flip_rate": 0.0,
+    "qualifies": true
+   },
+   {
+    "cell": "lmstudio_cache-on_slots-6_mtp-on",
+    "throughput": 0.8058077951089708,
+    "n_prompts": 49,
+    "identical_raw_rate": 0.20408163265306123,
+    "score_flip_rate": 0.04081632653061224,
+    "qualifies": false
+   }
+  ],
+  "na_cells": [
+   "lmstudio_cache-off_slots-1_mtp-on"
+  ],
+  "ineligible_cells": [],
+  "S_dev": "llamaserver_cache-on_slots-1_mtp-on",
+  "fallback": null,
+  "two_runs_per_prompt": false,
+  "measured_flip_rate": 0.0
+ }
+}

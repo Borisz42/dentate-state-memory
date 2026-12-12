@@ -1,0 +1,818 @@
+{
+  "descriptive": {
+    "B_s1_pair_B5_qa1qa2": {
+      "acc": {
+        "diff": {
+          "dentate_minus_s1": {
+            "ci_high": 0.06149588020679517,
+            "ci_low": -0.07383114230222063,
+            "slope_diff": -0.005171098742527324
+          }
+        },
+        "k_levels": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "mean_by_k": {
+          "dentate": {
+            "0": 0.6883116883116883,
+            "1": 0.8,
+            "2": 0.7692307692307693,
+            "3": 0.875,
+            "4": 0.6666666666666666,
+            "5": 0.7777777777777778
+          },
+          "dentate_minus_s1": {
+            "0": 0.2597402597402597,
+            "1": 0.23636363636363636,
+            "2": 0.2692307692307692,
+            "3": 0.5,
+            "4": 0.3333333333333333,
+            "5": 0.2222222222222222
+          }
+        },
+        "n": 200,
+        "n_per_k": {
+          "0": 77,
+          "1": 55,
+          "2": 26,
+          "3": 24,
+          "4": 9,
+          "5": 9
+        },
+        "slope": {
+          "dentate": {
+            "ci_high": 0.05453778681603438,
+            "ci_low": -0.051502751534469156,
+            "n_boot_valid": 10000,
+            "slope": 0.004374276517133653
+          },
+          "dentate_minus_s1": {
+            "ci_high": 0.06544627821228825,
+            "ci_low": -0.04063249925548532,
+            "n_boot_valid": 10000,
+            "slope": 0.009545375259660977
+          }
+        }
+      },
+      "leak": {
+        "diff": {
+          "dentate_minus_s1": {
+            "ci_high": 0.04715487934985902,
+            "ci_low": -0.02815247252747251,
+            "slope_diff": 0.00525030525030525
+          }
+        },
+        "k_levels": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "mean_by_k": {
+          "dentate": {
+            "0": 0.0,
+            "1": 0.05454545454545454,
+            "2": 0.07692307692307693,
+            "3": 0.041666666666666664,
+            "4": 0.0,
+            "5": 0.1111111111111111
+          },
+          "dentate_minus_s1": {
+            "0": 0.0,
+            "1": 0.05454545454545454,
+            "2": 0.038461538461538464,
+            "3": 0.041666666666666664,
+            "4": 0.1111111111111111,
+            "5": 0.0
+          }
+        },
+        "n": 200,
+        "n_per_k": {
+          "0": 77,
+          "1": 55,
+          "2": 26,
+          "3": 24,
+          "4": 9,
+          "5": 9
+        },
+        "slope": {
+          "dentate": {
+            "ci_high": 0.0481294478442666,
+            "ci_low": -0.010505997135696383,
+            "n_boot_valid": 10000,
+            "slope": 0.01019036519036519
+          },
+          "dentate_minus_s1": {
+            "ci_high": 0.027872074552253344,
+            "ci_low": -0.00925087797896353,
+            "n_boot_valid": 10000,
+            "slope": 0.004940059940059941
+          }
+        }
+      },
+      "n": 200,
+      "n_matched_ids": 200
+    },
+    "C_four_arm_B4slice_qa1qa2": {
+      "acc": {
+        "diff": {
+          "dentate_minus_s1": {
+            "ci_high": 0.07755991931656372,
+            "ci_low": -0.13720930232558137,
+            "slope_diff": -0.030612244897959162
+          },
+          "hybrid_rag": {
+            "ci_high": 0.15581395348837207,
+            "ci_low": -0.046428571428571416,
+            "slope_diff": 0.06224489795918369
+          }
+        },
+        "k_levels": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "mean_by_k": {
+          "dentate": {
+            "0": 0.4,
+            "1": 0.8571428571428571,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "5": 1.0
+          },
+          "dentate_minus_s1": {
+            "0": 0.2,
+            "1": 0.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "5": 0.5
+          },
+          "hybrid_rag": {
+            "0": 0.2,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 1.0,
+            "4": 0.0,
+            "5": 0.25
+          }
+        },
+        "n": 20,
+        "n_per_k": {
+          "0": 5,
+          "1": 7,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 4
+        },
+        "slope": {
+          "dentate": {
+            "ci_high": 0.1673469387755102,
+            "ci_low": 0.01691331923890063,
+            "n_boot_valid": 10000,
+            "slope": 0.0979591836734694
+          },
+          "dentate_minus_s1": {
+            "ci_high": 0.22857142857142856,
+            "ci_low": 0.014285714285714287,
+            "n_boot_valid": 10000,
+            "slope": 0.12857142857142856
+          },
+          "hybrid_rag": {
+            "ci_high": 0.1357142857142857,
+            "ci_low": -0.06411016949152536,
+            "n_boot_valid": 10000,
+            "slope": 0.035714285714285705
+          }
+        }
+      },
+      "leak": {
+        "diff": {
+          "dentate_minus_s1": {
+            "ci_high": 0.04069767441860464,
+            "ci_low": 0.0,
+            "slope_diff": 0.012244897959183671
+          },
+          "hybrid_rag": {
+            "ci_high": 0.025096525096525095,
+            "ci_low": -0.18,
+            "slope_diff": -0.0683673469387755
+          }
+        },
+        "k_levels": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "mean_by_k": {
+          "dentate": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "dentate_minus_s1": {
+            "0": 0.0,
+            "1": 0.14285714285714285,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "hybrid_rag": {
+            "0": 0.0,
+            "1": 0.2857142857142857,
+            "2": 1.0,
+            "3": 0.0,
+            "4": 1.0,
+            "5": 0.25
+          }
+        },
+        "n": 20,
+        "n_per_k": {
+          "0": 5,
+          "1": 7,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 4
+        },
+        "slope": {
+          "dentate": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "n_boot_valid": 10000,
+            "slope": 0.0
+          },
+          "dentate_minus_s1": {
+            "ci_high": 0.0,
+            "ci_low": -0.04069767441860464,
+            "n_boot_valid": 10000,
+            "slope": -0.012244897959183671
+          },
+          "hybrid_rag": {
+            "ci_high": 0.18,
+            "ci_low": -0.025096525096525095,
+            "n_boot_valid": 10000,
+            "slope": 0.0683673469387755
+          }
+        }
+      },
+      "n": 20,
+      "n_matched_ids": 20
+    },
+    "D_hybrid_B1_qa1qa2": {
+      "acc": {
+        "diff": {
+          "hybrid_rag": {
+            "ci_high": 0.12775516873416035,
+            "ci_low": -0.05167179144385023,
+            "slope_diff": 0.05666666666666667
+          }
+        },
+        "k_levels": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "mean_by_k": {
+          "dentate": {
+            "0": 0.7777777777777778,
+            "1": 0.875,
+            "2": 0.6666666666666666,
+            "3": 1.0,
+            "4": 0.8,
+            "5": 1.0
+          },
+          "hybrid_rag": {
+            "0": 0.1111111111111111,
+            "1": 0.125,
+            "2": 0.0,
+            "3": 0.16666666666666666,
+            "4": 0.0,
+            "5": 0.0
+          }
+        },
+        "n": 40,
+        "n_per_k": {
+          "0": 9,
+          "1": 16,
+          "2": 3,
+          "3": 6,
+          "4": 5,
+          "5": 1
+        },
+        "slope": {
+          "dentate": {
+            "ci_high": 0.0972800453514739,
+            "ci_low": -0.060836309523809494,
+            "n_boot_valid": 10000,
+            "slope": 0.03484126984126985
+          },
+          "hybrid_rag": {
+            "ci_high": 0.023749999999999997,
+            "ci_low": -0.06833418367346937,
+            "n_boot_valid": 10000,
+            "slope": -0.021825396825396824
+          }
+        }
+      },
+      "leak": {
+        "diff": {
+          "hybrid_rag": {
+            "ci_high": 0.013532085561497284,
+            "ci_low": -0.18888888888888888,
+            "slope_diff": -0.14452380952380953
+          }
+        },
+        "k_levels": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "mean_by_k": {
+          "dentate": {
+            "0": 0.0,
+            "1": 0.0625,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "hybrid_rag": {
+            "0": 0.0,
+            "1": 0.1875,
+            "2": 0.3333333333333333,
+            "3": 0.16666666666666666,
+            "4": 0.2,
+            "5": 1.0
+          }
+        },
+        "n": 40,
+        "n_per_k": {
+          "0": 9,
+          "1": 16,
+          "2": 3,
+          "3": 6,
+          "4": 5,
+          "5": 1
+        },
+        "slope": {
+          "dentate": {
+            "ci_high": 0.0,
+            "ci_low": -0.019047619047619046,
+            "n_boot_valid": 10000,
+            "slope": -0.005357142857142857
+          },
+          "hybrid_rag": {
+            "ci_high": 0.18157142857142852,
+            "ci_low": -0.01875,
+            "n_boot_valid": 10000,
+            "slope": 0.13916666666666666
+          }
+        }
+      },
+      "n": 40,
+      "n_matched_ids": 40
+    }
+  },
+  "inputs": {
+    "bench_sha256": {
+      "babilong_qa1": "58d9caf0f7f5127640208e8eea5d0c57969f8449fc88e6d8a18e1923203523ed",
+      "babilong_qa1_scaling": "bdf64b3c6acd12392cecb2d16c5e9d69c40040a43a0a893aaf1a60190ddc6fc4",
+      "babilong_qa2": "b19381efcf5164f4e3c1d8dc9f79452b2a7d9b12d3597d918e49fe9ea99ab5d4"
+    },
+    "n_boot": 10000,
+    "runs": {
+      "B1": {
+        "dir": "run_20261120_055242_s7_B1_lfm3",
+        "sample_traces_sha256": "71ac29c4db2f9ba33b551e849217f3c3d272a64838561f39ff8c622b7f5cef1e"
+      },
+      "B4_slice": {
+        "dir": "run_20261120_062503_s7_B4_lfm3_slice",
+        "sample_traces_sha256": "35357270512c25fb296eff06c22963b2513f4a16530192feaa3fc3cf34cf20f4"
+      },
+      "B5": {
+        "dir": "run_20261120_062701_s7_B5_lfm3",
+        "sample_traces_sha256": "bd959218d48f925419b1209c2054d57e73cce7a4d50eb20a043a198074c26ae9"
+      },
+      "B6": {
+        "dir": "run_20261120_071539_s7_B6_lfm3",
+        "sample_traces_sha256": "e2d37d9e575350ccff4f4fadc3e5fd4c028711a6782b05df31fbe49dd19963e1"
+      },
+      "B6_full": {
+        "dir": "run_20261120_074148_s7_B6_lfm3_full",
+        "sample_traces_sha256": "e5a20e8f2d2168516fc9b18040da55b2443f10dac2486f61db80c9ed9d1cd0ea"
+      }
+    },
+    "script_sha256": "2cfb518a3e004a62f9f35dcb10946db303c431a156deb8a433f14e4c68d4b419",
+    "seed": 20261123
+  },
+  "k_by_id": {
+    "babilong_qa1_scaling_qa1_128k_000": 0.0,
+    "babilong_qa1_scaling_qa1_128k_001": 3.0,
+    "babilong_qa1_scaling_qa1_128k_003": 3.0,
+    "babilong_qa1_scaling_qa1_128k_004": 0.0,
+    "babilong_qa1_scaling_qa1_128k_005": 0.0,
+    "babilong_qa1_scaling_qa1_128k_006": 3.0,
+    "babilong_qa1_scaling_qa1_128k_007": 1.0,
+    "babilong_qa1_scaling_qa1_128k_008": 0.0,
+    "babilong_qa1_scaling_qa1_128k_009": 1.0,
+    "babilong_qa1_scaling_qa1_128k_010": 3.0,
+    "babilong_qa1_scaling_qa1_128k_012": 5.0,
+    "babilong_qa1_scaling_qa1_128k_016": 2.0,
+    "babilong_qa1_scaling_qa1_128k_017": 1.0,
+    "babilong_qa1_scaling_qa1_128k_018": 1.0,
+    "babilong_qa1_scaling_qa1_128k_019": 4.0,
+    "babilong_qa1_scaling_qa1_128k_021": 0.0,
+    "babilong_qa1_scaling_qa1_128k_022": 2.0,
+    "babilong_qa1_scaling_qa1_128k_024": 0.0,
+    "babilong_qa1_scaling_qa1_128k_025": 2.0,
+    "babilong_qa1_scaling_qa1_128k_026": 0.0,
+    "babilong_qa1_scaling_qa1_128k_028": 2.0,
+    "babilong_qa1_scaling_qa1_128k_029": 0.0,
+    "babilong_qa1_scaling_qa1_128k_030": 0.0,
+    "babilong_qa1_scaling_qa1_128k_031": 0.0,
+    "babilong_qa1_scaling_qa1_128k_032": 0.0,
+    "babilong_qa1_scaling_qa1_128k_033": 2.0,
+    "babilong_qa1_scaling_qa1_128k_034": 3.0,
+    "babilong_qa1_scaling_qa1_128k_037": 0.0,
+    "babilong_qa1_scaling_qa1_128k_038": 2.0,
+    "babilong_qa1_scaling_qa1_128k_039": 2.0,
+    "babilong_qa1_scaling_qa1_16k_001": 3.0,
+    "babilong_qa1_scaling_qa1_16k_002": 0.0,
+    "babilong_qa1_scaling_qa1_16k_004": 0.0,
+    "babilong_qa1_scaling_qa1_16k_005": 0.0,
+    "babilong_qa1_scaling_qa1_16k_009": 1.0,
+    "babilong_qa1_scaling_qa1_16k_010": 3.0,
+    "babilong_qa1_scaling_qa1_16k_011": 3.0,
+    "babilong_qa1_scaling_qa1_16k_012": 5.0,
+    "babilong_qa1_scaling_qa1_16k_014": 5.0,
+    "babilong_qa1_scaling_qa1_16k_015": 1.0,
+    "babilong_qa1_scaling_qa1_16k_016": 2.0,
+    "babilong_qa1_scaling_qa1_16k_017": 1.0,
+    "babilong_qa1_scaling_qa1_16k_019": 4.0,
+    "babilong_qa1_scaling_qa1_16k_020": 2.0,
+    "babilong_qa1_scaling_qa1_16k_021": 0.0,
+    "babilong_qa1_scaling_qa1_16k_022": 2.0,
+    "babilong_qa1_scaling_qa1_16k_023": 0.0,
+    "babilong_qa1_scaling_qa1_16k_025": 2.0,
+    "babilong_qa1_scaling_qa1_16k_026": 0.0,
+    "babilong_qa1_scaling_qa1_16k_027": 2.0,
+    "babilong_qa1_scaling_qa1_16k_029": 0.0,
+    "babilong_qa1_scaling_qa1_16k_030": 0.0,
+    "babilong_qa1_scaling_qa1_16k_031": 0.0,
+    "babilong_qa1_scaling_qa1_16k_032": 0.0,
+    "babilong_qa1_scaling_qa1_16k_033": 2.0,
+    "babilong_qa1_scaling_qa1_16k_034": 3.0,
+    "babilong_qa1_scaling_qa1_16k_035": 0.0,
+    "babilong_qa1_scaling_qa1_16k_037": 0.0,
+    "babilong_qa1_scaling_qa1_16k_038": 2.0,
+    "babilong_qa1_scaling_qa1_16k_039": 2.0,
+    "babilong_qa1_scaling_qa1_32k_000": 0.0,
+    "babilong_qa1_scaling_qa1_32k_001": 3.0,
+    "babilong_qa1_scaling_qa1_32k_002": 0.0,
+    "babilong_qa1_scaling_qa1_32k_003": 3.0,
+    "babilong_qa1_scaling_qa1_32k_004": 0.0,
+    "babilong_qa1_scaling_qa1_32k_006": 3.0,
+    "babilong_qa1_scaling_qa1_32k_007": 1.0,
+    "babilong_qa1_scaling_qa1_32k_009": 1.0,
+    "babilong_qa1_scaling_qa1_32k_011": 3.0,
+    "babilong_qa1_scaling_qa1_32k_013": 1.0,
+    "babilong_qa1_scaling_qa1_32k_014": 5.0,
+    "babilong_qa1_scaling_qa1_32k_015": 1.0,
+    "babilong_qa1_scaling_qa1_32k_016": 2.0,
+    "babilong_qa1_scaling_qa1_32k_017": 1.0,
+    "babilong_qa1_scaling_qa1_32k_018": 1.0,
+    "babilong_qa1_scaling_qa1_32k_019": 4.0,
+    "babilong_qa1_scaling_qa1_32k_021": 0.0,
+    "babilong_qa1_scaling_qa1_32k_022": 2.0,
+    "babilong_qa1_scaling_qa1_32k_023": 0.0,
+    "babilong_qa1_scaling_qa1_32k_024": 0.0,
+    "babilong_qa1_scaling_qa1_32k_026": 0.0,
+    "babilong_qa1_scaling_qa1_32k_027": 2.0,
+    "babilong_qa1_scaling_qa1_32k_028": 2.0,
+    "babilong_qa1_scaling_qa1_32k_029": 0.0,
+    "babilong_qa1_scaling_qa1_32k_031": 0.0,
+    "babilong_qa1_scaling_qa1_32k_033": 2.0,
+    "babilong_qa1_scaling_qa1_32k_034": 3.0,
+    "babilong_qa1_scaling_qa1_32k_036": 0.0,
+    "babilong_qa1_scaling_qa1_32k_037": 0.0,
+    "babilong_qa1_scaling_qa1_32k_039": 2.0,
+    "babilong_qa1_scaling_qa1_4k_000": 0.0,
+    "babilong_qa1_scaling_qa1_4k_002": 0.0,
+    "babilong_qa1_scaling_qa1_4k_003": 3.0,
+    "babilong_qa1_scaling_qa1_4k_004": 0.0,
+    "babilong_qa1_scaling_qa1_4k_005": 0.0,
+    "babilong_qa1_scaling_qa1_4k_007": 1.0,
+    "babilong_qa1_scaling_qa1_4k_008": 0.0,
+    "babilong_qa1_scaling_qa1_4k_010": 3.0,
+    "babilong_qa1_scaling_qa1_4k_011": 3.0,
+    "babilong_qa1_scaling_qa1_4k_012": 5.0,
+    "babilong_qa1_scaling_qa1_4k_014": 5.0,
+    "babilong_qa1_scaling_qa1_4k_015": 1.0,
+    "babilong_qa1_scaling_qa1_4k_017": 1.0,
+    "babilong_qa1_scaling_qa1_4k_018": 1.0,
+    "babilong_qa1_scaling_qa1_4k_019": 4.0,
+    "babilong_qa1_scaling_qa1_4k_020": 2.0,
+    "babilong_qa1_scaling_qa1_4k_021": 0.0,
+    "babilong_qa1_scaling_qa1_4k_022": 2.0,
+    "babilong_qa1_scaling_qa1_4k_024": 0.0,
+    "babilong_qa1_scaling_qa1_4k_025": 2.0,
+    "babilong_qa1_scaling_qa1_4k_026": 0.0,
+    "babilong_qa1_scaling_qa1_4k_028": 2.0,
+    "babilong_qa1_scaling_qa1_4k_029": 0.0,
+    "babilong_qa1_scaling_qa1_4k_030": 0.0,
+    "babilong_qa1_scaling_qa1_4k_031": 0.0,
+    "babilong_qa1_scaling_qa1_4k_032": 0.0,
+    "babilong_qa1_scaling_qa1_4k_034": 3.0,
+    "babilong_qa1_scaling_qa1_4k_036": 0.0,
+    "babilong_qa1_scaling_qa1_4k_037": 0.0,
+    "babilong_qa1_scaling_qa1_4k_038": 2.0,
+    "babilong_qa1_scaling_qa1_64k_001": 3.0,
+    "babilong_qa1_scaling_qa1_64k_002": 0.0,
+    "babilong_qa1_scaling_qa1_64k_003": 3.0,
+    "babilong_qa1_scaling_qa1_64k_004": 0.0,
+    "babilong_qa1_scaling_qa1_64k_006": 3.0,
+    "babilong_qa1_scaling_qa1_64k_009": 1.0,
+    "babilong_qa1_scaling_qa1_64k_010": 3.0,
+    "babilong_qa1_scaling_qa1_64k_011": 3.0,
+    "babilong_qa1_scaling_qa1_64k_012": 5.0,
+    "babilong_qa1_scaling_qa1_64k_014": 5.0,
+    "babilong_qa1_scaling_qa1_64k_015": 1.0,
+    "babilong_qa1_scaling_qa1_64k_016": 2.0,
+    "babilong_qa1_scaling_qa1_64k_017": 1.0,
+    "babilong_qa1_scaling_qa1_64k_018": 1.0,
+    "babilong_qa1_scaling_qa1_64k_019": 4.0,
+    "babilong_qa1_scaling_qa1_64k_020": 2.0,
+    "babilong_qa1_scaling_qa1_64k_022": 2.0,
+    "babilong_qa1_scaling_qa1_64k_024": 0.0,
+    "babilong_qa1_scaling_qa1_64k_025": 2.0,
+    "babilong_qa1_scaling_qa1_64k_026": 0.0,
+    "babilong_qa1_scaling_qa1_64k_027": 2.0,
+    "babilong_qa1_scaling_qa1_64k_028": 2.0,
+    "babilong_qa1_scaling_qa1_64k_029": 0.0,
+    "babilong_qa1_scaling_qa1_64k_033": 2.0,
+    "babilong_qa1_scaling_qa1_64k_034": 3.0,
+    "babilong_qa1_scaling_qa1_64k_035": 0.0,
+    "babilong_qa1_scaling_qa1_64k_036": 0.0,
+    "babilong_qa1_scaling_qa1_64k_037": 0.0,
+    "babilong_qa1_scaling_qa1_64k_038": 2.0,
+    "babilong_qa1_scaling_qa1_64k_039": 2.0,
+    "babilong_qa1_scaling_qa1_8k_001": 3.0,
+    "babilong_qa1_scaling_qa1_8k_002": 0.0,
+    "babilong_qa1_scaling_qa1_8k_004": 0.0,
+    "babilong_qa1_scaling_qa1_8k_005": 0.0,
+    "babilong_qa1_scaling_qa1_8k_006": 3.0,
+    "babilong_qa1_scaling_qa1_8k_007": 1.0,
+    "babilong_qa1_scaling_qa1_8k_008": 0.0,
+    "babilong_qa1_scaling_qa1_8k_009": 1.0,
+    "babilong_qa1_scaling_qa1_8k_011": 3.0,
+    "babilong_qa1_scaling_qa1_8k_012": 5.0,
+    "babilong_qa1_scaling_qa1_8k_013": 1.0,
+    "babilong_qa1_scaling_qa1_8k_014": 5.0,
+    "babilong_qa1_scaling_qa1_8k_015": 1.0,
+    "babilong_qa1_scaling_qa1_8k_016": 2.0,
+    "babilong_qa1_scaling_qa1_8k_017": 1.0,
+    "babilong_qa1_scaling_qa1_8k_018": 1.0,
+    "babilong_qa1_scaling_qa1_8k_020": 2.0,
+    "babilong_qa1_scaling_qa1_8k_022": 2.0,
+    "babilong_qa1_scaling_qa1_8k_024": 0.0,
+    "babilong_qa1_scaling_qa1_8k_027": 2.0,
+    "babilong_qa1_scaling_qa1_8k_028": 2.0,
+    "babilong_qa1_scaling_qa1_8k_029": 0.0,
+    "babilong_qa1_scaling_qa1_8k_031": 0.0,
+    "babilong_qa1_scaling_qa1_8k_032": 0.0,
+    "babilong_qa1_scaling_qa1_8k_033": 2.0,
+    "babilong_qa1_scaling_qa1_8k_035": 0.0,
+    "babilong_qa1_scaling_qa1_8k_036": 0.0,
+    "babilong_qa1_scaling_qa1_8k_037": 0.0,
+    "babilong_qa1_scaling_qa1_8k_038": 2.0,
+    "babilong_qa1_scaling_qa1_8k_039": 2.0
+  },
+  "k_definition": "k = len(babi_location_history(context_text, entity)) - 1 (closed intervals = earlier successive distinct locations in the sample's story; no LLM, no store)",
+  "primary": {
+    "acc": {
+      "diff": {
+        "base_llm": {
+          "ci_high": 0.12860165307168972,
+          "ci_low": 0.05794391818898966,
+          "slope_diff": 0.09765740921691674
+        },
+        "hybrid_rag": {
+          "ci_high": 0.12273925106164695,
+          "ci_low": 0.024802334009218347,
+          "slope_diff": 0.08096910081862202
+        }
+      },
+      "k_levels": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "mean_by_k": {
+        "base_llm": {
+          "0": 0.5294117647058824,
+          "1": 0.14814814814814814,
+          "2": 0.3023255813953488,
+          "3": 0.14814814814814814,
+          "4": 0.0,
+          "5": 0.1
+        },
+        "dentate": {
+          "0": 0.8970588235294118,
+          "1": 0.9629629629629629,
+          "2": 0.9534883720930233,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0
+        },
+        "hybrid_rag": {
+          "0": 0.5882352941176471,
+          "1": 0.14814814814814814,
+          "2": 0.20930232558139536,
+          "3": 0.3333333333333333,
+          "4": 0.2,
+          "5": 0.1
+        }
+      },
+      "n": 180,
+      "n_per_k": {
+        "0": 68,
+        "1": 27,
+        "2": 43,
+        "3": 27,
+        "4": 5,
+        "5": 10
+      },
+      "slope": {
+        "base_llm": {
+          "ci_high": -0.037314520181600176,
+          "ci_low": -0.10912865672362766,
+          "n_boot_valid": 10000,
+          "slope": -0.07844802003488734
+        },
+        "dentate": {
+          "ci_high": 0.03277470615405185,
+          "ci_low": 0.008028856487680971,
+          "n_boot_valid": 10000,
+          "slope": 0.0192093891820294
+        },
+        "hybrid_rag": {
+          "ci_high": -0.005498263759779366,
+          "ci_low": -0.10301281648146181,
+          "n_boot_valid": 10000,
+          "slope": -0.06175971163659263
+        }
+      }
+    },
+    "leak": {
+      "diff": {
+        "base_llm": {
+          "ci_high": -0.01769573287166814,
+          "ci_low": -0.11438049202611342,
+          "slope_diff": -0.0657192075796727
+        },
+        "hybrid_rag": {
+          "ci_high": 0.016777432256686448,
+          "ci_low": -0.08761010637317256,
+          "slope_diff": -0.029816660514334934
+        }
+      },
+      "k_levels": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "mean_by_k": {
+        "base_llm": {
+          "0": 0.0,
+          "1": 0.07407407407407407,
+          "2": 0.18604651162790697,
+          "3": 0.18518518518518517,
+          "4": 0.0,
+          "5": 0.5
+        },
+        "dentate": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.023255813953488372,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "hybrid_rag": {
+          "0": 0.0,
+          "1": 0.14814814814814814,
+          "2": 0.20930232558139536,
+          "3": 0.07407407407407407,
+          "4": 0.2,
+          "5": 0.2
+        }
+      },
+      "n": 180,
+      "n_per_k": {
+        "0": 68,
+        "1": 27,
+        "2": 43,
+        "3": 27,
+        "4": 5,
+        "5": 10
+      },
+      "slope": {
+        "base_llm": {
+          "ci_high": 0.11390097288915561,
+          "ci_low": 0.01694819024551781,
+          "n_boot_valid": 10000,
+          "slope": 0.06505475575243018
+        },
+        "dentate": {
+          "ci_high": 0.0,
+          "ci_low": -0.0022556390977443606,
+          "n_boot_valid": 10000,
+          "slope": -0.000664451827242525
+        },
+        "hybrid_rag": {
+          "ci_high": 0.08663644370472906,
+          "ci_low": -0.017387294718799923,
+          "n_boot_valid": 10000,
+          "slope": 0.02915220868709241
+        }
+      }
+    },
+    "n_matched_ids": 180,
+    "n_used": 180,
+    "panel": "A_primary_qa1_scaling",
+    "question_level_ols_sensitivity": {
+      "base_llm_acc_question_level_ols": -0.09892584892584892,
+      "base_llm_leak_question_level_ols": 0.07449757449757449,
+      "dentate_acc_question_level_ols": 0.02512127512127513,
+      "dentate_leak_question_level_ols": 0.0013860013860013862,
+      "hybrid_rag_acc_question_level_ols": -0.0932085932085932,
+      "hybrid_rag_leak_question_level_ols": 0.04054054054054054
+    },
+    "verdict": {
+      "clauses": {
+        "slope_lower_than_base_llm": {
+          "ci_high": -0.01769573287166814,
+          "ci_low": -0.11438049202611342,
+          "excludes_zero": true,
+          "pass": true,
+          "threshold": "CI of slope difference excludes 0 and is < 0",
+          "value": -0.0657192075796727
+        },
+        "slope_lower_than_hybrid_rag": {
+          "ci_high": 0.016777432256686448,
+          "ci_low": -0.08761010637317256,
+          "excludes_zero": false,
+          "pass": false,
+          "threshold": "CI of slope difference excludes 0 and is < 0",
+          "value": -0.029816660514334934
+        }
+      },
+      "config_hash_fields": {},
+      "details": {
+        "n_samples": 180,
+        "slopes": {
+          "base_llm": 0.06505475575243018,
+          "dentate": -0.000664451827242525,
+          "hybrid_rag": 0.02915220868709241
+        }
+      },
+      "inputs_hash": "dedb693e113df98fc4cd5e60a9e54ca6ea80c608cd234088d07779c47d107643",
+      "rule": "E-N4",
+      "verdict": "FAIL"
+    }
+  },
+  "rule": "E-N4",
+  "step": "1.7 N.4"
+}

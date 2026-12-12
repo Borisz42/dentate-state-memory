@@ -1,0 +1,294 @@
+{
+  "experiment": "EXP-67",
+  "step": "3.6b",
+  "rule": "E-A7",
+  "measurement_only": true,
+  "judge_model": "gemini-4-hydrogen-low",
+  "bootstrap_seed": 20261123,
+  "bootstrap_resamples": 10000,
+  "arms": [
+    "dentate",
+    "hybrid_rag"
+  ],
+  "kendall_tau": null,
+  "kendall_tau_status": "undefined (scoped 2-arm run: dentate, hybrid_rag; rank correlation requires >= 3 arms)",
+  "kendall_tau_rule_note": "With only two arms Kendall tau of the arm ranking is undefined. Per E-A7, tau < 0.6 goes to the user (Q17) and the contract is not changed by rule.",
+  "per_arm": {
+    "dentate": {
+      "pooled": {
+        "n": 210,
+        "bounded_acc": 0.5847619047619047,
+        "free_acc": 0.32,
+        "free_minus_bounded": {
+          "n": 210,
+          "mean_pp": -26.476190476190474,
+          "ci_low_pp": -33.04761904761905,
+          "ci_high_pp": -19.9047619047619
+        },
+        "ceiling_hits": 159,
+        "n_with_ceiling_flag": 210
+      },
+      "per_suite": {
+        "2wikimultihopqa_corpus": {
+          "n": 30,
+          "bounded_acc": 0.43333333333333335,
+          "free_acc": 0.1,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -33.33333333333333,
+            "ci_low_pp": -53.333333333333336,
+            "ci_high_pp": -13.333333333333334
+          }
+        },
+        "babilong_qa1": {
+          "n": 5,
+          "bounded_acc": 1.0,
+          "free_acc": 0.6,
+          "free_minus_bounded": {
+            "n": 5,
+            "mean_pp": -40.0,
+            "ci_low_pp": -80.0,
+            "ci_high_pp": 0.0
+          }
+        },
+        "babilong_qa15": {
+          "n": 6,
+          "bounded_acc": 0.6666666666666666,
+          "free_acc": 0.16666666666666666,
+          "free_minus_bounded": {
+            "n": 6,
+            "mean_pp": -50.0,
+            "ci_low_pp": -83.33333333333334,
+            "ci_high_pp": -16.666666666666664
+          }
+        },
+        "babilong_qa16": {
+          "n": 6,
+          "bounded_acc": 0.8333333333333334,
+          "free_acc": 0.16666666666666666,
+          "free_minus_bounded": {
+            "n": 6,
+            "mean_pp": -66.66666666666666,
+            "ci_low_pp": -100.0,
+            "ci_high_pp": -33.33333333333333
+          }
+        },
+        "babilong_qa2": {
+          "n": 8,
+          "bounded_acc": 0.75,
+          "free_acc": 0.25,
+          "free_minus_bounded": {
+            "n": 8,
+            "mean_pp": -50.0,
+            "ci_low_pp": -87.5,
+            "ci_high_pp": -12.5
+          }
+        },
+        "babilong_qa3": {
+          "n": 5,
+          "bounded_acc": 0.6,
+          "free_acc": 0.2,
+          "free_minus_bounded": {
+            "n": 5,
+            "mean_pp": -40.0,
+            "ci_low_pp": -80.0,
+            "ci_high_pp": 0.0
+          }
+        },
+        "hotpotqa_corpus": {
+          "n": 30,
+          "bounded_acc": 0.4,
+          "free_acc": 0.3333333333333333,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -6.666666666666667,
+            "ci_low_pp": -20.0,
+            "ci_high_pp": 6.666666666666667
+          }
+        },
+        "longmemeval_s": {
+          "n": 30,
+          "bounded_acc": 0.6,
+          "free_acc": 0.16666666666666666,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -43.333333333333336,
+            "ci_low_pp": -63.33333333333333,
+            "ci_high_pp": -23.333333333333332
+          }
+        },
+        "musique_corpus": {
+          "n": 30,
+          "bounded_acc": 0.13333333333333333,
+          "free_acc": 0.06666666666666667,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -6.666666666666667,
+            "ci_low_pp": -20.0,
+            "ci_high_pp": 6.666666666666667
+          }
+        },
+        "ruler_niah_multikey_3": {
+          "n": 30,
+          "bounded_acc": 1.0,
+          "free_acc": 0.9,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -10.0,
+            "ci_low_pp": -20.0,
+            "ci_high_pp": 0.0
+          }
+        },
+        "ruler_vt": {
+          "n": 30,
+          "bounded_acc": 0.76,
+          "free_acc": 0.4066666666666666,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -35.333333333333336,
+            "ci_low_pp": -58.00000000000001,
+            "ci_high_pp": -11.333333333333334
+          }
+        }
+      }
+    },
+    "hybrid_rag": {
+      "pooled": {
+        "n": 210,
+        "bounded_acc": 0.43428571428571444,
+        "free_acc": 0.3314285714285715,
+        "free_minus_bounded": {
+          "n": 210,
+          "mean_pp": -10.285714285714286,
+          "ci_low_pp": -16.19047619047619,
+          "ci_high_pp": -4.285714285714286
+        },
+        "ceiling_hits": 157,
+        "n_with_ceiling_flag": 210
+      },
+      "per_suite": {
+        "2wikimultihopqa_corpus": {
+          "n": 30,
+          "bounded_acc": 0.23333333333333334,
+          "free_acc": 0.16666666666666666,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -6.666666666666667,
+            "ci_low_pp": -23.333333333333332,
+            "ci_high_pp": 13.333333333333334
+          }
+        },
+        "babilong_qa1": {
+          "n": 5,
+          "bounded_acc": 0.8,
+          "free_acc": 0.0,
+          "free_minus_bounded": {
+            "n": 5,
+            "mean_pp": -80.0,
+            "ci_low_pp": -100.0,
+            "ci_high_pp": -40.0
+          }
+        },
+        "babilong_qa15": {
+          "n": 6,
+          "bounded_acc": 0.0,
+          "free_acc": 0.0,
+          "free_minus_bounded": {
+            "n": 6,
+            "mean_pp": 0.0,
+            "ci_low_pp": 0.0,
+            "ci_high_pp": 0.0
+          }
+        },
+        "babilong_qa16": {
+          "n": 6,
+          "bounded_acc": 0.3333333333333333,
+          "free_acc": 0.0,
+          "free_minus_bounded": {
+            "n": 6,
+            "mean_pp": -33.33333333333333,
+            "ci_low_pp": -66.66666666666666,
+            "ci_high_pp": 0.0
+          }
+        },
+        "babilong_qa2": {
+          "n": 8,
+          "bounded_acc": 0.125,
+          "free_acc": 0.0,
+          "free_minus_bounded": {
+            "n": 8,
+            "mean_pp": -12.5,
+            "ci_low_pp": -37.5,
+            "ci_high_pp": 0.0
+          }
+        },
+        "babilong_qa3": {
+          "n": 5,
+          "bounded_acc": 0.0,
+          "free_acc": 0.0,
+          "free_minus_bounded": {
+            "n": 5,
+            "mean_pp": 0.0,
+            "ci_low_pp": 0.0,
+            "ci_high_pp": 0.0
+          }
+        },
+        "hotpotqa_corpus": {
+          "n": 30,
+          "bounded_acc": 0.4666666666666667,
+          "free_acc": 0.5666666666666667,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": 10.0,
+            "ci_low_pp": -10.0,
+            "ci_high_pp": 30.0
+          }
+        },
+        "longmemeval_s": {
+          "n": 30,
+          "bounded_acc": 0.36666666666666664,
+          "free_acc": 0.26666666666666666,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -10.0,
+            "ci_low_pp": -30.0,
+            "ci_high_pp": 10.0
+          }
+        },
+        "musique_corpus": {
+          "n": 30,
+          "bounded_acc": 0.26666666666666666,
+          "free_acc": 0.16666666666666666,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -10.0,
+            "ci_low_pp": -26.666666666666668,
+            "ci_high_pp": 6.666666666666667
+          }
+        },
+        "ruler_niah_multikey_3": {
+          "n": 30,
+          "bounded_acc": 1.0,
+          "free_acc": 0.9666666666666667,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -3.3333333333333335,
+            "ci_low_pp": -10.0,
+            "ci_high_pp": 0.0
+          }
+        },
+        "ruler_vt": {
+          "n": 30,
+          "bounded_acc": 0.47333333333333333,
+          "free_acc": 0.18666666666666668,
+          "free_minus_bounded": {
+            "n": 30,
+            "mean_pp": -28.666666666666668,
+            "ci_low_pp": -43.33333333333333,
+            "ci_high_pp": -13.999999999999998
+          }
+        }
+      }
+    }
+  }
+}

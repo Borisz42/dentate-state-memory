@@ -1,0 +1,152 @@
+{
+ "e_o1b": {
+  "clauses": {
+   "babi_retention_ge_95pct": {
+    "counts": {
+     "k": 26594,
+     "n": 1213004,
+     "p": 0.021924082690576455,
+     "wilson_high": 0.022186194424951386,
+     "wilson_low": 0.021664998981061286
+    },
+    "pass": false,
+    "threshold": 0.95,
+    "value": 0.021924082690576455
+   },
+   "g33_clean": {
+    "pass": true,
+    "threshold": true,
+    "value": true
+   },
+   "genuine_retention_ge_95pct": {
+    "counts": {
+     "k": 1,
+     "n": 30,
+     "p": 0.03333333333333333,
+     "wilson_high": 0.16670390991409173,
+     "wilson_low": 0.005908590381612455
+    },
+    "pass": false,
+    "report_only_below_30_judge2": false,
+    "threshold": 0.95,
+    "value": 0.03333333333333333
+   },
+   "judge2_pairs_ge_30": {
+    "deciding": false,
+    "pass": true,
+    "threshold": 30,
+    "value": 35
+   },
+   "mlr_falls_ge_60pct_rel_or_le_10pct_abs": {
+    "base": {
+     "k": 49,
+     "n": 49,
+     "p": 1.0,
+     "wilson_high": 0.9999999999999999,
+     "wilson_low": 0.9273021807795035
+    },
+    "gate": {
+     "k": 2,
+     "n": 49,
+     "p": 0.04081632653061224,
+     "wilson_high": 0.13713032306080064,
+     "wilson_low": 0.011265633366185787
+    },
+    "n_read": 60,
+    "pass": true,
+    "threshold": {
+     "abs": 0.1,
+     "rel": 0.6
+    },
+    "value": {
+     "gate_mlr": 0.04081632653061224,
+     "relative_fall": 0.9591836734693877
+    }
+   },
+   "t5_closure_precision_rises_ci_above_0": {
+    "ci": {
+     "ci_high": 0.012318436513981049,
+     "ci_low": -0.05930807248764415,
+     "n": 1376,
+     "value": -0.02981818181818182
+    },
+    "pass": false,
+    "threshold": 0.0,
+    "value": -0.02981818181818182
+   }
+  },
+  "config_hash_fields": {},
+  "details": {},
+  "inputs_hash": "d9ba304a1c2385c839cf3f95316478fba7c839e87555d590180487f35413dd42",
+  "rule": "E-O1b",
+  "verdict": "FAIL"
+ },
+ "e_o1d": {
+  "clauses": {
+   "babi_retention_ge_95pct": {
+    "counts": {
+     "k": 1157142,
+     "n": 1213004,
+     "p": 0.9539473901157787,
+     "wilson_high": 0.9543189525298361,
+     "wilson_low": 0.953572952501502
+    },
+    "pass": true,
+    "threshold": 0.95,
+    "value": 0.9539473901157787
+   },
+   "half2_fsr_falls_ge_30pct_rel": {
+    "fsr_base": 0.4643377001455604,
+    "fsr_gate": 0.38719068413391555,
+    "pass": false,
+    "threshold": 0.3,
+    "value": 0.1661442006269593
+   },
+   "half2_genuine_retention_ge_90pct": {
+    "counts": {
+     "k": 13,
+     "n": 13,
+     "p": 1.0,
+     "wilson_high": 0.9999999999999999,
+     "wilson_low": 0.7719046276458016
+    },
+    "pass": true,
+    "report_only_below_30_judge2": false,
+    "threshold": 0.9,
+    "value": 1.0
+   },
+   "half2_precision_rises_ci_above_0": {
+    "ci": {
+     "ci_high": 0.01229512375976552,
+     "ci_low": 0.0035460949247381702,
+     "n": 687,
+     "value": 0.007438355572828952
+    },
+    "pass": true,
+    "threshold": 0.0,
+    "value": 0.007438355572828952
+   },
+   "judge2_pairs_ge_30": {
+    "deciding": false,
+    "pass": true,
+    "threshold": 30,
+    "value": 35
+   },
+   "tau_found_on_half1": {
+    "pass": true,
+    "threshold": ">= 90 % genuine retention on half 1",
+    "value": 0.001545
+   }
+  },
+  "config_hash_fields": {},
+  "details": {
+   "g21_off_equal": true,
+   "n_half1": 689,
+   "n_half2": 687,
+   "tau": 0.001545
+  },
+  "inputs_hash": "d65840269516069b8eb39f533c1e00c4c01f27bbf1ae84c288b9d8861a610db7",
+  "rule": "E-O1d",
+  "verdict": "FAIL"
+ }
+}

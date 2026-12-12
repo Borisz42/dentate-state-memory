@@ -1,0 +1,90 @@
+{
+ "e_o1c": {
+  "babi_false_merges": {
+   "count": 338911,
+   "examples": [
+    {
+     "alias_name": "month",
+     "canonical_name": "one calendar month",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "lemonade",
+     "canonical_name": "glass of lemonade",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "heap",
+     "canonical_name": "scrap-heap",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "drive",
+     "canonical_name": "two hours' drive",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "But",
+     "canonical_name": ", but",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "pinnacle",
+     "canonical_name": "ornamental wrought-iron\npinnacle",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "dogs",
+     "canonical_name": "pet dogs",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "numbers",
+     "canonical_name": "Large numbers",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "doors",
+     "canonical_name": "casement doors",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    },
+    {
+     "alias_name": "kitchen",
+     "canonical_name": "Soup Kitchen",
+     "store": "babilong_qa1/babilong_qa1_qa1_128k_000"
+    }
+   ],
+   "n_stores": 1242
+  },
+  "boxes_ambiref": {
+   "acc_base": 0.199143,
+   "acc_gate": 0.214133,
+   "delta_pp": 1.4989,
+   "n": 467
+  },
+  "boxes_base": {
+   "acc_base": 0.293991,
+   "acc_gate": 0.293991,
+   "delta_pp": 0.0,
+   "n": 466
+  },
+  "clauses": {
+   "babi_false_merges_eq_0": false,
+   "boxes_base_no_regression": true,
+   "dup_fall_ge_15pct_or_ambiref_ge_2pp": true
+  },
+  "longmemeval_open_slot_duplicates": {
+   "base": 31566,
+   "gate": 0,
+   "n_stores": 520,
+   "relative_fall": 1.0
+  },
+  "verdict": "FAIL"
+ },
+ "meta": {
+  "canon_tau": 0.85,
+  "judged_dir": "output/v9_runs/EXP-57/judged",
+  "seed": 0,
+  "stores_root": "data/cache/stores/gliner_relex_v9_0"
+ }
+}

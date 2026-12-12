@@ -1,0 +1,273 @@
+{
+  "rule": "E-S2",
+  "judge_model": "gemini-4-hydrogen-low",
+  "summary": {
+    "n_paired": 100,
+    "n_identical_predictions": 85,
+    "n_changed_predictions": 15,
+    "n_changed_prompts": 36,
+    "prompt_change_source": "full_prompt",
+    "g44c_noise_flip_rate": 0.0
+  },
+  "ku_tr": {
+    "n_paired": 42,
+    "n_judged": 42,
+    "judge_base": 0.5714285714285714,
+    "judge_new": 0.5714285714285714,
+    "judge_delta": 0.0,
+    "judge_delta_pp": 0.0,
+    "em_base": 0.2857142857142857,
+    "em_new": 0.2857142857142857,
+    "em_delta": 0.0,
+    "em_delta_pp": 0.0,
+    "judge_wins_new": 1,
+    "judge_wins_base": 1,
+    "judge_ties": 40,
+    "delta": 0.0,
+    "ci_low": -0.07142857142857142,
+    "ci_high": 0.07142857142857142,
+    "delta_pp": 0.0,
+    "ci_low_pp": -7.142857142857142,
+    "ci_high_pp": 7.142857142857142,
+    "bootstrap_seed": 20261123,
+    "bootstrap_resamples": 10000
+  },
+  "by_type": {
+    "knowledge-update": {
+      "n_paired": 15,
+      "n_judged": 15,
+      "judge_base": 0.8666666666666667,
+      "judge_new": 0.8,
+      "judge_delta": -0.06666666666666665,
+      "judge_delta_pp": -6.666666666666665,
+      "em_base": 0.4666666666666667,
+      "em_new": 0.4,
+      "em_delta": -0.06666666666666665,
+      "em_delta_pp": -6.666666666666665,
+      "judge_wins_new": 0,
+      "judge_wins_base": 1,
+      "judge_ties": 14
+    },
+    "multi-session": {
+      "n_paired": 27,
+      "n_judged": 27,
+      "judge_base": 0.3333333333333333,
+      "judge_new": 0.2962962962962963,
+      "judge_delta": -0.037037037037037035,
+      "judge_delta_pp": -3.7037037037037033,
+      "em_base": 0.25925925925925924,
+      "em_new": 0.2222222222222222,
+      "em_delta": -0.037037037037037035,
+      "em_delta_pp": -3.7037037037037033,
+      "judge_wins_new": 0,
+      "judge_wins_base": 1,
+      "judge_ties": 26
+    },
+    "single-session-assistant": {
+      "n_paired": 11,
+      "n_judged": 11,
+      "judge_base": 0.6363636363636364,
+      "judge_new": 0.6363636363636364,
+      "judge_delta": 0.0,
+      "judge_delta_pp": 0.0,
+      "em_base": 0.18181818181818182,
+      "em_new": 0.18181818181818182,
+      "em_delta": 0.0,
+      "em_delta_pp": 0.0,
+      "judge_wins_new": 0,
+      "judge_wins_base": 0,
+      "judge_ties": 11
+    },
+    "single-session-preference": {
+      "n_paired": 6,
+      "n_judged": 6,
+      "judge_base": 0.16666666666666666,
+      "judge_new": 0.16666666666666666,
+      "judge_delta": 0.0,
+      "judge_delta_pp": 0.0,
+      "em_base": 0.0,
+      "em_new": 0.0,
+      "em_delta": 0.0,
+      "em_delta_pp": 0.0,
+      "judge_wins_new": 0,
+      "judge_wins_base": 0,
+      "judge_ties": 6
+    },
+    "single-session-user": {
+      "n_paired": 14,
+      "n_judged": 14,
+      "judge_base": 0.8571428571428571,
+      "judge_new": 0.8571428571428571,
+      "judge_delta": 0.0,
+      "judge_delta_pp": 0.0,
+      "em_base": 0.42857142857142855,
+      "em_new": 0.42857142857142855,
+      "em_delta": 0.0,
+      "em_delta_pp": 0.0,
+      "judge_wins_new": 0,
+      "judge_wins_base": 0,
+      "judge_ties": 14
+    },
+    "temporal-reasoning": {
+      "n_paired": 27,
+      "n_judged": 27,
+      "judge_base": 0.4074074074074074,
+      "judge_new": 0.4444444444444444,
+      "judge_delta": 0.037037037037037035,
+      "judge_delta_pp": 3.7037037037037033,
+      "em_base": 0.18518518518518517,
+      "em_new": 0.2222222222222222,
+      "em_delta": 0.037037037037037035,
+      "em_delta_pp": 3.7037037037037033,
+      "judge_wins_new": 1,
+      "judge_wins_base": 0,
+      "judge_ties": 26
+    }
+  },
+  "other_types": {
+    "multi-session": {
+      "n_paired": 27,
+      "n_judged": 27,
+      "judge_base": 0.3333333333333333,
+      "judge_new": 0.2962962962962963,
+      "judge_delta": -0.037037037037037035,
+      "judge_delta_pp": -3.7037037037037033,
+      "em_base": 0.25925925925925924,
+      "em_new": 0.2222222222222222,
+      "em_delta": -0.037037037037037035,
+      "em_delta_pp": -3.7037037037037033,
+      "judge_wins_new": 0,
+      "judge_wins_base": 1,
+      "judge_ties": 26
+    },
+    "single-session-assistant": {
+      "n_paired": 11,
+      "n_judged": 11,
+      "judge_base": 0.6363636363636364,
+      "judge_new": 0.6363636363636364,
+      "judge_delta": 0.0,
+      "judge_delta_pp": 0.0,
+      "em_base": 0.18181818181818182,
+      "em_new": 0.18181818181818182,
+      "em_delta": 0.0,
+      "em_delta_pp": 0.0,
+      "judge_wins_new": 0,
+      "judge_wins_base": 0,
+      "judge_ties": 11
+    },
+    "single-session-preference": {
+      "n_paired": 6,
+      "n_judged": 6,
+      "judge_base": 0.16666666666666666,
+      "judge_new": 0.16666666666666666,
+      "judge_delta": 0.0,
+      "judge_delta_pp": 0.0,
+      "em_base": 0.0,
+      "em_new": 0.0,
+      "em_delta": 0.0,
+      "em_delta_pp": 0.0,
+      "judge_wins_new": 0,
+      "judge_wins_base": 0,
+      "judge_ties": 6
+    },
+    "single-session-user": {
+      "n_paired": 14,
+      "n_judged": 14,
+      "judge_base": 0.8571428571428571,
+      "judge_new": 0.8571428571428571,
+      "judge_delta": 0.0,
+      "judge_delta_pp": 0.0,
+      "em_base": 0.42857142857142855,
+      "em_new": 0.42857142857142855,
+      "em_delta": 0.0,
+      "em_delta_pp": 0.0,
+      "judge_wins_new": 0,
+      "judge_wins_base": 0,
+      "judge_ties": 14
+    }
+  },
+  "abstention": {
+    "n_paired": 6,
+    "n_judged": 6,
+    "judge_base": 0.0,
+    "judge_new": 0.0,
+    "judge_delta": 0.0,
+    "judge_delta_pp": 0.0,
+    "em_base": 0.0,
+    "em_new": 0.0,
+    "em_delta": 0.0,
+    "em_delta_pp": 0.0,
+    "judge_wins_new": 0,
+    "judge_wins_base": 0,
+    "judge_ties": 6
+  },
+  "non_abstention": {
+    "n_paired": 94,
+    "n_judged": 94,
+    "judge_base": 0.5638297872340425,
+    "judge_new": 0.5531914893617021,
+    "judge_delta": -0.010638297872340385,
+    "judge_delta_pp": -1.0638297872340385,
+    "em_base": 0.2872340425531915,
+    "em_new": 0.2765957446808511,
+    "em_delta": -0.010638297872340441,
+    "em_delta_pp": -1.063829787234044,
+    "judge_wins_new": 1,
+    "judge_wins_base": 2,
+    "judge_ties": 91
+  },
+  "verdict": {
+    "rule": "E-S2",
+    "rule_text": "Headroom first (CPU): share of LongMemEval_S dev KU + TR rows where TT produces a view >= 15 %; else stop, 'no headroom'. Adopt if, against the decision baseline with S.1, judge accuracy on dev KU + TR rises (paired CI above 0), no other LongMemEval type drops > 5 pp, and every suite without metadata timestamps is byte-identical.",
+    "headroom": {
+      "path": "output\\v9_runs\\EXP-53\\S2\\headroom.json",
+      "present": true,
+      "n": 42,
+      "n_view": 17,
+      "share": 0.40476190476190477,
+      "pass": true,
+      "by_type": {
+        "knowledge-update": {
+          "n": 15,
+          "n_view": 4
+        },
+        "temporal-reasoning": {
+          "n": 27,
+          "n_view": 13
+        }
+      }
+    },
+    "clauses": {
+      "headroom_ge_15pct": {
+        "pass": true,
+        "share": 0.40476190476190477,
+        "threshold": 0.15,
+        "n": 42,
+        "n_view": 17
+      },
+      "ku_tr_rises_ci_above_0": {
+        "pass": false,
+        "n": 42,
+        "delta_pp": 0.0,
+        "ci_low_pp": -7.142857142857142,
+        "ci_high_pp": 7.142857142857142
+      },
+      "no_other_lme_type_drops_gt_5pp": {
+        "pass": true,
+        "min_delta_pp": -3.7037037037037033,
+        "limit_pp": -5.0,
+        "by_type_delta_pp": {
+          "multi-session": -3.7037037037037033,
+          "single-session-assistant": 0.0,
+          "single-session-preference": 0.0,
+          "single-session-user": 0.0
+        }
+      },
+      "no_metadata_suites_byte_identical_g21": {
+        "pass": true,
+        "g21_ok": true
+      }
+    },
+    "all_clauses_pass": false
+  }
+}

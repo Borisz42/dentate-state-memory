@@ -1,0 +1,3862 @@
+{
+ "version": 1,
+ "note": "M.1 audited legacy English-word rules (plan09 step 1.3, G33). Replacements: plans/plan10.md M.2-M.5, N.5. Regenerate only with scripts/audit_language_rules.py --write.",
+ "entries": [
+  {
+   "key": "src/ingestion/event_time.py::<module>:MONTH_NUMBERS::dfe87f97824c",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "<module>:MONTH_NUMBERS",
+   "kind": "wordlist",
+   "first_line": 26,
+   "literal": "january | february | march | april | may | june | july | august | september | october | november | december | jan | feb | mar | apr | jun | jul | aug | sep | se"
+  },
+  {
+   "key": "src/ingestion/event_time.py::<module>:_WEEKDAYS::a29034fcdffc",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "<module>:_WEEKDAYS",
+   "kind": "wordlist",
+   "first_line": 33,
+   "literal": "monday | tuesday | wednesday | thursday | friday | saturday | sunday"
+  },
+  {
+   "key": "src/ingestion/event_time.py::<module>:_NUMBER_WORDS::bd8813ef45d3",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "<module>:_NUMBER_WORDS",
+   "kind": "wordlist",
+   "first_line": 34,
+   "literal": "an | one | two | three | four | five | six | seven | eight | nine | ten | eleven | twelve"
+  },
+  {
+   "key": "src/ingestion/event_time.py::<module>:_AFTER_YEAR::5ec3bda6bc7c",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "<module>:_AFTER_YEAR",
+   "kind": "wordlist",
+   "first_line": 103,
+   "literal": "and | or | but | nor | so | yet | when | while | as | at | on | to | through | until | till | before | after | since | by | from | with | the | an | he | she | "
+  },
+  {
+   "key": "src/ingestion/event_time.py::_year_is_quantity::9b8584f086c6",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_year_is_quantity",
+   "kind": "regex_script",
+   "first_line": 110,
+   "literal": "\\s+([A-Za-z]+)"
+  },
+  {
+   "key": "src/ingestion/event_time.py::parse_anchor_date::a2620cbc10f5",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "parse_anchor_date",
+   "kind": "compare",
+   "first_line": 131,
+   "literal": "day"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_absolute_candidates::7be704689fb4",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_absolute_candidates",
+   "kind": "regex",
+   "first_line": 160,
+   "literal": "\\b(?:in|since|during|from|until|by|circa|c\\.)\\s+(?P<year>1[5-9]\\d\\d|20\\d\\d)\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_absolute_candidates::30663b271e23",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_absolute_candidates",
+   "kind": "regex",
+   "first_line": 165,
+   "literal": "\\bthe\\s+year\\s+(?P<year>1[5-9]\\d\\d|20\\d\\d)\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::78b0f8112509",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 182,
+   "literal": "\\bthe day before yesterday\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::a345df01e69d",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 184,
+   "literal": "\\bthe day after tomorrow\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::153898d93b5b",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 186,
+   "literal": "\\b(?:yesterday|last night)\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::0f7cf0d54efe",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 188,
+   "literal": "\\btomorrow\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::cfbd3955002d",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 190,
+   "literal": "\\b(?:today|tonight|earlier today|this (?:morning|afternoon|evening))\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates.shifted::a2620cbc10f5",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates.shifted",
+   "kind": "compare",
+   "first_line": 198,
+   "literal": "day"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates.shifted::c0ee32d825d6",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates.shifted",
+   "kind": "compare",
+   "first_line": 200,
+   "literal": "week"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates.shifted::021710fa7866",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates.shifted",
+   "kind": "compare",
+   "first_line": 202,
+   "literal": "month"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::a5584b421191",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 213,
+   "literal": "\\s+ago\\b"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::be4f1470b9cb",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 215,
+   "literal": "\\bin\\s+"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::618b9499a42b",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 217,
+   "literal": "\\b(?P<dir>last|previous|next|this|coming|past)\\s+"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::066d94182ca7",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "wordlist",
+   "first_line": 219,
+   "literal": "last | previous | past"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::0dd36fa54628",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "wordlist",
+   "first_line": 219,
+   "literal": "next | coming"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::8dc90e34e647",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 221,
+   "literal": "\\b(?P<dir>last|next|this)\\s+"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::213ed3ea453b",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "compare",
+   "first_line": 224,
+   "literal": "last"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::edee9402d198",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "compare",
+   "first_line": 226,
+   "literal": "next"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::bc5e64f65ee9",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "regex",
+   "first_line": 231,
+   "literal": "\\b(?P<dir>last|next|this|in|during|since)\\s+"
+  },
+  {
+   "key": "src/ingestion/event_time.py::_relative_candidates::c2543fff3bfa",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "_relative_candidates",
+   "kind": "compare",
+   "first_line": 240,
+   "literal": "this"
+  },
+  {
+   "key": "src/ingestion/event_time.py::<module>:_DATE_HEADER_RE::1f2e663c415b",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "<module>:_DATE_HEADER_RE",
+   "kind": "regex",
+   "first_line": 333,
+   "literal": "(?:^|\\n)(?:Session )?Date: ([^\\n]*)"
+  },
+  {
+   "key": "src/ingestion/event_time.py::sample_dated_edges::3f3d3af9980e",
+   "file": "src/ingestion/event_time.py",
+   "symbol": "sample_dated_edges",
+   "kind": "wordlist",
+   "first_line": 570,
+   "literal": "id | sentence | parsed"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::<module>:_SPACY_MODEL::1593f06c8ef7",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "<module>:_SPACY_MODEL",
+   "kind": "model",
+   "first_line": 45,
+   "literal": "en_core_web_sm"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::background_provenance::78c8779f64be",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "background_provenance",
+   "kind": "wordlist",
+   "first_line": 99,
+   "literal": "package | version | function | sources"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_verb_phrase::700e4290f1e6",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_verb_phrase",
+   "kind": "compare",
+   "first_line": 200,
+   "literal": "prt"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_subject_of::bb1854bd3e3c",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_subject_of",
+   "kind": "wordlist",
+   "first_line": 208,
+   "literal": "nsubj | nsubjpass"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_subject_of::5047aaac53a4",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_subject_of",
+   "kind": "compare",
+   "first_line": 210,
+   "literal": "conj"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_pobj_of::54ebb5e220be",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_pobj_of",
+   "kind": "compare",
+   "first_line": 217,
+   "literal": "pobj"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_verb_patterns::59dd08b2cbc8",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_verb_patterns",
+   "kind": "compare",
+   "first_line": 230,
+   "literal": "auxpass"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_verb_patterns::77810dca6fc5",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_verb_patterns",
+   "kind": "compare",
+   "first_line": 230,
+   "literal": "nsubjpass"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_verb_patterns::8127f2faa0cc",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_verb_patterns",
+   "kind": "wordlist",
+   "first_line": 234,
+   "literal": "dobj | obj"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_verb_patterns::5a8d6313907b",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_verb_patterns",
+   "kind": "wordlist",
+   "first_line": 236,
+   "literal": "prep | agent"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_noun_with_of::2916a72bc301",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_noun_with_of",
+   "kind": "compare",
+   "first_line": 245,
+   "literal": "prep"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_noun_patterns::722dfc27638a",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_noun_patterns",
+   "kind": "wordlist",
+   "first_line": 257,
+   "literal": "appos | compound"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_noun_patterns::ab2a8fc0b63d",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_noun_patterns",
+   "kind": "wordlist",
+   "first_line": 259,
+   "literal": "attr | acomp"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_noun_patterns::b0b1058d0683",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_noun_patterns",
+   "kind": "wordlist",
+   "first_line": 264,
+   "literal": "appos | attr"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_extract_noun_patterns::68616440639c",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_extract_noun_patterns",
+   "kind": "compare",
+   "first_line": 272,
+   "literal": "poss"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::_subject_of_copula::f4b7c361b086",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "_subject_of_copula",
+   "kind": "compare",
+   "first_line": 279,
+   "literal": "nsubj"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::LabelSet.to_meta::9d374925f59f",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "LabelSet.to_meta",
+   "kind": "wordlist",
+   "first_line": 600,
+   "literal": "members | sha256 | sample | background | thresholds"
+  },
+  {
+   "key": "src/ingestion/label_induction.py::label_set_hash::e0060f0734cc",
+   "file": "src/ingestion/label_induction.py",
+   "symbol": "label_set_hash",
+   "kind": "wordlist",
+   "first_line": 664,
+   "literal": "relation | entity | dropped"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::<module>:_KNOWN_NON_ACCOUNT_ENTITIES::f4258b3d25d9",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "<module>:_KNOWN_NON_ACCOUNT_ENTITIES",
+   "kind": "wordlist",
+   "first_line": 61,
+   "literal": "hervé | william ii | william the conqueror | the normans | normans | henry i | king charles iii | richard i | charles iii | king harold ii | harold ii | edward "
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::_is_valid_variable_or_key_ident::6e0539d28d74",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "_is_valid_variable_or_key_ident",
+   "kind": "regex",
+   "first_line": 76,
+   "literal": "^(?:VAR|KEY|TOKEN|ACC|REG)[_\\-A-Za-z0-9]+$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::_is_valid_variable_or_key_ident::a68d6d557ef5",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "_is_valid_variable_or_key_ident",
+   "kind": "wordlist",
+   "first_line": 78,
+   "literal": "answer | temporary | temporary code | binary | total | input | code | system | log | the | value"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor._clean_extracted_span::abbb92873a2d",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor._clean_extracted_span",
+   "kind": "regex",
+   "first_line": 117,
+   "literal": "^(?:is\\s+not|are\\s+not|was\\s+not|were\\s+not|does\\s+not|do\\s+not|did\\s+not|cannot|not|never|non)\\s+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor._clean_extracted_span::af861af56155",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor._clean_extracted_span",
+   "kind": "regex",
+   "first_line": 128,
+   "literal": "^(?:is|are|was|were|be|been|does|do|did|has|have|had)\\s+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor._clean_extracted_span::3801eafc5dd7",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor._clean_extracted_span",
+   "kind": "regex",
+   "first_line": 132,
+   "literal": "\\s+(?:is|are|was|were|to|by)$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor._clean_extracted_span::45cd4857c3d8",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor._clean_extracted_span",
+   "kind": "regex",
+   "first_line": 139,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor._clean_extracted_span::ff8375b3587c",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor._clean_extracted_span",
+   "kind": "regex",
+   "first_line": 142,
+   "literal": "^(?:is|are|was|were|be|been|does|do|did|has|have|had|the|a|an)$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.extract_turn_date_qualifier::ddb65aa63032",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.extract_turn_date_qualifier",
+   "kind": "regex",
+   "first_line": 168,
+   "literal": "\\b(?:in\\s+|on\\s+)?((?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}|\\d{4}-\\d{2}-\\d{2}|\\d{4}-\\d{2}|(?:19|20)\\d{2"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.extract_turn_date_qualifier::c187259032d0",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.extract_turn_date_qualifier",
+   "kind": "regex",
+   "first_line": 179,
+   "literal": "^(?:in|on|at|during)\\s+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.extract_turn_date_qualifier::43b5159de362",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.extract_turn_date_qualifier",
+   "kind": "regex_script",
+   "first_line": 187,
+   "literal": "^([A-Za-z]+)\\s+(\\d{4})$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.extract_turn_date_qualifier::cae8a075dd07",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.extract_turn_date_qualifier",
+   "kind": "regex_script",
+   "first_line": 194,
+   "literal": "^(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.extract_turn_date_qualifier::2321ad2b1197",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.extract_turn_date_qualifier",
+   "kind": "regex_script",
+   "first_line": 202,
+   "literal": "^([A-Za-z]+)\\s+(\\d{1,2}),?\\s+(\\d{4})$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.parse_gliner_quantity_span::c14434b58645",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.parse_gliner_quantity_span",
+   "kind": "regex_script",
+   "first_line": 232,
+   "literal": "\\d+[a-zA-Z]{2,}\\d+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.parse_gliner_quantity_span::161f46840718",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.parse_gliner_quantity_span",
+   "kind": "regex_script",
+   "first_line": 235,
+   "literal": "^([-+]?\\d+(?:\\.\\d+)?)(?:\\s*([a-zA-Z]+))?$"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.parse_gliner_quantity_span::8a2fde6d3ed8",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.parse_gliner_quantity_span",
+   "kind": "regex_script",
+   "first_line": 237,
+   "literal": "\\b([-+]?\\d+(?:\\.\\d+)?)(?:\\s*([a-zA-Z]+))?\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::92696e4cc705",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "compare",
+   "first_line": 285,
+   "literal": "adjective, trait, or state"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::4276814f14f7",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 290,
+   "literal": "number, quantity, or money | account, variable, or identifier"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::245b05704584",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "compare",
+   "first_line": 291,
+   "literal": "date or time"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::7b7f479fc64e",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 338,
+   "literal": "\\band\\b|&|,"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::e3c2b78b7010",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 342,
+   "literal": "^(?:they|someone|something|it|all)\\s+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::8b2af1b14e39",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 354,
+   "literal": "\\bnot\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::404526833766",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 377,
+   "literal": "\\b(is not|lacks|not)\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::696f0db5dfdb",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 382,
+   "literal": "here | there | now | then | true | false | unknown"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::557f25551671",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "compare",
+   "first_line": 386,
+   "literal": "not"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::3722425a9bc5",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 406,
+   "literal": "deposit | withdraw"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::36505a51c8b4",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 418,
+   "literal": "^account\\s+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::baf19bd104da",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 450,
+   "literal": "var_\\d+"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::493ccc498258",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 572,
+   "literal": "\\s+\\band\\b\\s+|&|,"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::1510e2b8fea5",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 650,
+   "literal": "person | organization"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::a50b6df19157",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 654,
+   "literal": "location | facility"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::18a43bffcff8",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 677,
+   "literal": "\\b(?:moved to|journeyed to|went to|went back to|travelled to|traveled to|walked to|ran to|headed to|is in|was in|is at|was at|in|at)\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::6fa40c8ec79e",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 708,
+   "literal": "^(?:\\[([^\\]]{2,80})\\]|Title:\\s*([^\\n]{2,80})|Passage\\s+\\d+:\\s*\\[?([^\\]\\n:]{2,80})\\]?)"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::b4eff26e4599",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 719,
+   "literal": "person | organization | work | location | event"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::4f1dd80f027f",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "wordlist",
+   "first_line": 745,
+   "literal": "person | organization | location | facility | work | event"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::61d3a033ab99",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 756,
+   "literal": "\\bborn\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::6faa13517607",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 759,
+   "literal": "\\bdied\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::GLiNEROutputPostProcessor.post_process_gliner_output::7d425b857768",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "GLiNEROutputPostProcessor.post_process_gliner_output",
+   "kind": "regex",
+   "first_line": 762,
+   "literal": "\\bfounded\\b"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::_DocCheckpoint.write::e0818586547c",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "_DocCheckpoint.write",
+   "kind": "wordlist",
+   "first_line": 914,
+   "literal": "stage | done"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::<module>:_SENT_SEP_RE::54560d79be55",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "<module>:_SENT_SEP_RE",
+   "kind": "regex_script",
+   "first_line": 947,
+   "literal": "(?<=[\\.\\?\\!])\\s+(?=[A-Z0-9\\[\\\"\\'])"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester.chunk_text::54560d79be55",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester.chunk_text",
+   "kind": "regex_script",
+   "first_line": 1384,
+   "literal": "(?<=[\\.\\?\\!])\\s+(?=[A-Z0-9\\[\\\"\\'])"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._record_vram_split::7a3427c15549",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._record_vram_split",
+   "kind": "wordlist",
+   "first_line": 1600,
+   "literal": "time | reason | halves"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._state_event_sig::f2cf1eadfdf9",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._state_event_sig",
+   "kind": "wordlist",
+   "first_line": 1718,
+   "literal": "deposited | withdrew | deposit | withdraw"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._process_one_chunk::46eb9909c181",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._process_one_chunk",
+   "kind": "wordlist",
+   "first_line": 1832,
+   "literal": "nodes | edges"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._process_one_chunk::969b73b81153",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._process_one_chunk",
+   "kind": "wordlist",
+   "first_line": 1834,
+   "literal": "cid | name"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._process_one_chunk::940c8dcbb3fc",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._process_one_chunk",
+   "kind": "wordlist",
+   "first_line": 1838,
+   "literal": "predicate | polarity | confidence | qualifiers"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._process_one_chunk::796baee19dc4",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._process_one_chunk",
+   "kind": "wordlist",
+   "first_line": 1852,
+   "literal": "attribute | polarity | confidence | qualifiers"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._ingest_document_incremental::f57b2d312d9e",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._ingest_document_incremental",
+   "kind": "compare",
+   "first_line": 1901,
+   "literal": "equal"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._ingest_document_incremental::3cacc7bfac0a",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._ingest_document_incremental",
+   "kind": "compare",
+   "first_line": 1905,
+   "literal": "replace"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._ingest_document_incremental::9485989ff514",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._ingest_document_incremental",
+   "kind": "compare",
+   "first_line": 1908,
+   "literal": "delete"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester._ingest_document_incremental::a26aafc1f521",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester._ingest_document_incremental",
+   "kind": "compare",
+   "first_line": 1910,
+   "literal": "insert"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester.ingest_document::f5040a95dc0c",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester.ingest_document",
+   "kind": "wordlist",
+   "first_line": 2280,
+   "literal": "extraction | reconsolidation"
+  },
+  {
+   "key": "src/ingestion/neural_ingester.py::NeuralSpanRelationIngester.ingest_document::815fe72003f0",
+   "file": "src/ingestion/neural_ingester.py",
+   "symbol": "NeuralSpanRelationIngester.ingest_document",
+   "kind": "compare",
+   "first_line": 2363,
+   "literal": "extraction"
+  },
+  {
+   "key": "src/ingestion/ontology.py::<module>:CORE_ENTITY_LABELS::b51fcd862110",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "<module>:CORE_ENTITY_LABELS",
+   "kind": "wordlist",
+   "first_line": 22,
+   "literal": "person | animal or creature | organization or company | room or indoor space | city, region, or country | building or facility | physical object or item | work,"
+  },
+  {
+   "key": "src/ingestion/ontology.py::<module>:ENTITY_LABEL_TO_CANONICAL::99633095e3a6",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "<module>:ENTITY_LABEL_TO_CANONICAL",
+   "kind": "wordlist",
+   "first_line": 38,
+   "literal": "person | animal or creature | organization or company | room or indoor space | city, region, or country | building or facility | physical object or item | work,"
+  },
+  {
+   "key": "src/ingestion/ontology.py::get_spatial_scale_for_label::368aa785409b",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "get_spatial_scale_for_label",
+   "kind": "wordlist",
+   "first_line": 69,
+   "literal": "room | indoor"
+  },
+  {
+   "key": "src/ingestion/ontology.py::get_spatial_scale_for_label::bb9eb3a71ce2",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "get_spatial_scale_for_label",
+   "kind": "wordlist",
+   "first_line": 71,
+   "literal": "facility | building | structure"
+  },
+  {
+   "key": "src/ingestion/ontology.py::get_spatial_scale_for_label::784e6e84407f",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "get_spatial_scale_for_label",
+   "kind": "wordlist",
+   "first_line": 73,
+   "literal": "city | region | country | geographic | location | place"
+  },
+  {
+   "key": "src/ingestion/ontology.py::<module>:RELATION_ONTOLOGY_SPEC::9eed65f48663",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "<module>:RELATION_ONTOLOGY_SPEC",
+   "kind": "wordlist",
+   "first_line": 79,
+   "literal": "moved to or went to | moved to | travelled to | traveled to | went to | journeyed to | went back to | is located in | located in | stationed at | holds role | s"
+  },
+  {
+   "key": "src/ingestion/ontology.py::<module>::f153db9dad18",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "<module>",
+   "kind": "wordlist",
+   "first_line": 145,
+   "literal": "carries | dropped | deposit | withdraw | acquired | spouse | relative"
+  },
+  {
+   "key": "src/ingestion/ontology.py::lemmatize_regular_verb::bac544f46726",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "lemmatize_regular_verb",
+   "kind": "affix",
+   "first_line": 184,
+   "literal": "ies"
+  },
+  {
+   "key": "src/ingestion/ontology.py::lemmatize_regular_verb::0c182c7c7e37",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "lemmatize_regular_verb",
+   "kind": "wordlist",
+   "first_line": 186,
+   "literal": "sses | shes | ches | xes | zes"
+  },
+  {
+   "key": "src/ingestion/ontology.py::lemmatize_regular_verb::2e8ebe3165c0",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "lemmatize_regular_verb",
+   "kind": "affix",
+   "first_line": 186,
+   "literal": "sses | shes | ches | xes | zes"
+  },
+  {
+   "key": "src/ingestion/ontology.py::lemmatize_regular_verb::1515fc8d7596",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "lemmatize_regular_verb",
+   "kind": "wordlist",
+   "first_line": 188,
+   "literal": "ss | us | is"
+  },
+  {
+   "key": "src/ingestion/ontology.py::lemmatize_regular_verb::cd12e0af0bd1",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "lemmatize_regular_verb",
+   "kind": "affix",
+   "first_line": 188,
+   "literal": "ss | us | is"
+  },
+  {
+   "key": "src/ingestion/ontology.py::build_dynamic_ontology_for_context::b8fb548da9e6",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "build_dynamic_ontology_for_context",
+   "kind": "regex",
+   "first_line": 245,
+   "literal": "\\b(var_[a-z0-9_]+|key[-_][a-z0-9_-]+|account|balance|deposit|withdraw|pointer|variable)\\b"
+  },
+  {
+   "key": "src/ingestion/ontology.py::build_dynamic_ontology_for_context::fe9429cf9ab0",
+   "file": "src/ingestion/ontology.py",
+   "symbol": "build_dynamic_ontology_for_context",
+   "kind": "compare",
+   "first_line": 246,
+   "literal": "assigned to"
+  },
+  {
+   "key": "src/ingestion/policy_inference.py::InferredPolicy.to_dict::232f107365b1",
+   "file": "src/ingestion/policy_inference.py",
+   "symbol": "InferredPolicy.to_dict",
+   "kind": "wordlist",
+   "first_line": 76,
+   "literal": "relation | policy | decision | thin | confidence | counts | evidence"
+  },
+  {
+   "key": "src/ingestion/policy_inference.py::infer_policies::2121f1807ede",
+   "file": "src/ingestion/policy_inference.py",
+   "symbol": "infer_policies",
+   "kind": "wordlist",
+   "first_line": 183,
+   "literal": "single | repeat | sequence | coexist"
+  },
+  {
+   "key": "src/ingestion/policy_inference.py::infer_policies::c934ecd66f13",
+   "file": "src/ingestion/policy_inference.py",
+   "symbol": "infer_policies",
+   "kind": "wordlist",
+   "first_line": 184,
+   "literal": "sequence | coexist | single"
+  },
+  {
+   "key": "src/ingestion/policy_inference.py::infer_policies::f058a33bdb2d",
+   "file": "src/ingestion/policy_inference.py",
+   "symbol": "infer_policies",
+   "kind": "wordlist",
+   "first_line": 189,
+   "literal": "single | repeat"
+  },
+  {
+   "key": "src/ingestion/policy_inference.py::infer_policies::33d9ca5eceb1",
+   "file": "src/ingestion/policy_inference.py",
+   "symbol": "infer_policies",
+   "kind": "wordlist",
+   "first_line": 226,
+   "literal": "edges | subjects"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:LOCATION_PREDICATES::d1b941ad59e9",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:LOCATION_PREDICATES",
+   "kind": "wordlist",
+   "first_line": 39,
+   "literal": "move | relocate | transfer"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:POSSESSION_PREDICATES::11c9554e2a25",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:POSSESSION_PREDICATES",
+   "kind": "wordlist",
+   "first_line": 54,
+   "literal": "carries | holds | possess | carrying | holding | acquired | took | got"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:DROP_PREDICATES::4890ef8887e3",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:DROP_PREDICATES",
+   "kind": "wordlist",
+   "first_line": 66,
+   "literal": "drop | dropped | leave | left | release"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:LEDGER_ADD_PREDICATES::b440a8650007",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:LEDGER_ADD_PREDICATES",
+   "kind": "wordlist",
+   "first_line": 81,
+   "literal": "deposit | add | credit"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:LEDGER_SUB_PREDICATES::f88baa6da3a0",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:LEDGER_SUB_PREDICATES",
+   "kind": "wordlist",
+   "first_line": 87,
+   "literal": "withdraw | subtract | debit"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:_GENERIC_PRONOUN_TOKENS::9771c0116f1b",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:_GENERIC_PRONOUN_TOKENS",
+   "kind": "wordlist",
+   "first_line": 93,
+   "literal": "he | she | it | we | they | you | him | her | them | us | here | there | session | user"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::<module>:_DEICTIC_LOCATION_TOKENS::6a9ab1b1d054",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "<module>:_DEICTIC_LOCATION_TOKENS",
+   "kind": "wordlist",
+   "first_line": 103,
+   "literal": "there | here"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::MemoryReconsolidationEngine.commit_edge::8b7507f36f29",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "MemoryReconsolidationEngine.commit_edge",
+   "kind": "wordlist",
+   "first_line": 488,
+   "literal": "location | facility | organization | work | event"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::MemoryReconsolidationEngine.commit_edge::227980c20ada",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "MemoryReconsolidationEngine.commit_edge",
+   "kind": "compare",
+   "first_line": 506,
+   "literal": "indoor"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::MemoryReconsolidationEngine.commit_edge::8765e9c7bcad",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "MemoryReconsolidationEngine.commit_edge",
+   "kind": "compare",
+   "first_line": 506,
+   "literal": "geographic"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::MemoryReconsolidationEngine.commit_edge::fe3ed2df031c",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "MemoryReconsolidationEngine.commit_edge",
+   "kind": "compare",
+   "first_line": 566,
+   "literal": "flashback"
+  },
+  {
+   "key": "src/ingestion/reconsolidate.py::MemoryReconsolidationEngine._apply_container_move::d39a47507bbe",
+   "file": "src/ingestion/reconsolidate.py",
+   "symbol": "MemoryReconsolidationEngine._apply_container_move",
+   "kind": "compare",
+   "first_line": 715,
+   "literal": "person"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::2597a01f9e8c",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex_script",
+   "first_line": 164,
+   "literal": "\\b[A-Z][a-zA-Z0-9]+(?:\\s+[A-Z][a-zA-Z0-9]+)*\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::25c17e8caaeb",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "wordlist",
+   "first_line": 168,
+   "literal": "inc | corp | company | foundation | university | institute | group | whatsapp"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::ef7ae39c54ad",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "wordlist",
+   "first_line": 170,
+   "literal": "street | city | park"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::687beb575648",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 175,
+   "literal": "\\b(?:in\\s+)?(19\\d{2}|20\\d{2}|January|February|March|April|May|June|July|August|September|October|November|December)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::32e9a74ccfb8",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 179,
+   "literal": "\\b(\\$?\\d+(?:\\.\\d+)?(?:\\s*(?:USD|dollars|credits|euros|coins|points|ingots))?)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::9e57f281e03f",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 186,
+   "literal": "([A-Z][a-zA-Z0-9]+(?:\\s+(?:and\\s+)?[A-Z][a-zA-Z0-9]+)*)\\s+(?:founded|created)\\s+([A-Z][a-zA-Z0-9]+(?:\\s+[A-Z][a-zA-Z0-9]+)*)"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::5364605959a7",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 194,
+   "literal": "([A-Z][a-zA-Z0-9]+)\\s+(?:moved to|went to|journeyed to|travelled to)\\s+(?:the\\s+)?([A-Za-z0-9]+)"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::e30b0c79104f",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 201,
+   "literal": "([A-Z][a-zA-Z0-9]+)\\s+is\\s+located\\s+in\\s+([A-Z][a-zA-Z0-9]+(?:\\s+[A-Z][a-zA-Z0-9]+)*)"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::f8cc75be69d9",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 210,
+   "literal": "([A-Z][a-zA-Z0-9]+)\\s+(?:picked up|took|got|grabbed)\\s+(?:the\\s+)?([A-Za-z0-9_]+)(?:\\s+(there|here))?"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::edcf9aa97080",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 224,
+   "literal": "([A-Z][a-zA-Z0-9]+)\\s+(?:dropped|left|put down)\\s+(?:the\\s+)?([A-Za-z0-9_]+)(?:\\s+(there|here))?"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::a102f1d2c3ee",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 239,
+   "literal": "if\\s+(?:someone|something|[A-Za-z0-9_]+)\\s+(?:is|are)\\s+([^,\\.]+?)\\s+then\\s+(?:they|it|[A-Za-z0-9_]+)\\s+(?:is|are)\\s+(not\\s+)?([^,\\.]+)"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::ed6546abd36c",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 250,
+   "literal": "all\\s+([^,\\.]+?)\\s+(?:people|things|block[s]?|items)\\s+are\\s+(not\\s+)?([^,\\.]+)"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::10483ea2b260",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "affix",
+   "first_line": 262,
+   "literal": "if  | all "
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::90cf665319a1",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "wordlist",
+   "first_line": 262,
+   "literal": "if  | all "
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::f805d57de290",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 263,
+   "literal": "\\b([A-Z][a-zA-Z0-9_]*|Block\\s+[A-Za-z0-9_]+)\\s+(?:is|was)\\s+(not\\s+)?([a-z]+(?:\\s+[a-z]+)?)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::696f0db5dfdb",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "wordlist",
+   "first_line": 267,
+   "literal": "here | there | now | then | true | false | unknown"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::0214b4b355d1",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "compare",
+   "first_line": 270,
+   "literal": "block"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::53f33d58569d",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 276,
+   "literal": "\\b(?:account\\s+)?([A-Za-z0-9_]+)\\s*(?:initial balance|starting balance|starts with|began with)\\s*(?:of|is|:)?\\s*(\\$?\\d+(?:\\.\\d+)?)\\s*([a-zA-Z]+)?\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::99c67f89fc3f",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 289,
+   "literal": "\\b(?:deposit|deposited|add|added|credit|credited)\\s*(\\$?\\d+(?:\\.\\d+)?)\\s*([a-zA-Z]+)?\\s*(?:to|into)\\s*(?:account\\s+)?([A-Za-z0-9_]+)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::86a985eb262f",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 300,
+   "literal": "\\b(?:withdraw|withdrew|subtract|subtracted|debit|debited|spent)\\s*(\\$?\\d+(?:\\.\\d+)?)\\s*([a-zA-Z]+)?\\s*(?:from)\\s*(?:account\\s+)?([A-Za-z0-9_]+)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::d8b80dabc4f4",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 312,
+   "literal": "\\b(VAR_\\d+)\\s*=\\s*(\\d+)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::06804475f4ff",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 320,
+   "literal": "\\b(VAR_\\d+)\\s*=\\s*(VAR_\\d+)\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::MockSpanRelationAdapter.extract::44e33c5bc386",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "MockSpanRelationAdapter.extract",
+   "kind": "regex",
+   "first_line": 328,
+   "literal": "\\b(KEY_[A-Za-z0-9_]+)\\s*=\\s*([a-f0-9\\-]{8,}|[A-Za-z0-9_]{6,})\\b"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::GLiNERRelexJointAdapter.load::50241ea523e9",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "GLiNERRelexJointAdapter.load",
+   "kind": "compare",
+   "first_line": 362,
+   "literal": "cuda"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::GLiNERRelexJointAdapter.extract::2b020927d3c6",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "GLiNERRelexJointAdapter.extract",
+   "kind": "compare",
+   "first_line": 442,
+   "literal": "start"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::GLiNERRelexJointAdapter.extract::7a92f3d26362",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "GLiNERRelexJointAdapter.extract",
+   "kind": "compare",
+   "first_line": 442,
+   "literal": "end"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::GLiNERRelexJointAdapter.extract_many::6bf5c220c04f",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "GLiNERRelexJointAdapter.extract_many",
+   "kind": "compare",
+   "first_line": 615,
+   "literal": "out of memory"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::_span_of::2b020927d3c6",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "_span_of",
+   "kind": "compare",
+   "first_line": 633,
+   "literal": "start"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::_span_of::7a92f3d26362",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "_span_of",
+   "kind": "compare",
+   "first_line": 633,
+   "literal": "end"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::create_span_relation_adapter::d5c81a45e1a1",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "create_span_relation_adapter",
+   "kind": "wordlist",
+   "first_line": 683,
+   "literal": "mock | offline | stub"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::create_span_relation_adapter::556acf62795c",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "create_span_relation_adapter",
+   "kind": "wordlist",
+   "first_line": 685,
+   "literal": "relex | gliner"
+  },
+  {
+   "key": "src/ingestion/span_relation_models.py::create_span_relation_adapter::d1ffda5dc990",
+   "file": "src/ingestion/span_relation_models.py",
+   "symbol": "create_span_relation_adapter",
+   "kind": "compare",
+   "first_line": 692,
+   "literal": "offline"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::0f400122e37d",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 85,
+   "literal": "rule"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::470cec587602",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 85,
+   "literal": "implies"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::bd6ad719731e",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 92,
+   "literal": "horn"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::68e20fb7cd25",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 93,
+   "literal": "rule chain"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::01c817030d1a",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 94,
+   "literal": "evaluated ground truth:"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::d5848a2339fa",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 129,
+   "literal": "no active state"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::71f8e7976e4c",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "compare",
+   "first_line": 130,
+   "literal": "none"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::6d6354d67762",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "regex_script",
+   "first_line": 138,
+   "literal": "\\b[A-Z][a-z]+\\b"
+  },
+  {
+   "key": "src/pipeline/complexity.py::select_thinking_budget_tier::d1a62fc95c00",
+   "file": "src/pipeline/complexity.py",
+   "symbol": "select_thinking_budget_tier",
+   "kind": "wordlist",
+   "first_line": 140,
+   "literal": "where | what | who | when | why | how | is | was | did | the | are | were | which"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::_worker_search_graph::62892ff8a183",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "_worker_search_graph",
+   "kind": "compare",
+   "first_line": 186,
+   "literal": "corpus"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine.prepare_retrieval::704d399bfe11",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine.prepare_retrieval",
+   "kind": "wordlist",
+   "first_line": 568,
+   "literal": "kind | anchor | subject | points"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._ppr_worker_config::682d3f8f1dfd",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._ppr_worker_config",
+   "kind": "wordlist",
+   "first_line": 672,
+   "literal": "params | levers | ann"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._search_graph::fd7b034e09b7",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._search_graph",
+   "kind": "compare",
+   "first_line": 787,
+   "literal": "params"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_and_index::8037faf2b39e",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_and_index",
+   "kind": "wordlist",
+   "first_line": 866,
+   "literal": "qp | provenance"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_and_index::22f213f11776",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_and_index",
+   "kind": "wordlist",
+   "first_line": 927,
+   "literal": "text | tokens | cov | score"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._hybrid_first_stage::56d0b7ae62b3",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._hybrid_first_stage",
+   "kind": "wordlist",
+   "first_line": 1047,
+   "literal": "weight | dense"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine.with_candidates::22f213f11776",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine.with_candidates",
+   "kind": "wordlist",
+   "first_line": 1156,
+   "literal": "text | tokens | cov | score"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._budgeted_evidence::674aa13798d7",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._budgeted_evidence",
+   "kind": "wordlist",
+   "first_line": 1326,
+   "literal": "evidence | pids | texts | exhausted"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine.answer_from_retrieval::898fdda1f7fb",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine.answer_from_retrieval",
+   "kind": "compare",
+   "first_line": 1571,
+   "literal": "adaptive"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine.answer_from_retrieval._verify::798cc452cb5d",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine.answer_from_retrieval._verify",
+   "kind": "wordlist",
+   "first_line": 1670,
+   "literal": "critic | passed | critique"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine.select_passages_budgeted_coverage::ef50a85ac73b",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine.select_passages_budgeted_coverage",
+   "kind": "wordlist",
+   "first_line": 1849,
+   "literal": "idx | text | tokens | cov | score"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_offline_answer::23e9b6a3a404",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_offline_answer",
+   "kind": "regex",
+   "first_line": 2018,
+   "literal": "= Verified Final Balance:\\s*([-+]?\\d[\\d.,]*\\s*[A-Za-z]*)"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_offline_answer::848a0fd69198",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_offline_answer",
+   "kind": "regex",
+   "first_line": 2024,
+   "literal": "Evaluated Ground Truth:\\s*(TRUE|FALSE|UNKNOWN)"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_offline_answer::75c334435f93",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_offline_answer",
+   "kind": "regex",
+   "first_line": 2030,
+   "literal": "Verified (?:Current Active|Time-Scoped) State:\\s*(.+)"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_offline_answer::7a574549d216",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_offline_answer",
+   "kind": "compare",
+   "first_line": 2031,
+   "literal": "CHAIN LIST]"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_offline_answer::2ecfc5976e16",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_offline_answer",
+   "kind": "regex",
+   "first_line": 2032,
+   "literal": "Verified List Answer:\\s*(.+)"
+  },
+  {
+   "key": "src/pipeline/dentate_engine.py::DentateV7Engine._derive_offline_answer::f539aada34c0",
+   "file": "src/pipeline/dentate_engine.py",
+   "symbol": "DentateV7Engine._derive_offline_answer",
+   "kind": "wordlist",
+   "first_line": 2044,
+   "literal": "FINAL_ANSWER: unknown | unknown"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::<module>:_PREDICATE_NL_TEMPLATES::5d26aa701e5d",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "<module>:_PREDICATE_NL_TEMPLATES",
+   "kind": "wordlist",
+   "first_line": 36,
+   "literal": "spouse | parent | relative | deposited | withdrew"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::<module>:_S1H_POINTER_RE::7c0390186de3",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "<module>:_S1H_POINTER_RE",
+   "kind": "regex",
+   "first_line": 89,
+   "literal": "\\s*\\((?:see|check) Passage[^)]*\\)"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::<module>:_S1H_CHAIN_PREFIX_RE::df30b86cfbb9",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "<module>:_S1H_CHAIN_PREFIX_RE",
+   "kind": "regex",
+   "first_line": 90,
+   "literal": "^-\\s*Fact Chain\\s+\\d+:\\s*"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer.__init__::27ff5bd18cd9",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer.__init__",
+   "kind": "wordlist",
+   "first_line": 178,
+   "literal": "natural | narrative"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer.__init__::f7a83bf70feb",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer.__init__",
+   "kind": "wordlist",
+   "first_line": 180,
+   "literal": "symbolic | brackets"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer.render_branch::d89972fe17d6",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer.render_branch",
+   "kind": "compare",
+   "first_line": 415,
+   "literal": "relative"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._render_state_update_chain._clean_loc::f1d9e0469ee8",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._render_state_update_chain._clean_loc",
+   "kind": "affix",
+   "first_line": 480,
+   "literal": "the "
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer.render_edge_nl::557f25551671",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer.render_edge_nl",
+   "kind": "compare",
+   "first_line": 531,
+   "literal": "not"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._rewrite_symbolic_derivation_nl::486fe0026d5b",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._rewrite_symbolic_derivation_nl",
+   "kind": "affix",
+   "first_line": 569,
+   "literal": "[SYMBOLIC VERIFICATION"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._rewrite_symbolic_derivation_nl::8a184c11238e",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._rewrite_symbolic_derivation_nl",
+   "kind": "affix",
+   "first_line": 569,
+   "literal": "[VERIFIED SYMBOLIC DERIVATION"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._rewrite_symbolic_derivation_nl::bb24f74c86b7",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._rewrite_symbolic_derivation_nl",
+   "kind": "regex",
+   "first_line": 575,
+   "literal": "^=\\s*Verified Final Balance:\\s*"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._rewrite_symbolic_derivation_nl::8545141885bd",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._rewrite_symbolic_derivation_nl",
+   "kind": "regex",
+   "first_line": 576,
+   "literal": "^=\\s*Evaluated Ground Truth:\\s*"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._rewrite_symbolic_derivation_nl::e8438bf6eb2a",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._rewrite_symbolic_derivation_nl",
+   "kind": "regex",
+   "first_line": 577,
+   "literal": "^=\\s*Verified Current Active State:\\s*"
+  },
+  {
+   "key": "src/pipeline/memory_renderer.py::MemoryRenderer._rewrite_symbolic_derivation_nl::ebf4f600fb78",
+   "file": "src/pipeline/memory_renderer.py",
+   "symbol": "MemoryRenderer._rewrite_symbolic_derivation_nl",
+   "kind": "regex",
+   "first_line": 578,
+   "literal": "^=\\s*Verified Symbolic Plan:\\s*"
+  },
+  {
+   "key": "src/retrieval/ann_index.py::AnnConfig.resolved::b55e22fe7830",
+   "file": "src/retrieval/ann_index.py",
+   "symbol": "AnnConfig.resolved",
+   "kind": "compare",
+   "first_line": 83,
+   "literal": "exact"
+  },
+  {
+   "key": "src/retrieval/ann_index.py::parse_ann::2c7622680a16",
+   "file": "src/retrieval/ann_index.py",
+   "symbol": "parse_ann",
+   "kind": "wordlist",
+   "first_line": 95,
+   "literal": "off | none"
+  },
+  {
+   "key": "src/retrieval/ann_index.py::parse_ann::754a08ddf8bc",
+   "file": "src/retrieval/ann_index.py",
+   "symbol": "parse_ann",
+   "kind": "compare",
+   "first_line": 102,
+   "literal": "backend"
+  },
+  {
+   "key": "src/retrieval/ann_index.py::parse_ann::2749983de403",
+   "file": "src/retrieval/ann_index.py",
+   "symbol": "parse_ann",
+   "kind": "wordlist",
+   "first_line": 104,
+   "literal": "true | yes | on"
+  },
+  {
+   "key": "src/retrieval/ann_index.py::VectorIndex.__init__::b55e22fe7830",
+   "file": "src/retrieval/ann_index.py",
+   "symbol": "VectorIndex.__init__",
+   "kind": "compare",
+   "first_line": 135,
+   "literal": "exact"
+  },
+  {
+   "key": "src/retrieval/cooc_edges.py::params_dict::bdacae87f8e1",
+   "file": "src/retrieval/cooc_edges.py",
+   "symbol": "params_dict",
+   "kind": "wordlist",
+   "first_line": 52,
+   "literal": "schema | weight"
+  },
+  {
+   "key": "src/retrieval/cooc_edges.py::write_sidecar::d08d1265657b",
+   "file": "src/retrieval/cooc_edges.py",
+   "symbol": "write_sidecar",
+   "kind": "wordlist",
+   "first_line": 208,
+   "literal": "params | stats | pairs"
+  },
+  {
+   "key": "src/retrieval/cooc_edges.py::write_sidecar::fd7b034e09b7",
+   "file": "src/retrieval/cooc_edges.py",
+   "symbol": "write_sidecar",
+   "kind": "compare",
+   "first_line": 209,
+   "literal": "params"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::_llm_select_indices::8219bbfc38df",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "_llm_select_indices",
+   "kind": "wordlist",
+   "first_line": 268,
+   "literal": "indices | groups | selected"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::9c28c733a3cd",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 373,
+   "literal": "spouse | wife | husband | married | marry"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::9ca04e47976a",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 374,
+   "literal": "born | birth | native | origin | originated"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::94b60b57b372",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 375,
+   "literal": "headquartered | headquarters | based | employer | employed"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::f1108fed7299",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 376,
+   "literal": "participant | participated | project | mission | member | joined"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::6cd97d344f03",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 377,
+   "literal": "alliance | allied | treaty | formed"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::9913ae4900ef",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 378,
+   "literal": "actor | actress | portrays | played | voices | role | starring"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::9124234dfaaf",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 379,
+   "literal": "leave | depart | station | terminal | buses | airport"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::6023d074ebfe",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 380,
+   "literal": "winner | won | champion | cup | title | victory"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::2b063059991e",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 381,
+   "literal": "acquired | acquires | acquisition | bought | purchase | purchased | takeover"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::fa9420977477",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 382,
+   "literal": "developed | founded | created | invented | author | authored"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::7d10d3fba5e2",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 383,
+   "literal": "hosted | host | borders | border | bordered | coastline | located | island | sea | ocean"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::d6538cbc3aa8",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 384,
+   "literal": "attended | university | rector | faculty | degree | graduated | school | alumnus"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::524b28e303b7",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "wordlist",
+   "first_line": 385,
+   "literal": "illustrated | illustrator | drawings | drawn | cartoonist | artist"
+  },
+  {
+   "key": "src/retrieval/decision_rag.py::DecisionRAGLogitEvaluator.evaluate_and_fuse_branches::c4e026b02223",
+   "file": "src/retrieval/decision_rag.py",
+   "symbol": "DecisionRAGLogitEvaluator.evaluate_and_fuse_branches",
+   "kind": "compare",
+   "first_line": 400,
+   "literal": "[STEINER BRIDGE"
+  },
+  {
+   "key": "src/retrieval/entity_canonicalisation.py::Canonicalisation.trace::6e640dd5b125",
+   "file": "src/retrieval/entity_canonicalisation.py",
+   "symbol": "Canonicalisation.trace",
+   "kind": "wordlist",
+   "first_line": 193,
+   "literal": "tau | examples"
+  },
+  {
+   "key": "src/retrieval/entropy_router.py::EntropyBranchRouter.build_candidate_branches::3722425a9bc5",
+   "file": "src/retrieval/entropy_router.py",
+   "symbol": "EntropyBranchRouter.build_candidate_branches",
+   "kind": "wordlist",
+   "first_line": 173,
+   "literal": "deposit | withdraw"
+  },
+  {
+   "key": "src/retrieval/entropy_router.py::EntropyBranchRouter._identify_active_critics::5a881fd08c7c",
+   "file": "src/retrieval/entropy_router.py",
+   "symbol": "EntropyBranchRouter._identify_active_critics",
+   "kind": "regex",
+   "first_line": 367,
+   "literal": "\\b(balance|count|amount|total|sum|cost|dollars|credits|value of|quantity|number of)\\b"
+  },
+  {
+   "key": "src/retrieval/entropy_router.py::EntropyBranchRouter._identify_active_critics::85acc5ee301f",
+   "file": "src/retrieval/entropy_router.py",
+   "symbol": "EntropyBranchRouter._identify_active_critics",
+   "kind": "regex",
+   "first_line": 378,
+   "literal": "\\b(where was|where did|before|originally|initially|past|former|previous|in \\d{4}|in [a-z]+ \\d{4})\\b"
+  },
+  {
+   "key": "src/retrieval/entropy_router.py::EntropyBranchRouter._identify_active_critics::8cfacdfc0575",
+   "file": "src/retrieval/entropy_router.py",
+   "symbol": "EntropyBranchRouter._identify_active_critics",
+   "kind": "regex",
+   "first_line": 386,
+   "literal": "\\b(rule|implies|if .* then|is .* true|is .* false|is .* unknown|trait|furry|kind|quiet|round|rough)\\b"
+  },
+  {
+   "key": "src/retrieval/entropy_router.py::EntropyBranchRouter._identify_active_critics::bd6ad719731e",
+   "file": "src/retrieval/entropy_router.py",
+   "symbol": "EntropyBranchRouter._identify_active_critics",
+   "kind": "compare",
+   "first_line": 389,
+   "literal": "horn"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::build_filter_messages::6b12a2dc4769",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "build_filter_messages",
+   "kind": "wordlist",
+   "first_line": 277,
+   "literal": "role | content"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::FaithfulHippoRAG2Retriever._extract_openie_for_passage::6b12a2dc4769",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "FaithfulHippoRAG2Retriever._extract_openie_for_passage",
+   "kind": "wordlist",
+   "first_line": 540,
+   "literal": "role | content"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::FaithfulHippoRAG2Retriever._extract_openie_for_passage::2e80fe0c15cb",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "FaithfulHippoRAG2Retriever._extract_openie_for_passage",
+   "kind": "compare",
+   "first_line": 563,
+   "literal": "triples"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::FaithfulHippoRAG2Retriever._extract_openie_for_passage::9cf9a3832e51",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "FaithfulHippoRAG2Retriever._extract_openie_for_passage",
+   "kind": "regex_script",
+   "first_line": 572,
+   "literal": "\"([A-Za-z0-9_\\-\\s]{2,50})\""
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::FaithfulHippoRAG2Retriever._extract_openie_for_passage::fce14cabbfc7",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "FaithfulHippoRAG2Retriever._extract_openie_for_passage",
+   "kind": "wordlist",
+   "first_line": 573,
+   "literal": "entities | triples"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::FaithfulHippoRAG2Retriever._extract_openie_for_passage::5c684bb2ecbb",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "FaithfulHippoRAG2Retriever._extract_openie_for_passage",
+   "kind": "regex_script",
+   "first_line": 589,
+   "literal": "\\b[A-Za-z0-9_\\-]{2,}\\b"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::FaithfulHippoRAG2Retriever.add_synonymy_edges::0625a920f0af",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "FaithfulHippoRAG2Retriever.add_synonymy_edges",
+   "kind": "regex_script",
+   "first_line": 749,
+   "literal": "[^A-Za-z0-9]"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::synonymy_edges_blockwise::0625a920f0af",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "synonymy_edges_blockwise",
+   "kind": "regex_script",
+   "first_line": 1081,
+   "literal": "[^A-Za-z0-9]"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::HippoCorpusIndex.stats::0ef590834888",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "HippoCorpusIndex.stats",
+   "kind": "wordlist",
+   "first_line": 1191,
+   "literal": "passages | phrases | facts | edges"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::HippoCorpusIndex.save::bb26d38cea2b",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "HippoCorpusIndex.save",
+   "kind": "wordlist",
+   "first_line": 1205,
+   "literal": "entities | facts"
+  },
+  {
+   "key": "src/retrieval/hipporag2_faithful.py::CorpusHippoRAG2Retriever.corpus_index::2f99d9c123cf",
+   "file": "src/retrieval/hipporag2_faithful.py",
+   "symbol": "CorpusHippoRAG2Retriever.corpus_index",
+   "kind": "wordlist",
+   "first_line": 1449,
+   "literal": "model | version"
+  },
+  {
+   "key": "src/retrieval/hipporag2_filter_prompt.py::<module>:best_dspy_prompt::330f230b870f",
+   "file": "src/retrieval/hipporag2_filter_prompt.py",
+   "symbol": "<module>:best_dspy_prompt",
+   "kind": "wordlist",
+   "first_line": 11,
+   "literal": "prefix | description"
+  },
+  {
+   "key": "src/retrieval/hipporag2_filter_prompt.py::<module>:best_dspy_prompt::5ec704c33b29",
+   "file": "src/retrieval/hipporag2_filter_prompt.py",
+   "symbol": "<module>:best_dspy_prompt",
+   "kind": "wordlist",
+   "first_line": 11,
+   "literal": "instructions | fields"
+  },
+  {
+   "key": "src/retrieval/hipporag2_filter_prompt.py::<module>:best_dspy_prompt::6f2dac4fe181",
+   "file": "src/retrieval/hipporag2_filter_prompt.py",
+   "symbol": "<module>:best_dspy_prompt",
+   "kind": "wordlist",
+   "first_line": 11,
+   "literal": "lm | traces | train | demos | signature | system"
+  },
+  {
+   "key": "src/retrieval/hipporag2_filter_prompt.py::<module>:best_dspy_prompt::97f30f660318",
+   "file": "src/retrieval/hipporag2_filter_prompt.py",
+   "symbol": "<module>:best_dspy_prompt",
+   "kind": "wordlist",
+   "first_line": 11,
+   "literal": "augmented | question"
+  },
+  {
+   "key": "src/retrieval/levers.py::_check_u2::2749983de403",
+   "file": "src/retrieval/levers.py",
+   "symbol": "_check_u2",
+   "kind": "wordlist",
+   "first_line": 39,
+   "literal": "on | true | yes"
+  },
+  {
+   "key": "src/retrieval/levers.py::_check_u2::0b1493acffcb",
+   "file": "src/retrieval/levers.py",
+   "symbol": "_check_u2",
+   "kind": "wordlist",
+   "first_line": 44,
+   "literal": "off | false | no"
+  },
+  {
+   "key": "src/retrieval/levers.py::_check_g2d_random::2749983de403",
+   "file": "src/retrieval/levers.py",
+   "symbol": "_check_g2d_random",
+   "kind": "wordlist",
+   "first_line": 56,
+   "literal": "on | true | yes"
+  },
+  {
+   "key": "src/retrieval/levers.py::_check_g2d_random::0b1493acffcb",
+   "file": "src/retrieval/levers.py",
+   "symbol": "_check_g2d_random",
+   "kind": "wordlist",
+   "first_line": 61,
+   "literal": "off | false | no"
+  },
+  {
+   "key": "src/retrieval/levers.py::lever_value::0b1493acffcb",
+   "file": "src/retrieval/levers.py",
+   "symbol": "lever_value",
+   "kind": "wordlist",
+   "first_line": 83,
+   "literal": "off | false | no"
+  },
+  {
+   "key": "src/retrieval/levers.py::lever_value::2749983de403",
+   "file": "src/retrieval/levers.py",
+   "symbol": "lever_value",
+   "kind": "wordlist",
+   "first_line": 85,
+   "literal": "on | true | yes"
+  },
+  {
+   "key": "src/retrieval/proposition_index.py::PropositionIndex.rank::aa7a5676ea9d",
+   "file": "src/retrieval/proposition_index.py",
+   "symbol": "PropositionIndex.rank",
+   "kind": "wordlist",
+   "first_line": 89,
+   "literal": "weight | top"
+  },
+  {
+   "key": "src/retrieval/proposition_index.py::PropositionIndex.rank::6a3c3374d846",
+   "file": "src/retrieval/proposition_index.py",
+   "symbol": "PropositionIndex.rank",
+   "kind": "wordlist",
+   "first_line": 91,
+   "literal": "pid | proposition"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:QUERY_STOPWORDS::44a9bcbdbc88",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:QUERY_STOPWORDS",
+   "kind": "wordlist",
+   "first_line": 39,
+   "literal": "the | an | and | or | but | in | on | at | to | for | of | with | by | from | up | about | into | over | after | is | are | was | were | be | been | being | hav"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:_WORD_ID2::57b47f0bff37",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:_WORD_ID2",
+   "kind": "regex_script",
+   "first_line": 100,
+   "literal": "\\b[a-zA-Z0-9_\\-]{2,}\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:_MONTHS::dfe87f97824c",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:_MONTHS",
+   "kind": "wordlist",
+   "first_line": 102,
+   "literal": "january | jan | february | feb | march | mar | april | apr | may | june | jun | july | jul | august | aug | september | sep | sept | october | oct | november | "
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:TEMPORAL_RELATION_MARKERS::00dbbde2209b",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:TEMPORAL_RELATION_MARKERS",
+   "kind": "wordlist",
+   "first_line": 116,
+   "literal": "before | after | prior | previous | previously | earlier | earliest | formerly | former | originally | initially | first | until | since | ago | once | past | a"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:_USED_TO::f800e3ec911e",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:_USED_TO",
+   "kind": "regex",
+   "first_line": 121,
+   "literal": "\\bused\\s+to\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:_MONTH_NAMES::c1a540812ca7",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:_MONTH_NAMES",
+   "kind": "wordlist",
+   "first_line": 122,
+   "literal": "january | february | april | june | july | august | september | october | november | december"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::<module>:_AMBIGUOUS_MONTH_WITH_NUMBER::55f0d1549bd9",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "<module>:_AMBIGUOUS_MONTH_WITH_NUMBER",
+   "kind": "regex",
+   "first_line": 125,
+   "literal": "\\b(?:may|march)\\s+\\d|\\d\\s+(?:may|march)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::PreparedGraph.edge_score_index.build::be7ba9a48a6a",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "PreparedGraph.edge_score_index.build",
+   "kind": "wordlist",
+   "first_line": 285,
+   "literal": "mat | active | prov"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::PreparedGraph._build_template::781be11eb84c",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "PreparedGraph._build_template",
+   "kind": "wordlist",
+   "first_line": 462,
+   "literal": "conf | active | tq | closed | fwd | bwd"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR::9a3c102f38db",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR",
+   "kind": "wordlist",
+   "first_line": 545,
+   "literal": "originally | initially | first phase | before | prior to | transferred from | arrive from | where did | where was | was stationed | was located | was born | was"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.superseded_edge_eta::405ab5d2b930",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.superseded_edge_eta",
+   "kind": "compare",
+   "first_line": 687,
+   "literal": "current"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.is_historical_query::0517dc15ace7",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.is_historical_query",
+   "kind": "compare",
+   "first_line": 795,
+   "literal": "currently"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.is_historical_query::2bb6b986c5d6",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.is_historical_query",
+   "kind": "compare",
+   "first_line": 795,
+   "literal": "active"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.is_historical_query::798461eb1527",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.is_historical_query",
+   "kind": "compare",
+   "first_line": 795,
+   "literal": "at present"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.is_historical_query::c9bc849a968f",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.is_historical_query",
+   "kind": "compare",
+   "first_line": 795,
+   "literal": "now"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.build_synonymy_pairs::45cd4857c3d8",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.build_synonymy_pairs",
+   "kind": "regex",
+   "first_line": 827,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.build_synonymy_pairs_reference::45cd4857c3d8",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.build_synonymy_pairs_reference",
+   "kind": "regex",
+   "first_line": 920,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::2e405275343e",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1004,
+   "literal": "\\b(where|county|city|country|state|place|territory|region|capital|island|location)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::134e239b8dc0",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1006,
+   "literal": "\\b(who|whom|whose|person|founder|author|inventor|ceo|president|director|actor|leader)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::b5334cfbbbc5",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1008,
+   "literal": "\\b(company|organization|institution|university|agency|corporation|firm|club)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::aadc0520318b",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1010,
+   "literal": "\\b(when|year|date|century|decade|month|day|time|born in what year|founded in)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::fd7c863ce4c5",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1012,
+   "literal": "\\b(how many|how much|count|amount|number|total|sum|balance|cost|price|revenue)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::a906daa7747e",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1014,
+   "literal": "\\b(key|secret|passcode|code|variable|value of)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::c36b3066ac8b",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1016,
+   "literal": "\\b(stadium|airport|station|building|hospital|prison|site|facility)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::c44e62e152a1",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex",
+   "first_line": 1018,
+   "literal": "\\b(film|movie|book|album|song|software|work|product|novel)\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::f8407647f512",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "wordlist",
+   "first_line": 1022,
+   "literal": "what | which | who | whom | whose | where | when | why | how | is | was | are | were | be | been | being | the | an | and | or | of | in | on | at | to | for | "
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::57b47f0bff37",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "regex_script",
+   "first_line": 1038,
+   "literal": "\\b[a-zA-Z0-9_\\-]{2,}\\b"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::e711631380ef",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "compare",
+   "first_line": 1067,
+   "literal": "entity"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.extract_query_target_signature::6469ac84a897",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.extract_query_target_signature",
+   "kind": "compare",
+   "first_line": 1071,
+   "literal": "location"
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR._build_sparse_transition_arrays::dfe87f97824c",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR._build_sparse_transition_arrays",
+   "kind": "wordlist",
+   "first_line": 1355,
+   "literal": "january | jan | february | feb | march | mar | april | apr | may | june | jun | july | jul | august | aug | september | sep | sept | october | oct | november | "
+  },
+  {
+   "key": "src/retrieval/wavefront_ppr.py::ForwardBackwardWavefrontPPR.search::e176fa80ca2f",
+   "file": "src/retrieval/wavefront_ppr.py",
+   "symbol": "ForwardBackwardWavefrontPPR.search",
+   "kind": "wordlist",
+   "first_line": 1767,
+   "literal": "scope | eta"
+  },
+  {
+   "key": "src/verification/functional_state.py::norm_value::b70473e4c848",
+   "file": "src/verification/functional_state.py",
+   "symbol": "norm_value",
+   "kind": "wordlist",
+   "first_line": 54,
+   "literal": "the  | an "
+  },
+  {
+   "key": "src/verification/functional_state.py::StateSlot.scoped_value::51de2b835bd3",
+   "file": "src/verification/functional_state.py",
+   "symbol": "StateSlot.scoped_value",
+   "kind": "compare",
+   "first_line": 190,
+   "literal": "before"
+  },
+  {
+   "key": "src/verification/functional_state.py::StateSlot.scoped_value::405906c9d5be",
+   "file": "src/verification/functional_state.py",
+   "symbol": "StateSlot.scoped_value",
+   "kind": "compare",
+   "first_line": 192,
+   "literal": "after"
+  },
+  {
+   "key": "src/verification/functional_state.py::StateSlot.scoped_value::27e90dfa57c3",
+   "file": "src/verification/functional_state.py",
+   "symbol": "StateSlot.scoped_value",
+   "kind": "compare",
+   "first_line": 194,
+   "literal": "at"
+  },
+  {
+   "key": "src/verification/g2d.py::<module>:_FUNCTION_WORDS::0ce34b761dbd",
+   "file": "src/verification/g2d.py",
+   "symbol": "<module>:_FUNCTION_WORDS",
+   "kind": "wordlist",
+   "first_line": 35,
+   "literal": "an | the | of | in | on | at | to | for | from | by | with | as | into | onto | over | under | about | and | or | but | nor | if | then | than | that | this | t"
+  },
+  {
+   "key": "src/verification/g2d.py::<module>:_REFUSAL_RE::27d4fc18860e",
+   "file": "src/verification/g2d.py",
+   "symbol": "<module>:_REFUSAL_RE",
+   "kind": "regex",
+   "first_line": 39,
+   "literal": "\\b(unanswerable|insufficient|cannot (?:be )?(?:determined?|answered?)|can ?not (?:determine|answer)|unable to (?:determine|find|answer)|(?:not|never) (?:enough|"
+  },
+  {
+   "key": "src/verification/g2d.py::is_abstention::50d8b4a941c2",
+   "file": "src/verification/g2d.py",
+   "symbol": "is_abstention",
+   "kind": "compare",
+   "first_line": 59,
+   "literal": "unknown"
+  },
+  {
+   "key": "src/verification/g2d.py::new_trace::1fcedf462d1a",
+   "file": "src/verification/g2d.py",
+   "symbol": "new_trace",
+   "kind": "wordlist",
+   "first_line": 73,
+   "literal": "mode | checks | fired | retried | accepted | reason | seeds"
+  },
+  {
+   "key": "src/verification/g2d.py::gate_checks::d5fff13f1270",
+   "file": "src/verification/g2d.py",
+   "symbol": "gate_checks",
+   "kind": "wordlist",
+   "first_line": 185,
+   "literal": "abstention | ungrounded | superseded | unlinked"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_CLAUSE_FUNCTION_WORDS::48830d2bf37a",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_CLAUSE_FUNCTION_WORDS",
+   "kind": "wordlist",
+   "first_line": 78,
+   "literal": "the | an | is | are | does | do | not | that | it | true | false | unknown | and | or | if | then | answer | based | on | above | rules | facts | statement | to"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_KNOWN_NON_ACCOUNT_ENTITIES::f4258b3d25d9",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_KNOWN_NON_ACCOUNT_ENTITIES",
+   "kind": "wordlist",
+   "first_line": 117,
+   "literal": "hervé | william ii | william the conqueror | the normans | normans | henry i | king charles iii | richard i | charles iii | king harold ii | harold ii | edward "
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_NOISE_ACCOUNTS::0c91f82310f9",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_NOISE_ACCOUNTS",
+   "kind": "wordlist",
+   "first_line": 123,
+   "literal": "answer | temporary code | total length | input size | binary alphabet"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_TEMPORAL_PRONOUN_STOPWORDS::a354cee48a8e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_TEMPORAL_PRONOUN_STOPWORDS",
+   "kind": "wordlist",
+   "first_line": 136,
+   "literal": "he | she | it | we | they | you | him | her | them | us | here | there | where | who | what | which | when | user | session | someone | something"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::_clean_entity_name::45cd4857c3d8",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "_clean_entity_name",
+   "kind": "regex",
+   "first_line": 145,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_LEDGER_OPERATION_PREDICATES::3722425a9bc5",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_LEDGER_OPERATION_PREDICATES",
+   "kind": "wordlist",
+   "first_line": 163,
+   "literal": "deposit | withdraw"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_NAME_NUMERAL_RE::d57f098a1808",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_NAME_NUMERAL_RE",
+   "kind": "regex_script",
+   "first_line": 166,
+   "literal": "^\\s*([A-Za-z][A-Za-z_\\-]*)\\s+[-+]?\\d+(?:\\.\\d+)?\\s*$"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::<module>:_CURRENCY_WORDS::d0b75f2211bd",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "<module>:_CURRENCY_WORDS",
+   "kind": "wordlist",
+   "first_line": 167,
+   "literal": "usd | eur | gbp | jpy | cad | aud | chf | cny | inr | dollar | dollars | euro | euros | credit | credits | coin | coins | points | cash"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._find_target_entity_name::934ec66c4486",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._find_target_entity_name",
+   "kind": "regex",
+   "first_line": 251,
+   "literal": "\\b(var[_\\-][a-zA-Z0-9_\\-]+|key[_\\-][a-zA-Z0-9_\\-]+|token[_\\-][a-zA-Z0-9_\\-]+)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._resolve_transitive_pointer::1ffb8796edd9",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._resolve_transitive_pointer",
+   "kind": "compare",
+   "first_line": 297,
+   "literal": "deposit"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._resolve_transitive_pointer::9e74b6d1970b",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._resolve_transitive_pointer",
+   "kind": "regex",
+   "first_line": 314,
+   "literal": "^(?:VAR|REG|PTR|KEY|TOKEN)[_\\-]"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic.derive_symbolic_state::c45355b06ba9",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic.derive_symbolic_state",
+   "kind": "wordlist",
+   "first_line": 465,
+   "literal": "deposit | withdraw | add | subtract | debit | credit"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic.derive_symbolic_state::934ec66c4486",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic.derive_symbolic_state",
+   "kind": "regex",
+   "first_line": 471,
+   "literal": "\\b(var[_\\-][a-zA-Z0-9_\\-]+|key[_\\-][a-zA-Z0-9_\\-]+|token[_\\-][a-zA-Z0-9_\\-]+)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic.verify_candidate::c45355b06ba9",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic.verify_candidate",
+   "kind": "wordlist",
+   "first_line": 542,
+   "literal": "deposit | withdraw | add | subtract | debit | credit"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic.verify_candidate::934ec66c4486",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic.verify_candidate",
+   "kind": "regex",
+   "first_line": 548,
+   "literal": "\\b(var[_\\-][a-zA-Z0-9_\\-]+|key[_\\-][a-zA-Z0-9_\\-]+|token[_\\-][a-zA-Z0-9_\\-]+)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._compute_account_balances::c45355b06ba9",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._compute_account_balances",
+   "kind": "wordlist",
+   "first_line": 667,
+   "literal": "deposit | withdraw | add | subtract | credit | debit"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._compute_account_balances::36505a51c8b4",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._compute_account_balances",
+   "kind": "regex",
+   "first_line": 684,
+   "literal": "^account\\s+"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._compute_account_balances::a1727ba3f873",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._compute_account_balances",
+   "kind": "wordlist",
+   "first_line": 714,
+   "literal": "unit | steps | terms"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._compute_account_balances::b440a8650007",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._compute_account_balances",
+   "kind": "wordlist",
+   "first_line": 731,
+   "literal": "deposit | add | credit"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::QuantitativeLedgerCritic._compute_account_balances::f88baa6da3a0",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "QuantitativeLedgerCritic._compute_account_balances",
+   "kind": "wordlist",
+   "first_line": 735,
+   "literal": "withdraw | subtract | debit"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._is_deductive_horn_query::4b5a200f4b5c",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._is_deductive_horn_query",
+   "kind": "regex",
+   "first_line": 796,
+   "literal": "\\b(what|who|whom|whose|where|which|when|how\\s+many|how\\s+much|how\\s+long)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._is_deductive_horn_query::63fd2f952851",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._is_deductive_horn_query",
+   "kind": "regex",
+   "first_line": 798,
+   "literal": "\\b(true,?\\s*false,?\\s*or\\s*unknown|true\\s+or\\s+false|answer\\s+true|is\\s+it\\s+true\\s+that|based\\s+on\\s+the\\s+above,\\s+is)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._is_deductive_horn_query::d1285cf9b023",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._is_deductive_horn_query",
+   "kind": "wordlist",
+   "first_line": 803,
+   "literal": "is  | are  | does  | do  | can "
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._is_deductive_horn_query::d27cf0717bd5",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._is_deductive_horn_query",
+   "kind": "affix",
+   "first_line": 803,
+   "literal": "is  | are  | does  | do  | can "
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic.is_applicable::4bbb499841ce",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic.is_applicable",
+   "kind": "regex",
+   "first_line": 832,
+   "literal": "\\b(where was|where did|before|originally|initially|current location|where is|now|currently|in \\d{4}|in [a-z]+ \\d{4})\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic.is_applicable::dffbf05e37c2",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic.is_applicable",
+   "kind": "wordlist",
+   "first_line": 838,
+   "literal": "carries | holds"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic.verify_candidate::e3c0a2791a1b",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic.verify_candidate",
+   "kind": "wordlist",
+   "first_line": 901,
+   "literal": "true | false"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic.verify_candidate::4ac98527ea02",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic.verify_candidate",
+   "kind": "wordlist",
+   "first_line": 906,
+   "literal": "goal | abstained"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic.verify_candidate::91859c590500",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic.verify_candidate",
+   "kind": "regex",
+   "first_line": 959,
+   "literal": "\\b(before|originally|initially|in \\d{4}|in [a-z]+ \\d{4})\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._extract_entity_timelines::e00d1ff3324b",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._extract_entity_timelines",
+   "kind": "wordlist",
+   "first_line": 1067,
+   "literal": "carries | holds | carrying | holding | acquired | took | got"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._extract_entity_timelines::b014dce41171",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._extract_entity_timelines",
+   "kind": "wordlist",
+   "first_line": 1068,
+   "literal": "dropped | leave | drop | left"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._extract_entity_timelines::6a9ab1b1d054",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._extract_entity_timelines",
+   "kind": "wordlist",
+   "first_line": 1088,
+   "literal": "there | here"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._extract_entity_timelines::48df6a5b5225",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._extract_entity_timelines",
+   "kind": "wordlist",
+   "first_line": 1101,
+   "literal": "predicate | target"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._extract_entity_timelines::d39a47507bbe",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._extract_entity_timelines",
+   "kind": "compare",
+   "first_line": 1112,
+   "literal": "person"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._extract_entity_timelines::ecc1c6d5e37e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._extract_entity_timelines",
+   "kind": "wordlist",
+   "first_line": 1176,
+   "literal": "predicate | target | prov"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._scoped_timeline_derivation::317626abcf89",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._scoped_timeline_derivation",
+   "kind": "wordlist",
+   "first_line": 1195,
+   "literal": "before | after | at"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._scoped_timeline_derivation::45cd4857c3d8",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._scoped_timeline_derivation",
+   "kind": "regex",
+   "first_line": 1231,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._format_timeline_derivation::45cd4857c3d8",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._format_timeline_derivation",
+   "kind": "regex",
+   "first_line": 1311,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._has_state_transition_or_temporal_scope::dffbf05e37c2",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._has_state_transition_or_temporal_scope",
+   "kind": "wordlist",
+   "first_line": 1329,
+   "literal": "carries | holds"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._has_state_transition_or_temporal_scope::ac2ccf3644f1",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._has_state_transition_or_temporal_scope",
+   "kind": "wordlist",
+   "first_line": 1341,
+   "literal": "carries | dropped"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::33e9be88dfa2",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex",
+   "first_line": 1393,
+   "literal": "is it (?:true|false|unknown)\\s+(?:that\\s+)?([^\\?]+)"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::6eaa431c3a5f",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex",
+   "first_line": 1399,
+   "literal": "\\b(?:answer\\s+true|answer|based\\s+on)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::bbd53c798596",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex",
+   "first_line": 1403,
+   "literal": "\\b(?:is not|isn\\'t|does not|doesn\\'t|not)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::25a47e566495",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex",
+   "first_line": 1404,
+   "literal": "\\b(?:is not|isn\\'t|does not|doesn\\'t|is|does|not)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::a0c262b72ea5",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex_script",
+   "first_line": 1448,
+   "literal": "\\b[A-Za-z]{3,}\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::0d292d031639",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "wordlist",
+   "first_line": 1449,
+   "literal": "the | true | false | unknown | based | rules"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::6adfa7f78a28",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "wordlist",
+   "first_line": 1513,
+   "literal": "antecedents | consequent | raw"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal._get_val::c34732078307",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal._get_val",
+   "kind": "compare",
+   "first_line": 1521,
+   "literal": "unary"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal._set_val::c34732078307",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal._set_val",
+   "kind": "compare",
+   "first_line": 1529,
+   "literal": "unary"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::9974e60b3dff",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex",
+   "first_line": 1536,
+   "literal": "\\b(?:cwa|closed\\s+world)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::b5ca76fc727f",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "compare",
+   "first_line": 1537,
+   "literal": "cwa"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::d15a6cdecd62",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "regex",
+   "first_line": 1539,
+   "literal": "\\b(?:unknown|owa|open\\s+world)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::c34732078307",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "compare",
+   "first_line": 1545,
+   "literal": "unary"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._solve_horn_goal::7e57cfe84314",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._solve_horn_goal",
+   "kind": "compare",
+   "first_line": 1547,
+   "literal": "binary"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._parse_rule_atom::a103bd6c3b2c",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._parse_rule_atom",
+   "kind": "regex",
+   "first_line": 1690,
+   "literal": "\\b(?:is not|isn\\'t|are not|aren\\'t|does not|doesn\\'t|do not|don\\'t|cannot|lacks|not)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._parse_rule_atom::8410c4b8dad1",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._parse_rule_atom",
+   "kind": "regex",
+   "first_line": 1694,
+   "literal": "\\b(?:is not|isn\\'t|are not|aren\\'t|does not|doesn\\'t|do not|don\\'t|cannot|lacks|not|is|are|does|do)\\b"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._parse_rule_atom::fd7b7dab2292",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._parse_rule_atom",
+   "kind": "wordlist",
+   "first_line": 1703,
+   "literal": "someone | something | anyone | anything | everyone | everything | it | they | things | person | somebody | anybody | everybody"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._parse_rule_atom::4bbd4a4fc8d8",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._parse_rule_atom",
+   "kind": "wordlist",
+   "first_line": 1712,
+   "literal": "unary | unknown"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._parse_rule_atom::2775d1b63a01",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._parse_rule_atom",
+   "kind": "wordlist",
+   "first_line": 1713,
+   "literal": "an | the"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._parse_rule_atom::192501b9bb29",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._parse_rule_atom",
+   "kind": "regex",
+   "first_line": 1751,
+   "literal": "^(?:a|an|the)\\s+"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::ASPHornLogicCritic._derive_horn_proof_trace::e3c0a2791a1b",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "ASPHornLogicCritic._derive_horn_proof_trace",
+   "kind": "wordlist",
+   "first_line": 1764,
+   "literal": "true | false"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::SupersededAnswerCritic.superseded_facts::32dd6150ba1f",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "SupersededAnswerCritic.superseded_facts",
+   "kind": "wordlist",
+   "first_line": 1915,
+   "literal": "entity | attribute | superseded | current"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::SupersededAnswerCritic.verify_candidate::34caee362f2e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "SupersededAnswerCritic.verify_candidate",
+   "kind": "wordlist",
+   "first_line": 1973,
+   "literal": "entity | attribute"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::529f96e48b55",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "wordlist",
+   "first_line": 2038,
+   "literal": "fired | bound | kind | fallback"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::5777e027bc25",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "wordlist",
+   "first_line": 2041,
+   "literal": "parsed | operation | answered | fallback"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::4e0d1d1c5424",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "wordlist",
+   "first_line": 2047,
+   "literal": "ledger | temporal | horn | bfs"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::e076438db64c",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "compare",
+   "first_line": 2050,
+   "literal": "bfs"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::850bf1071c5e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "compare",
+   "first_line": 2056,
+   "literal": "ledger"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::27460731b426",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "affix",
+   "first_line": 2065,
+   "literal": "[VERIFIED SYMBOLIC DERIVATION: VARIABLE & POINTER CHAIN LIST]"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::e512fc36366b",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "wordlist",
+   "first_line": 2068,
+   "literal": "fired | source | members | fallback"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::42d9d2622f86",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "compare",
+   "first_line": 2084,
+   "literal": "temporal"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.pre_decode_derivation::bd6ad719731e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.pre_decode_derivation",
+   "kind": "compare",
+   "first_line": 2084,
+   "literal": "horn"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.qp_derivation::5777e027bc25",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.qp_derivation",
+   "kind": "wordlist",
+   "first_line": 2111,
+   "literal": "parsed | operation | answered | fallback"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.qp_derivation::405ab5d2b930",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.qp_derivation",
+   "kind": "compare",
+   "first_line": 2141,
+   "literal": "current"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.qp_derivation::6469ac84a897",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.qp_derivation",
+   "kind": "compare",
+   "first_line": 2160,
+   "literal": "location"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.verify_candidate::4e0d1d1c5424",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.verify_candidate",
+   "kind": "wordlist",
+   "first_line": 2210,
+   "literal": "ledger | temporal | horn | bfs"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.verify_candidate::e076438db64c",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.verify_candidate",
+   "kind": "compare",
+   "first_line": 2214,
+   "literal": "bfs"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.verify_candidate::850bf1071c5e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.verify_candidate",
+   "kind": "compare",
+   "first_line": 2220,
+   "literal": "ledger"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.verify_candidate::42d9d2622f86",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.verify_candidate",
+   "kind": "compare",
+   "first_line": 2226,
+   "literal": "temporal"
+  },
+  {
+   "key": "src/verification/modulo_critics.py::MemoryGroundedModuloBank.verify_candidate::bd6ad719731e",
+   "file": "src/verification/modulo_critics.py",
+   "symbol": "MemoryGroundedModuloBank.verify_candidate",
+   "kind": "compare",
+   "first_line": 2226,
+   "literal": "horn"
+  },
+  {
+   "key": "src/verification/p8c.py::<module>:_WH_RE::a1a50fb0e988",
+   "file": "src/verification/p8c.py",
+   "symbol": "<module>:_WH_RE",
+   "kind": "regex",
+   "first_line": 38,
+   "literal": "\\b(?:what|which|who|whom)\\b"
+  },
+  {
+   "key": "src/verification/p8c.py::<module>:_ATTR_SHAPE_RE::46313fb763e5",
+   "file": "src/verification/p8c.py",
+   "symbol": "<module>:_ATTR_SHAPE_RE",
+   "kind": "regex",
+   "first_line": 39,
+   "literal": "^\\W*(?:what|which)\\s+[\\w-]+\\s+(?:is|are|was|were)\\b"
+  },
+  {
+   "key": "src/verification/p8c.py::<module>:_ARTICLE_RE::192501b9bb29",
+   "file": "src/verification/p8c.py",
+   "symbol": "<module>:_ARTICLE_RE",
+   "kind": "regex",
+   "first_line": 40,
+   "literal": "^(?:a|an|the)\\s+"
+  },
+  {
+   "key": "src/verification/p8c.py::<module>:_BE_RE::abe4f2375f68",
+   "file": "src/verification/p8c.py",
+   "symbol": "<module>:_BE_RE",
+   "kind": "regex",
+   "first_line": 41,
+   "literal": "\\b(?:is|are|was|were)\\b"
+  },
+  {
+   "key": "src/verification/p8c.py::<module>:_COPULA_A_RE::a0e55e24768c",
+   "file": "src/verification/p8c.py",
+   "symbol": "<module>:_COPULA_A_RE",
+   "kind": "regex",
+   "first_line": 42,
+   "literal": "\\b(?:is|are|was|were)\\s+(?:a|an)\\b"
+  },
+  {
+   "key": "src/verification/p8c.py::_rule_singular::bac544f46726",
+   "file": "src/verification/p8c.py",
+   "symbol": "_rule_singular",
+   "kind": "affix",
+   "first_line": 57,
+   "literal": "ies"
+  },
+  {
+   "key": "src/verification/p8c.py::_rule_singular::0c182c7c7e37",
+   "file": "src/verification/p8c.py",
+   "symbol": "_rule_singular",
+   "kind": "wordlist",
+   "first_line": 59,
+   "literal": "sses | shes | ches | xes | zes"
+  },
+  {
+   "key": "src/verification/p8c.py::_rule_singular::2e8ebe3165c0",
+   "file": "src/verification/p8c.py",
+   "symbol": "_rule_singular",
+   "kind": "affix",
+   "first_line": 59,
+   "literal": "sses | shes | ches | xes | zes"
+  },
+  {
+   "key": "src/verification/p8c.py::_rule_singular::1515fc8d7596",
+   "file": "src/verification/p8c.py",
+   "symbol": "_rule_singular",
+   "kind": "wordlist",
+   "first_line": 61,
+   "literal": "ss | us | is"
+  },
+  {
+   "key": "src/verification/p8c.py::_rule_singular::cd12e0af0bd1",
+   "file": "src/verification/p8c.py",
+   "symbol": "_rule_singular",
+   "kind": "affix",
+   "first_line": 61,
+   "literal": "ss | us | is"
+  },
+  {
+   "key": "src/verification/p8c.py::strict_attribute_question::569efe3a3827",
+   "file": "src/verification/p8c.py",
+   "symbol": "strict_attribute_question",
+   "kind": "regex",
+   "first_line": 154,
+   "literal": "^\\W*(?:what|which)\\s+([\\w-]+)\\s+(?:is|are|was|were)\\s+(?:the\\s+)?"
+  },
+  {
+   "key": "src/verification/p8c.py::derive_wh::ae35b3493fa9",
+   "file": "src/verification/p8c.py",
+   "symbol": "derive_wh",
+   "kind": "wordlist",
+   "first_line": 229,
+   "literal": "fired | bound | kind | fallback | source"
+  },
+  {
+   "key": "src/verification/p8c.py::<module>:_CAPS::c80a11e4a327",
+   "file": "src/verification/p8c.py",
+   "symbol": "<module>:_CAPS",
+   "kind": "wordlist",
+   "first_line": 331,
+   "literal": "instance | class | members"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::bb1854bd3e3c",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "wordlist",
+   "first_line": 384,
+   "literal": "nsubj | nsubjpass"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::986b1bc1eb8d",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 388,
+   "literal": "be"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::fc88c6b3cc38",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 389,
+   "literal": "attr"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::67ff710b17c8",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 390,
+   "literal": "det"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::c2e2f8015078",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 391,
+   "literal": "compound"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::ab2a8fc0b63d",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "wordlist",
+   "first_line": 394,
+   "literal": "acomp | attr"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::2916a72bc301",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 396,
+   "literal": "prep"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::54ebb5e220be",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 397,
+   "literal": "pobj"
+  },
+  {
+   "key": "src/verification/p8c.py::_facts::879c22799341",
+   "file": "src/verification/p8c.py",
+   "symbol": "_facts",
+   "kind": "compare",
+   "first_line": 405,
+   "literal": "dobj"
+  },
+  {
+   "key": "src/verification/p8c.py::derive_wh_text::ae35b3493fa9",
+   "file": "src/verification/p8c.py",
+   "symbol": "derive_wh_text",
+   "kind": "wordlist",
+   "first_line": 419,
+   "literal": "fired | bound | kind | fallback | source"
+  },
+  {
+   "key": "src/verification/p8c.py::derive_wh_text::6e812bfe2b70",
+   "file": "src/verification/p8c.py",
+   "symbol": "derive_wh_text",
+   "kind": "wordlist",
+   "first_line": 434,
+   "literal": "es | ed"
+  },
+  {
+   "key": "src/verification/p8c.py::derive_wh_text::6467baa3b187",
+   "file": "src/verification/p8c.py",
+   "symbol": "derive_wh_text",
+   "kind": "compare",
+   "first_line": 472,
+   "literal": "member"
+  },
+  {
+   "key": "src/verification/p8c.py::derive_wh_text::0f400122e37d",
+   "file": "src/verification/p8c.py",
+   "symbol": "derive_wh_text",
+   "kind": "compare",
+   "first_line": 485,
+   "literal": "rule"
+  },
+  {
+   "key": "src/verification/p8c.py::derive_wh_text::fc88c6b3cc38",
+   "file": "src/verification/p8c.py",
+   "symbol": "derive_wh_text",
+   "kind": "compare",
+   "first_line": 513,
+   "literal": "attr"
+  },
+  {
+   "key": "src/verification/p8ja.py::p8ja_new_trace::5beca4bcd67a",
+   "file": "src/verification/p8ja.py",
+   "symbol": "p8ja_new_trace",
+   "kind": "wordlist",
+   "first_line": 25,
+   "literal": "critics | events"
+  },
+  {
+   "key": "src/verification/p8ja.py::record::9235afd3e988",
+   "file": "src/verification/p8ja.py",
+   "symbol": "record",
+   "kind": "compare",
+   "first_line": 30,
+   "literal": "high"
+  },
+  {
+   "key": "src/verification/p8ja.py::record::de5f873aa0c4",
+   "file": "src/verification/p8ja.py",
+   "symbol": "record",
+   "kind": "wordlist",
+   "first_line": 33,
+   "literal": "critic | answer | confidence | fired"
+  },
+  {
+   "key": "src/verification/p8k.py::<module>:_PREFIXES::a8cf55812af8",
+   "file": "src/verification/p8k.py",
+   "symbol": "<module>:_PREFIXES",
+   "kind": "wordlist",
+   "first_line": 23,
+   "literal": "Verified Current Active State: | Verified Time-Scoped State:"
+  },
+  {
+   "key": "src/verification/p8k.py::_blocks_text::8a184c11238e",
+   "file": "src/verification/p8k.py",
+   "symbol": "_blocks_text",
+   "kind": "affix",
+   "first_line": 76,
+   "literal": "[VERIFIED SYMBOLIC DERIVATION"
+  },
+  {
+   "key": "src/verification/p8k.py::<module>:_AUX::9e35312c841a",
+   "file": "src/verification/p8k.py",
+   "symbol": "<module>:_AUX",
+   "kind": "wordlist",
+   "first_line": 105,
+   "literal": "is | are | was | were | am | do | does | did | can | could | will | would | shall | should | has | have | had | may | might | must"
+  },
+  {
+   "key": "src/verification/p8k.py::<module>:_COUNT_RE::fd055fbf3c10",
+   "file": "src/verification/p8k.py",
+   "symbol": "<module>:_COUNT_RE",
+   "kind": "regex",
+   "first_line": 107,
+   "literal": "\\bhow\\s+(?:many|much)\\b"
+  },
+  {
+   "key": "src/verification/p8k.py::is_yes_no_question::6e9851a3f9eb",
+   "file": "src/verification/p8k.py",
+   "symbol": "is_yes_no_question",
+   "kind": "regex_script",
+   "first_line": 111,
+   "literal": "[A-Za-z']+"
+  },
+  {
+   "key": "src/verification/p8k.py::_blocks::8a184c11238e",
+   "file": "src/verification/p8k.py",
+   "symbol": "_blocks",
+   "kind": "affix",
+   "first_line": 119,
+   "literal": "[VERIFIED SYMBOLIC DERIVATION"
+  },
+  {
+   "key": "src/verification/p8k.py::_induction_blocks::8a184c11238e",
+   "file": "src/verification/p8k.py",
+   "symbol": "_induction_blocks",
+   "kind": "affix",
+   "first_line": 136,
+   "literal": "[VERIFIED SYMBOLIC DERIVATION"
+  },
+  {
+   "key": "src/verification/p8k.py::_parts::4d627103d91d",
+   "file": "src/verification/p8k.py",
+   "symbol": "_parts",
+   "kind": "regex",
+   "first_line": 164,
+   "literal": ",|\\band\\b"
+  },
+  {
+   "key": "src/verification/p8k.py::consistency_backprompt::2361cb63ad0b",
+   "file": "src/verification/p8k.py",
+   "symbol": "consistency_backprompt",
+   "kind": "wordlist",
+   "first_line": 189,
+   "literal": "yes | no"
+  },
+  {
+   "key": "src/verification/p8m4.py::<module>:_ASSIGN::71ec15ed575c",
+   "file": "src/verification/p8m4.py",
+   "symbol": "<module>:_ASSIGN",
+   "kind": "regex_script",
+   "first_line": 20,
+   "literal": "^\\s*(?:[A-Za-z]\\w*\\s+)?([A-Za-z]\\w*)\\s*=\\s*(?:[A-Za-z]\\w*\\s+)?([A-Za-z]\\w*|[-+]?\\d+(?:\\.\\d+)?)\\s*[.;]?\\s*$"
+  },
+  {
+   "key": "src/verification/p8m4.py::<module>:_ALL::1d5629662a8f",
+   "file": "src/verification/p8m4.py",
+   "symbol": "<module>:_ALL",
+   "kind": "regex",
+   "first_line": 25,
+   "literal": "(?<!after )\\b(?:all|every|each|list)\\b"
+  },
+  {
+   "key": "src/verification/p8m4.py::derive_list_text::e512fc36366b",
+   "file": "src/verification/p8m4.py",
+   "symbol": "derive_list_text",
+   "kind": "wordlist",
+   "first_line": 92,
+   "literal": "fired | source | members | fallback"
+  },
+  {
+   "key": "src/verification/p8m4.py::derive_list_text::2461c9b6a678",
+   "file": "src/verification/p8m4.py",
+   "symbol": "derive_list_text",
+   "kind": "regex_script",
+   "first_line": 129,
+   "literal": "[A-Za-z]\\w*"
+  },
+  {
+   "key": "src/verification/p8m4.py::derive_list_text::52283cf4940f",
+   "file": "src/verification/p8m4.py",
+   "symbol": "derive_list_text",
+   "kind": "wordlist",
+   "first_line": 142,
+   "literal": "fired | members"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:OPERATIONS::54d6e461f1d5",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:OPERATIONS",
+   "kind": "wordlist",
+   "first_line": 43,
+   "literal": "current | at | previous | count | sum"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_PRONOUNS::f5409225ef28",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_PRONOUNS",
+   "kind": "wordlist",
+   "first_line": 49,
+   "literal": "he | she | it | we | they | you | him | her | them | us | here | there | where | who | what | which | when | someone | something | this | that | these | those"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_COUNT_RE::3b1cafc73f90",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_COUNT_RE",
+   "kind": "regex",
+   "first_line": 53,
+   "literal": "\\bhow\\s+many\\b"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_SUM_RE::963a1945d975",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_SUM_RE",
+   "kind": "regex",
+   "first_line": 54,
+   "literal": "\\bhow\\s+much\\b|\\b(?:total|sum|altogether|combined)\\b"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_ALL_RE::1d5629662a8f",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_ALL_RE",
+   "kind": "regex",
+   "first_line": 55,
+   "literal": "(?<!after )\\b(?:all|every|each|list)\\b"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_HELD_RE::aeb943696162",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_HELD_RE",
+   "kind": "regex",
+   "first_line": 56,
+   "literal": "\\b(?:have|has|had)\\b"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_WH_RE::12a986d19341",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_WH_RE",
+   "kind": "regex",
+   "first_line": 57,
+   "literal": "\\b(where|who|whom|whose|what|which|when|how\\s+many|how\\s+much|how)\\b"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_CLOSED::4e605dbdcb15",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_CLOSED",
+   "kind": "wordlist",
+   "first_line": 59,
+   "literal": "the | an | of | to | in | on | at | by | for | with | from | is | are | was | were | be | been | do | does | did | has | have | had | and | or | not | it | its "
+  },
+  {
+   "key": "src/verification/question_parse.py::TypedQuery.trace::b974616df484",
+   "file": "src/verification/question_parse.py",
+   "symbol": "TypedQuery.trace",
+   "kind": "wordlist",
+   "first_line": 84,
+   "literal": "entity | operation | attribute | scope | source"
+  },
+  {
+   "key": "src/verification/question_parse.py::<module>:_ROLE_RANK::5fe873ba3756",
+   "file": "src/verification/question_parse.py",
+   "symbol": "<module>:_ROLE_RANK",
+   "kind": "wordlist",
+   "first_line": 164,
+   "literal": "nsubj | nsubjpass | poss | pobj"
+  },
+  {
+   "key": "src/verification/question_parse.py::_role_rank::f68834fec435",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_role_rank",
+   "kind": "wordlist",
+   "first_line": 173,
+   "literal": "compound | appos | flat | nmod"
+  },
+  {
+   "key": "src/verification/question_parse.py::_pick_attribute::46148cc3b4d2",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_pick_attribute",
+   "kind": "compare",
+   "first_line": 243,
+   "literal": "where"
+  },
+  {
+   "key": "src/verification/question_parse.py::_operation::11b817cfb9e8",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_operation",
+   "kind": "wordlist",
+   "first_line": 259,
+   "literal": "before | history"
+  },
+  {
+   "key": "src/verification/question_parse.py::_operation::a21e19421c16",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_operation",
+   "kind": "wordlist",
+   "first_line": 261,
+   "literal": "after | at"
+  },
+  {
+   "key": "src/verification/question_parse.py::parse_question::994b6dae1f4b",
+   "file": "src/verification/question_parse.py",
+   "symbol": "parse_question",
+   "kind": "wordlist",
+   "first_line": 287,
+   "literal": "before | after"
+  },
+  {
+   "key": "src/verification/question_parse.py::_stem::c1c93f88d273",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_stem",
+   "kind": "affix",
+   "first_line": 356,
+   "literal": "ss"
+  },
+  {
+   "key": "src/verification/question_parse.py::_scoped_ledger::317626abcf89",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_scoped_ledger",
+   "kind": "wordlist",
+   "first_line": 365,
+   "literal": "before | after | at"
+  },
+  {
+   "key": "src/verification/question_parse.py::_scoped_ledger::51de2b835bd3",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_scoped_ledger",
+   "kind": "compare",
+   "first_line": 369,
+   "literal": "before"
+  },
+  {
+   "key": "src/verification/question_parse.py::_scoped_ledger::405906c9d5be",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_scoped_ledger",
+   "kind": "compare",
+   "first_line": 371,
+   "literal": "after"
+  },
+  {
+   "key": "src/verification/question_parse.py::_ledger_answer::e9dff3557ded",
+   "file": "src/verification/question_parse.py",
+   "symbol": "_ledger_answer",
+   "kind": "compare",
+   "first_line": 388,
+   "literal": "sum"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::22771f090eea",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "wordlist",
+   "first_line": 435,
+   "literal": "count | sum"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::e9dff3557ded",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "compare",
+   "first_line": 439,
+   "literal": "sum"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::405ab5d2b930",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "compare",
+   "first_line": 459,
+   "literal": "current"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::d4305f011c6d",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "wordlist",
+   "first_line": 471,
+   "literal": "previous | at"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::317626abcf89",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "wordlist",
+   "first_line": 472,
+   "literal": "before | after | at"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::355f28f2c0c3",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "compare",
+   "first_line": 477,
+   "literal": "previous"
+  },
+  {
+   "key": "src/verification/question_parse.py::answer_query::66f79d8a6327",
+   "file": "src/verification/question_parse.py",
+   "symbol": "answer_query",
+   "kind": "compare",
+   "first_line": 477,
+   "literal": "history"
+  },
+  {
+   "key": "src/verification/question_parse.py::render_query_answer::d4305f011c6d",
+   "file": "src/verification/question_parse.py",
+   "symbol": "render_query_answer",
+   "kind": "wordlist",
+   "first_line": 524,
+   "literal": "previous | at"
+  },
+  {
+   "key": "src/verification/strips_domain.py::Domain.to_json.lit::a27bccd5b928",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "Domain.to_json.lit",
+   "kind": "wordlist",
+   "first_line": 92,
+   "literal": "pred | args | negated"
+  },
+  {
+   "key": "src/verification/strips_domain.py::Domain.to_json::bda7ef7fda20",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "Domain.to_json",
+   "kind": "wordlist",
+   "first_line": 94,
+   "literal": "predicates | actions"
+  },
+  {
+   "key": "src/verification/strips_domain.py::Domain.to_json::1c25b58e7b54",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "Domain.to_json",
+   "kind": "wordlist",
+   "first_line": 95,
+   "literal": "name | arity | template"
+  },
+  {
+   "key": "src/verification/strips_domain.py::Domain.to_json::f18a198ab87d",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "Domain.to_json",
+   "kind": "wordlist",
+   "first_line": 97,
+   "literal": "name | parameters | template | preconditions | add | delete"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:_LITERAL_SCHEMA::56fba71a0ea7",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:_LITERAL_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 114,
+   "literal": "type | properties | required"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:_LITERAL_SCHEMA::a27bccd5b928",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:_LITERAL_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 116,
+   "literal": "pred | args | negated"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:_LITERAL_SCHEMA::44b574ad6a55",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:_LITERAL_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 118,
+   "literal": "type | items"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:STRIPS_JSON_SCHEMA::56fba71a0ea7",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:STRIPS_JSON_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 125,
+   "literal": "type | properties | required"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:STRIPS_JSON_SCHEMA::bda7ef7fda20",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:STRIPS_JSON_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 127,
+   "literal": "predicates | actions"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:STRIPS_JSON_SCHEMA::44b574ad6a55",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:STRIPS_JSON_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 128,
+   "literal": "type | items"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:STRIPS_JSON_SCHEMA::1c25b58e7b54",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:STRIPS_JSON_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 132,
+   "literal": "name | arity | template"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:STRIPS_JSON_SCHEMA::f18a198ab87d",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:STRIPS_JSON_SCHEMA",
+   "kind": "wordlist",
+   "first_line": 145,
+   "literal": "name | parameters | template | preconditions | add | delete"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:_SEP::1d8be1525d04",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:_SEP",
+   "kind": "regex",
+   "first_line": 225,
+   "literal": "(?:\\s|,|;|\\.|\\band\\b)*"
+  },
+  {
+   "key": "src/verification/strips_domain.py::<module>:_IGNORED_PLAN_LINES::5984be6bfecf",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "<module>:_IGNORED_PLAN_LINES",
+   "kind": "regex",
+   "first_line": 306,
+   "literal": "^(?:\\[plan\\]|\\[plan end\\]|```\\w*|plan:?|my plan is as follows:?)$"
+  },
+  {
+   "key": "src/verification/strips_domain.py::extract_domain::5f3f80da4b2e",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "extract_domain",
+   "kind": "wordlist",
+   "first_line": 646,
+   "literal": "name | strict | schema"
+  },
+  {
+   "key": "src/verification/strips_domain.py::_build_spec::405ceb098966",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "_build_spec",
+   "kind": "wordlist",
+   "first_line": 673,
+   "literal": "kind | reason"
+  },
+  {
+   "key": "src/verification/strips_domain.py::_build_spec::b3a06bd52165",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "_build_spec",
+   "kind": "wordlist",
+   "first_line": 679,
+   "literal": "kind | domain | objects | init | goal"
+  },
+  {
+   "key": "src/verification/strips_domain.py::plan_spec_from_prompt::405ceb098966",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "plan_spec_from_prompt",
+   "kind": "wordlist",
+   "first_line": 708,
+   "literal": "kind | reason"
+  },
+  {
+   "key": "src/verification/strips_domain.py::plan_spec_from_prompt::5f5f8758f5f2",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "plan_spec_from_prompt",
+   "kind": "compare",
+   "first_line": 716,
+   "literal": "failed"
+  },
+  {
+   "key": "src/verification/strips_domain.py::plan_spec_from_prompt::5263e9d1b498",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "plan_spec_from_prompt",
+   "kind": "wordlist",
+   "first_line": 727,
+   "literal": "model | attempts"
+  },
+  {
+   "key": "src/verification/strips_domain.py::plan_spec_from_prompt::4a302ea57f02",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "plan_spec_from_prompt",
+   "kind": "wordlist",
+   "first_line": 730,
+   "literal": "status | reason"
+  },
+  {
+   "key": "src/verification/strips_domain.py::plan_spec_from_prompt::c4d16514f4a3",
+   "file": "src/verification/strips_domain.py",
+   "symbol": "plan_spec_from_prompt",
+   "kind": "wordlist",
+   "first_line": 732,
+   "literal": "status | domain"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_BEFORE_OPS::7eb89e56735d",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_BEFORE_OPS",
+   "kind": "wordlist",
+   "first_line": 29,
+   "literal": "before | prior to | until | till"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_OPERATOR_RE::0c57918af4b4",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_OPERATOR_RE",
+   "kind": "regex",
+   "first_line": 30,
+   "literal": "\\b(before|prior to|until|till|after|since)\\b"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_HISTORY_CUE_RE::6b1158eb0888",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_HISTORY_CUE_RE",
+   "kind": "regex",
+   "first_line": 31,
+   "literal": "\\b(?:previously|previous|formerly|former|earlier|earliest|originally|initially|first|once|ago|past|afterwards|beforehand|used\\s+to)\\b"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_MONTH_RE::5bac7902617c",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_MONTH_RE",
+   "kind": "regex",
+   "first_line": 47,
+   "literal": "\\b(?:in|during|of)\\s+(?:(?:"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_RELATIVE_RE::26006b565b87",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_RELATIVE_RE",
+   "kind": "regex",
+   "first_line": 54,
+   "literal": "\\b(?:last|past|previous|this|next)\\s+(?:week|month|year|weekend|night)\\b|\\b(?:yesterday|recently|lately)\\b"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_ARTICLE_RE::45cd4857c3d8",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_ARTICLE_RE",
+   "kind": "regex",
+   "first_line": 58,
+   "literal": "^(?:the|a|an)\\s+"
+  },
+  {
+   "key": "src/verification/time_scope.py::<module>:_NOT_AN_ENTITY::507849b413f6",
+   "file": "src/verification/time_scope.py",
+   "symbol": "<module>:_NOT_AN_ENTITY",
+   "kind": "wordlist",
+   "first_line": 61,
+   "literal": "all | any | this | that | these | those | then | now | it | he | she | they | we | you"
+  },
+  {
+   "key": "src/verification/time_scope.py::TimeScope.scoped::405ab5d2b930",
+   "file": "src/verification/time_scope.py",
+   "symbol": "TimeScope.scoped",
+   "kind": "compare",
+   "first_line": 82,
+   "literal": "current"
+  },
+  {
+   "key": "src/verification/time_scope.py::TimeScope.anchored::994b6dae1f4b",
+   "file": "src/verification/time_scope.py",
+   "symbol": "TimeScope.anchored",
+   "kind": "wordlist",
+   "first_line": 87,
+   "literal": "before | after"
+  },
+  {
+   "key": "src/verification/time_scope.py::TimeScope.active::317626abcf89",
+   "file": "src/verification/time_scope.py",
+   "symbol": "TimeScope.active",
+   "kind": "wordlist",
+   "first_line": 92,
+   "literal": "before | after | at"
+  },
+  {
+   "key": "src/verification/time_scope.py::_clean_anchor::589dbac755f6",
+   "file": "src/verification/time_scope.py",
+   "symbol": "_clean_anchor",
+   "kind": "regex",
+   "first_line": 113,
+   "literal": "[,;?]|\\s(?:and|but|then)\\s"
+  },
+  {
+   "key": "src/verification/time_scope.py::parse_time_scope::cce07f512d19",
+   "file": "src/verification/time_scope.py",
+   "symbol": "parse_time_scope",
+   "kind": "regex",
+   "first_line": 127,
+   "literal": "^(?:in|during|of)\\s+"
+  },
+  {
+   "key": "src/verification/time_scope.py::match_anchor::994b6dae1f4b",
+   "file": "src/verification/time_scope.py",
+   "symbol": "match_anchor",
+   "kind": "wordlist",
+   "first_line": 186,
+   "literal": "before | after"
+  }
+ ]
+}

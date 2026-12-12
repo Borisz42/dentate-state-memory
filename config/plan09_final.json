@@ -1,0 +1,51 @@
+{
+  "name": "plan09_final",
+  "plan_section": "plan09 step 4.1",
+  "base_config": "config/plan08_final.json",
+  "base_config_file_sha256": "b8cabe8343fbbbd7cae17a64fa3c0d7f370752c7a1079a19de0f9a872dca090a",
+  "levers": "RB2,P8K,P8C,P8M4",
+  "routing_mode": "wavefront_only",
+  "extractor_id": "gliner_relex_v9_0",
+  "budget": 4096,
+  "allowed_budgets": [1024, 4096, 16384, "full"],
+  "reasoning_cap": 500,
+  "labels": "core (E1)",
+  "off": ["G2D", "G2D_RANDOM", "S1H", "QP", "P8JA", "RB5"],
+  "runner_flags": {
+    "--lme-dates": "on (S.1 dated LongMemEval_S rendering, E-S1 adopted); the runner takes the flag on the command line, it is not applied by --final-config",
+    "--serving-profile": "s_dev (llama-server b12211, -np 1, thinking off, cache_prompt on, MTP on, temperature 0, top_k 1, seed 20261123, R2 schema)"
+  },
+  "reader_dev": "qwen3.5-2b-mtp@q8_0 (Qwen3.5-2B-Q8_0.gguf, E-R0 (i)-(iii) pass; (iv) alone failed, logged, R_dev kept by rule)",
+  "decisions": [
+    {
+      "plan_section": "plan08 S7.0",
+      "decision": "inherited unchanged: levers RB2,P8K,P8C,P8M4; routing wavefront_only; reasoning cap 500; extractor gliner_relex_v9_0; B = 4096",
+      "commit": "plan08 ff45855"
+    },
+    {
+      "plan_section": "plan09 1.17 / E-R0",
+      "decision": "R_dev = Qwen3.5-2B Q8 with MTP, served by S_dev (E-D1 grid, E-R0 (i)-(iii) passed)",
+      "commit": "plan09 session A"
+    },
+    {
+      "plan_section": "plan09 3.1 / E-S1",
+      "decision": "S.1 dated LongMemEval_S rendering (--lme-dates) adopted",
+      "commit": "plan09 3.1"
+    },
+    {
+      "plan_section": "plan09 FAIL by rule (flags stay off, G21)",
+      "decision": "not adopted: U.1 / U.1b / U.1c / U.1d (E-O1 family), U.2 (E-O2 sample gate), A.13 (wavefront_ppr stays), S.5 pack_whole_unit, A.17 loop-off, S.2 (E-S2), S.3 (E-S3), V.2 family (E-V1 FAIL: ARV stays a diagnostic)",
+      "commit": "plan09 3.1b-3.5"
+    },
+    {
+      "plan_section": "plan09 report-only",
+      "decision": "E-S7 (StructMemEval dev), E-S8 / E-S9 (controls and baselines), E-A4 (module ablations), E-A6 (token-matched control), E-F1 (K = 2): measurements, no configuration change",
+      "commit": "plan09 3.6-3.9"
+    },
+    {
+      "plan_section": "plan09 not tested (budget) or blocked",
+      "decision": "A.7 free-form contract (smoke only), E-S3 (iv) Reader slices, E-R1 transfer check (3.10), N.3 / K.6 (3.11), K.3 / K.5b (3.12), E-V1b (V.2b, weights absent); Graphiti E-K3 FAIL on two Colab shapes (cost-only)",
+      "commit": "plan09 session C"
+    }
+  ]
+}

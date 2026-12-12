@@ -1,0 +1,174 @@
+"""Paper 1b: agreement between your human labels and the judges the paper relies on.
+
+    python -m scripts.paper.judge_kappa
+
+Reads the labels you saved with the labelling page (agy_runs/judge_human_calibration/labels/) and compares them with
+* ``paper1b_lme``: the LongMemEval judge of the paper's test numbers (gemini-4-hydrogen-low), from paper1b_lme_key.json;
+* ``closure_correctness``: the Flash judge behind the 6 % closure precision, from
+  agy_runs/20261116_judge_closure_correctness/flash.
+Prints a short table and writes paper/judge_calibration.json and .md. Works with partial labels (reports n);
+"unsure" items are excluded and counted. Cohen's kappa with a 95 % bootstrap interval over items (seed 20261123).
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import random
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.plan09_rules.stats import cohens_kappa  # noqa: E402
+
+CAL = ROOT / "agy_runs" / "judge_human_calibration"
+OUT = ROOT / "paper"
+CLAIMS = ROOT / "output" / "v9_runs" / "paper_claims.json"
+SEED, N_BOOT = 20261123, 2000
+
+
+def _labels(task: str) -> dict:
+    p = CAL / "labels" / f"{task}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def _kappa_ci(pairs: list[tuple[str, str]]) -> dict:
+    k = cohens_kappa([h for h, _ in pairs], [j for _, j in pairs])
+    out = {"n": k["n"], "agreement": k["agreement"], "kappa": k["kappa"], "kappa_ci95": None}
+    if len(pairs) >= 10:
+        rng = random.Random(SEED)
+        ks = []
+        for _ in range(N_BOOT):
+            s = [pairs[rng.randrange(len(pairs))] for _ in pairs]
+            v = cohens_kappa([h for h, _ in s], [j for _, j in s])["kappa"]
+            if v == v:  # not NaN
+                ks.append(v)
+        ks.sort()
+        if ks:
+            out["kappa_ci95"] = [ks[int(0.025 * len(ks))], ks[int(0.975 * len(ks)) - 1]]
+    return out
+
+
+def lme() -> dict:
+    key = json.loads((CAL / "paper1b_lme_key.json").read_text(encoding="utf-8"))
+    lab = _labels("paper1b_lme")
+    rows = [(hid, v["value"], key[hid]) for hid, v in lab.items() if hid in key and v.get("value") is not None]
+    used = [(h, k) for _, h, k in rows if h != "unsure"]
+    res = {
+        "judge_model": sorted({k["judge_model"] for k in key.values()}),
+        "n_items": len(key), "n_labelled": len(rows), "n_unsure": sum(1 for _, h, _ in rows if h == "unsure"),
+        "all": _kappa_ci([(h, k["judge_label"]) for h, k in used]),
+    }
+    if used:
+        res["accuracy_human"] = sum(h == "yes" for h, _ in used) / len(used)
+        res["accuracy_judge"] = sum(k["judge_label"] == "yes" for _, k in used) / len(used)
+    for name, f in (("natural_state_rows", lambda k: k["state_row"]), ("other_rows", lambda k: not k["state_row"])):
+        res[name] = _kappa_ci([(h, k["judge_label"]) for h, k in used if f(k)])
+    res["by_reader"] = {r: _kappa_ci([(h, k["judge_label"]) for h, k in used if k["reader"] == r])
+                        for r in sorted({k["reader"] for k in key.values()})}
+    return res
+
+
+def closure() -> dict:
+    from scripts.judge import harness as H
+
+    key = json.loads((CAL / "closure_correctness_key.json").read_text(encoding="utf-8"))
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        recs = H.parse(ROOT / "agy_runs" / "20261116_judge_closure_correctness" / "flash")
+    flash = {r["id"]: str(r["score"]) for r in recs}
+    lab = _labels("closure_correctness")
+    rows = [(v["value"], flash.get(key[hid])) for hid, v in lab.items()
+            if hid in key and v.get("value") is not None and key[hid] in flash]
+    used = [(h, j) for h, j in rows if h != "unsure"]
+    human_genuine_k = sum(1 for h, _ in used if h == "2")
+    judge_genuine_k = sum(1 for _, j in used if j == "2")
+    return {
+        "judge_model": sorted({r["judge_model"] for r in recs}),
+        "n_items": len(key), "n_labelled": len(rows), "n_unsure": sum(1 for h, _ in rows if h == "unsure"),
+        "three_class": _kappa_ci(used),
+        # closure precision counts score 2 as a genuine update: agreement on "2 vs not 2" is what the 6 % depends on
+        "genuine_update_vs_not": _kappa_ci([(str(h == "2"), str(j == "2")) for h, j in used]),
+        "human_genuine_k": human_genuine_k,
+        "judge_genuine_k": judge_genuine_k,
+    }
+
+
+def _fmt(k: dict) -> str:
+    if not k or not k.get("n"):
+        return "n = 0"
+    ci = k.get("kappa_ci95")
+    cis = f" [{ci[0]:.2f}, {ci[1]:.2f}]" if ci else ""
+    kap = "undefined" if k["kappa"] != k["kappa"] else f"{k['kappa']:.2f}{cis}"
+    return f"n = {k['n']}, agreement {100 * k['agreement']:.1f} %, kappa {kap}"
+
+
+def main() -> None:
+    res = {"paper1b_lme": lme(), "closure_correctness": closure(), "target_kappa": 0.70}
+    lines = ["# Judge calibration (paper 1b)", "",
+             "Generated by `python -m scripts.paper.judge_kappa`; target kappa >= 0.70.", ""]
+    L = res["paper1b_lme"]
+    lines += [f"## LongMemEval judge ({', '.join(L['judge_model'])})",
+              f"- labelled {L['n_labelled']} / {L['n_items']} (unsure {L['n_unsure']})",
+              f"- all: {_fmt(L['all'])}",
+              f"- natural state rows (KU + TR): {_fmt(L['natural_state_rows'])}",
+              f"- other rows: {_fmt(L['other_rows'])}"]
+    lines += [f"- {r}: {_fmt(k)}" for r, k in L["by_reader"].items()]
+    if "accuracy_human" in L:
+        lines.append(f"- share judged correct: human {100 * L['accuracy_human']:.1f} %, judge {100 * L['accuracy_judge']:.1f} %")
+    C = res["closure_correctness"]
+    lines += ["", f"## Closure judge ({', '.join(C['judge_model'])})",
+              f"- labelled {C['n_labelled']} / {C['n_items']} (unsure {C['n_unsure']})",
+              f"- 0 / 1 / 2: {_fmt(C['three_class'])}",
+              f"- genuine update (2) vs not: {_fmt(C['genuine_update_vs_not'])}"]
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "judge_calibration.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    (OUT / "judge_calibration.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if CLAIMS.exists():
+        c_n = C["genuine_update_vs_not"]["n"]
+        claims_payload = {
+            "lme": {
+                "n_items": L["n_items"],
+                "n_labelled": L["n_labelled"],
+                "n_unsure": L["n_unsure"],
+                "n_scored": L["all"]["n"],
+                "agreement_pct": round(100.0 * L["all"]["agreement"], 1) if L["all"]["n"] else None,
+                "kappa": round(L["all"]["kappa"], 2) if L["all"]["n"] else None,
+                "kappa_ci_low": round(L["all"]["kappa_ci95"][0], 2) if L["all"].get("kappa_ci95") else None,
+                "kappa_ci_high": round(L["all"]["kappa_ci95"][1], 2) if L["all"].get("kappa_ci95") else None,
+                "state_n": L["natural_state_rows"]["n"],
+                "state_agreement_pct": round(100.0 * L["natural_state_rows"]["agreement"], 1) if L["natural_state_rows"]["n"] else None,
+                "state_kappa": round(L["natural_state_rows"]["kappa"], 2) if L["natural_state_rows"]["n"] else None,
+                "other_n": L["other_rows"]["n"],
+                "other_agreement_pct": round(100.0 * L["other_rows"]["agreement"], 1) if L["other_rows"]["n"] else None,
+                "other_kappa": round(L["other_rows"]["kappa"], 2) if L["other_rows"]["n"] else None,
+            },
+            "closure": {
+                "n_items": C["n_items"],
+                "n_labelled": C["n_labelled"],
+                "n_unsure": C["n_unsure"],
+                "n_scored": c_n,
+                "three_class_agreement_pct": round(100.0 * C["three_class"]["agreement"], 1) if C["three_class"]["n"] else None,
+                # review fix A6 (2026-12-09): report the kappas next to the agreement
+                "three_class_kappa": round(C["three_class"]["kappa"], 2) if C["three_class"]["n"] else None,
+                "three_class_kappa_ci_low": round(C["three_class"]["kappa_ci95"][0], 2) if C["three_class"].get("kappa_ci95") else None,
+                "three_class_kappa_ci_high": round(C["three_class"]["kappa_ci95"][1], 2) if C["three_class"].get("kappa_ci95") else None,
+                "genuine_kappa": (round(C["genuine_update_vs_not"]["kappa"], 2)
+                                  if C["genuine_update_vs_not"]["kappa"] == C["genuine_update_vs_not"]["kappa"] else None),
+                "genuine_agreement_pct": round(100.0 * C["genuine_update_vs_not"]["agreement"], 1) if c_n else None,
+                "human_genuine_k": C["human_genuine_k"],
+                "human_genuine_pct": round(100.0 * C["human_genuine_k"] / c_n, 1) if c_n else None,
+                "judge_genuine_k": C["judge_genuine_k"],
+            },
+        }
+        data = json.loads(CLAIMS.read_text(encoding="utf-8"))
+        data["raw"]["p1b_human_cal"] = claims_payload
+        CLAIMS.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

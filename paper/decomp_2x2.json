@@ -1,0 +1,600 @@
+{
+ "cells": {
+  "D_on": "run_20261124_233753_cal_dentate",
+  "R_on": "run_20261127_192418_smoke_s89_esr_render_matched",
+  "D_off": "run_20261203_172538_smoke_p1b_core_dentate",
+  "R_off": "run_20261203_172704_smoke_p1b_core_esr_render_matched",
+  "H": "run_20261125_012215_cal_hybrid_rag",
+  "F_on": "run_20261127_192804_smoke_s89_binary_flag"
+ },
+ "seed": 20261123,
+ "n_boot": 2000,
+ "groups": {
+  "babilong": {
+   "n": 500,
+   "acc": {
+    "D_on": 71.8,
+    "R_on": 29.2,
+    "D_off": 38.8,
+    "R_off": 30.2,
+    "H": 23.8,
+    "F_on": 35.0
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 500,
+     "mean_pp": 6.4,
+     "ci_low_pp": 2.4,
+     "ci_high_pp": 10.6
+    },
+    "mechanism_modules_off": {
+     "n": 500,
+     "mean_pp": 8.6,
+     "ci_low_pp": 4.8,
+     "ci_high_pp": 12.4
+    },
+    "mechanism_modules_on": {
+     "n": 500,
+     "mean_pp": 42.6,
+     "ci_low_pp": 37.8,
+     "ci_high_pp": 47.2
+    },
+    "modules_on_dentate": {
+     "n": 500,
+     "mean_pp": 33.0,
+     "ci_low_pp": 28.4,
+     "ci_high_pp": 37.8
+    },
+    "modules_on_render": {
+     "n": 500,
+     "mean_pp": -1.0,
+     "ci_low_pp": -2.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 500,
+     "mean_pp": 34.0,
+     "ci_low_pp": 29.0,
+     "ci_high_pp": 38.8
+    },
+    "shapley_mechanism": {
+     "n": 500,
+     "mean_pp": 25.6,
+     "ci_low_pp": 22.1,
+     "ci_high_pp": 29.1
+    },
+    "shapley_modules": {
+     "n": 500,
+     "mean_pp": 16.0,
+     "ci_low_pp": 13.7,
+     "ci_high_pp": 18.3
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 500,
+     "mean_pp": 48.0,
+     "ci_low_pp": 43.4,
+     "ci_high_pp": 52.4
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 500,
+     "mean_pp": 36.8,
+     "ci_low_pp": 31.8,
+     "ci_high_pp": 41.6
+    }
+   }
+  },
+  "state_synthetic": {
+   "n": 605,
+   "acc": {
+    "D_on": 73.3,
+    "R_on": 40.5,
+    "D_off": 48.3,
+    "R_off": 41.3,
+    "H": 26.4,
+    "F_on": 45.3
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 605,
+     "mean_pp": 14.9,
+     "ci_low_pp": 10.8,
+     "ci_high_pp": 18.7
+    },
+    "mechanism_modules_off": {
+     "n": 605,
+     "mean_pp": 7.0,
+     "ci_low_pp": 3.8,
+     "ci_high_pp": 10.4
+    },
+    "mechanism_modules_on": {
+     "n": 605,
+     "mean_pp": 32.8,
+     "ci_low_pp": 28.4,
+     "ci_high_pp": 37.3
+    },
+    "modules_on_dentate": {
+     "n": 605,
+     "mean_pp": 24.9,
+     "ci_low_pp": 20.7,
+     "ci_high_pp": 29.2
+    },
+    "modules_on_render": {
+     "n": 605,
+     "mean_pp": -0.8,
+     "ci_low_pp": -1.7,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 605,
+     "mean_pp": 25.8,
+     "ci_low_pp": 21.2,
+     "ci_high_pp": 30.1
+    },
+    "shapley_mechanism": {
+     "n": 605,
+     "mean_pp": 19.9,
+     "ci_low_pp": 16.8,
+     "ci_high_pp": 23.2
+    },
+    "shapley_modules": {
+     "n": 605,
+     "mean_pp": 12.0,
+     "ci_low_pp": 9.9,
+     "ci_high_pp": 14.2
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 605,
+     "mean_pp": 46.9,
+     "ci_low_pp": 42.8,
+     "ci_high_pp": 50.9
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 605,
+     "mean_pp": 28.0,
+     "ci_low_pp": 23.6,
+     "ci_high_pp": 32.4
+    }
+   }
+  }
+ },
+ "suites": {
+  "babilong_qa1": {
+   "n": 100,
+   "acc": {
+    "D_on": 91.0,
+    "R_on": 81.0,
+    "D_off": 91.0,
+    "R_off": 81.0,
+    "H": 70.0,
+    "F_on": 86.0
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 100,
+     "mean_pp": 11.0,
+     "ci_low_pp": 2.0,
+     "ci_high_pp": 20.0
+    },
+    "mechanism_modules_off": {
+     "n": 100,
+     "mean_pp": 10.0,
+     "ci_low_pp": 3.0,
+     "ci_high_pp": 18.0
+    },
+    "mechanism_modules_on": {
+     "n": 100,
+     "mean_pp": 10.0,
+     "ci_low_pp": 1.0,
+     "ci_high_pp": 19.0
+    },
+    "modules_on_dentate": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": -5.0,
+     "ci_high_pp": 5.0
+    },
+    "modules_on_render": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": 0.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": -5.0,
+     "ci_high_pp": 5.0
+    },
+    "shapley_mechanism": {
+     "n": 100,
+     "mean_pp": 10.0,
+     "ci_low_pp": 2.0,
+     "ci_high_pp": 18.0
+    },
+    "shapley_modules": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": -2.5,
+     "ci_high_pp": 2.5
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 100,
+     "mean_pp": 21.0,
+     "ci_low_pp": 12.0,
+     "ci_high_pp": 31.0
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 100,
+     "mean_pp": 5.0,
+     "ci_low_pp": -2.0,
+     "ci_high_pp": 13.0
+    }
+   }
+  },
+  "babilong_qa2": {
+   "n": 100,
+   "acc": {
+    "D_on": 60.0,
+    "R_on": 31.0,
+    "D_off": 59.0,
+    "R_off": 31.0,
+    "H": 6.0,
+    "F_on": 43.0
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 100,
+     "mean_pp": 25.0,
+     "ci_low_pp": 15.0,
+     "ci_high_pp": 35.0
+    },
+    "mechanism_modules_off": {
+     "n": 100,
+     "mean_pp": 28.0,
+     "ci_low_pp": 16.0,
+     "ci_high_pp": 39.0
+    },
+    "mechanism_modules_on": {
+     "n": 100,
+     "mean_pp": 29.0,
+     "ci_low_pp": 17.0,
+     "ci_high_pp": 41.0
+    },
+    "modules_on_dentate": {
+     "n": 100,
+     "mean_pp": 1.0,
+     "ci_low_pp": -8.0,
+     "ci_high_pp": 10.0
+    },
+    "modules_on_render": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": 0.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 100,
+     "mean_pp": 1.0,
+     "ci_low_pp": -8.0,
+     "ci_high_pp": 10.0
+    },
+    "shapley_mechanism": {
+     "n": 100,
+     "mean_pp": 28.5,
+     "ci_low_pp": 17.5,
+     "ci_high_pp": 39.5
+    },
+    "shapley_modules": {
+     "n": 100,
+     "mean_pp": 0.5,
+     "ci_low_pp": -4.0,
+     "ci_high_pp": 5.0
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 100,
+     "mean_pp": 54.0,
+     "ci_low_pp": 44.0,
+     "ci_high_pp": 64.0
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 100,
+     "mean_pp": 17.0,
+     "ci_low_pp": 6.0,
+     "ci_high_pp": 29.0
+    }
+   }
+  },
+  "babilong_qa3": {
+   "n": 100,
+   "acc": {
+    "D_on": 73.0,
+    "R_on": 6.0,
+    "D_off": 16.0,
+    "R_off": 11.0,
+    "H": 10.0,
+    "F_on": 21.0
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 100,
+     "mean_pp": 1.0,
+     "ci_low_pp": -7.0,
+     "ci_high_pp": 9.0
+    },
+    "mechanism_modules_off": {
+     "n": 100,
+     "mean_pp": 5.0,
+     "ci_low_pp": -5.0,
+     "ci_high_pp": 15.0
+    },
+    "mechanism_modules_on": {
+     "n": 100,
+     "mean_pp": 67.0,
+     "ci_low_pp": 57.0,
+     "ci_high_pp": 76.0
+    },
+    "modules_on_dentate": {
+     "n": 100,
+     "mean_pp": 57.0,
+     "ci_low_pp": 45.0,
+     "ci_high_pp": 67.0
+    },
+    "modules_on_render": {
+     "n": 100,
+     "mean_pp": -5.0,
+     "ci_low_pp": -10.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 100,
+     "mean_pp": 62.0,
+     "ci_low_pp": 49.0,
+     "ci_high_pp": 74.0
+    },
+    "shapley_mechanism": {
+     "n": 100,
+     "mean_pp": 36.0,
+     "ci_low_pp": 29.0,
+     "ci_high_pp": 43.0
+    },
+    "shapley_modules": {
+     "n": 100,
+     "mean_pp": 26.0,
+     "ci_low_pp": 20.0,
+     "ci_high_pp": 31.5
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 100,
+     "mean_pp": 63.0,
+     "ci_low_pp": 54.0,
+     "ci_high_pp": 72.0
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 100,
+     "mean_pp": 52.0,
+     "ci_low_pp": 41.0,
+     "ci_high_pp": 63.0
+    }
+   }
+  },
+  "babilong_qa15": {
+   "n": 100,
+   "acc": {
+    "D_on": 54.0,
+    "R_on": 12.0,
+    "D_off": 17.0,
+    "R_off": 12.0,
+    "H": 14.0,
+    "F_on": 10.0
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 100,
+     "mean_pp": -2.0,
+     "ci_low_pp": -10.0,
+     "ci_high_pp": 6.0
+    },
+    "mechanism_modules_off": {
+     "n": 100,
+     "mean_pp": 5.0,
+     "ci_low_pp": 0.0,
+     "ci_high_pp": 11.0
+    },
+    "mechanism_modules_on": {
+     "n": 100,
+     "mean_pp": 42.0,
+     "ci_low_pp": 32.0,
+     "ci_high_pp": 52.0
+    },
+    "modules_on_dentate": {
+     "n": 100,
+     "mean_pp": 37.0,
+     "ci_low_pp": 28.0,
+     "ci_high_pp": 46.0
+    },
+    "modules_on_render": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": 0.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 100,
+     "mean_pp": 37.0,
+     "ci_low_pp": 28.0,
+     "ci_high_pp": 46.0
+    },
+    "shapley_mechanism": {
+     "n": 100,
+     "mean_pp": 23.5,
+     "ci_low_pp": 17.0,
+     "ci_high_pp": 30.0
+    },
+    "shapley_modules": {
+     "n": 100,
+     "mean_pp": 18.5,
+     "ci_low_pp": 14.0,
+     "ci_high_pp": 23.0
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 100,
+     "mean_pp": 40.0,
+     "ci_low_pp": 30.0,
+     "ci_high_pp": 50.0
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 100,
+     "mean_pp": 44.0,
+     "ci_low_pp": 34.0,
+     "ci_high_pp": 53.0
+    }
+   }
+  },
+  "babilong_qa16": {
+   "n": 100,
+   "acc": {
+    "D_on": 81.0,
+    "R_on": 16.0,
+    "D_off": 11.0,
+    "R_off": 16.0,
+    "H": 19.0,
+    "F_on": 15.0
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 100,
+     "mean_pp": -3.0,
+     "ci_low_pp": -12.0,
+     "ci_high_pp": 6.0
+    },
+    "mechanism_modules_off": {
+     "n": 100,
+     "mean_pp": -5.0,
+     "ci_low_pp": -11.0,
+     "ci_high_pp": 0.0
+    },
+    "mechanism_modules_on": {
+     "n": 100,
+     "mean_pp": 65.0,
+     "ci_low_pp": 55.0,
+     "ci_high_pp": 74.0
+    },
+    "modules_on_dentate": {
+     "n": 100,
+     "mean_pp": 70.0,
+     "ci_low_pp": 61.0,
+     "ci_high_pp": 79.0
+    },
+    "modules_on_render": {
+     "n": 100,
+     "mean_pp": 0.0,
+     "ci_low_pp": 0.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 100,
+     "mean_pp": 70.0,
+     "ci_low_pp": 61.0,
+     "ci_high_pp": 79.0
+    },
+    "shapley_mechanism": {
+     "n": 100,
+     "mean_pp": 30.0,
+     "ci_low_pp": 23.5,
+     "ci_high_pp": 36.0
+    },
+    "shapley_modules": {
+     "n": 100,
+     "mean_pp": 35.0,
+     "ci_low_pp": 30.5,
+     "ci_high_pp": 39.5
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 100,
+     "mean_pp": 62.0,
+     "ci_low_pp": 51.0,
+     "ci_high_pp": 73.0
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 100,
+     "mean_pp": 66.0,
+     "ci_low_pp": 56.0,
+     "ci_high_pp": 75.0
+    }
+   }
+  },
+  "ruler_vt": {
+   "n": 105,
+   "acc": {
+    "D_on": 80.2,
+    "R_on": 94.1,
+    "D_off": 93.7,
+    "R_off": 94.1,
+    "H": 38.7,
+    "F_on": 94.1
+   },
+   "contrasts": {
+    "render_term": {
+     "n": 105,
+     "mean_pp": 55.4,
+     "ci_low_pp": 47.6,
+     "ci_high_pp": 62.9
+    },
+    "mechanism_modules_off": {
+     "n": 105,
+     "mean_pp": -0.4,
+     "ci_low_pp": -3.0,
+     "ci_high_pp": 2.1
+    },
+    "mechanism_modules_on": {
+     "n": 105,
+     "mean_pp": -13.9,
+     "ci_low_pp": -21.3,
+     "ci_high_pp": -6.7
+    },
+    "modules_on_dentate": {
+     "n": 105,
+     "mean_pp": -13.5,
+     "ci_low_pp": -21.0,
+     "ci_high_pp": -6.3
+    },
+    "modules_on_render": {
+     "n": 105,
+     "mean_pp": 0.0,
+     "ci_low_pp": 0.0,
+     "ci_high_pp": 0.0
+    },
+    "interaction": {
+     "n": 105,
+     "mean_pp": -13.5,
+     "ci_low_pp": -21.0,
+     "ci_high_pp": -6.3
+    },
+    "shapley_mechanism": {
+     "n": 105,
+     "mean_pp": -7.1,
+     "ci_low_pp": -11.2,
+     "ci_high_pp": -3.1
+    },
+    "shapley_modules": {
+     "n": 105,
+     "mean_pp": -6.8,
+     "ci_low_pp": -10.5,
+     "ci_high_pp": -3.1
+    },
+    "total_dentate_minus_hybrid": {
+     "n": 105,
+     "mean_pp": 41.5,
+     "ci_low_pp": 31.8,
+     "ci_high_pp": 51.2
+    },
+    "interval_minus_flag_modules_on": {
+     "n": 105,
+     "mean_pp": -13.9,
+     "ci_low_pp": -21.3,
+     "ci_high_pp": -6.3
+    }
+   }
+  }
+ }
+}

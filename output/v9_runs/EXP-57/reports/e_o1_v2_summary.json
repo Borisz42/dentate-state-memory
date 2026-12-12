@@ -1,0 +1,81 @@
+{
+ "lint_counts": {
+  "CONFLICT": 322342,
+  "THIN": 146002,
+  "by_reason": {
+   "DOMAIN_MISMATCH": 75774,
+   "MISSING_ARGUMENT": 1925,
+   "PRONOUN_OBJECT": 78593,
+   "PRONOUN_SUBJECT": 65484,
+   "RANGE_MISMATCH": 246568
+  }
+ },
+ "verdict": {
+  "clauses": {
+   "babi_retention_ge_95pct": {
+    "counts": {
+     "k": 654413,
+     "n": 1213004,
+     "p": 0.5394978087458904,
+     "wilson_high": 0.5403846905322501,
+     "wilson_low": 0.5386106767893327
+    },
+    "pass": false,
+    "threshold": 0.95,
+    "value": 0.5394978087458904
+   },
+   "g14_clean": {
+    "pass": true,
+    "threshold": true,
+    "value": true
+   },
+   "g33_clean": {
+    "pass": true,
+    "threshold": true,
+    "value": true
+   },
+   "judge2_pairs_ge_30": {
+    "deciding": false,
+    "pass": true,
+    "threshold": 30,
+    "value": 35
+   },
+   "precision_ge_2x_base_and_ge_20pct": {
+    "base": {
+     "k": 30,
+     "n": 625,
+     "p": 0.048,
+     "wilson_high": 0.06769549277701646,
+     "wilson_low": 0.03382685109073684
+    },
+    "gate": {
+     "k": 16,
+     "n": 259,
+     "p": 0.06177606177606178,
+     "wilson_high": 0.09798191566085411,
+     "wilson_low": 0.0383795966420606
+    },
+    "pass": false,
+    "threshold": {
+     "2x_base": 0.096,
+     "floor": 0.2
+    },
+    "value": 0.06177606177606178
+   }
+  },
+  "config_hash_fields": {},
+  "details": {
+   "genuine_retention": {
+    "k": 16,
+    "n": 30,
+    "p": 0.5333333333333333,
+    "wilson_high": 0.6976761109230025,
+    "wilson_low": 0.36142299619873297
+   },
+   "n_judge2_pairs": 35
+  },
+  "inputs_hash": "38fe3d7a3a50a7cf4d6ea92ccc1a74f114bebd5f8f25df0a8367fb246c660b6c",
+  "rule": "E-O1",
+  "verdict": "FAIL"
+ }
+}

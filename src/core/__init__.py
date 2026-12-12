@@ -1,0 +1,73 @@
+"""Core types, storage engines, and LM Studio client for Dentate v7.0."""
+
+from src.core.types import (
+    ACTIVE_INFINITY,
+    EdgeProvenance,
+    EpistemicPolarity,
+    HyperEdgeRecord,
+    HyperPath,
+    NodeRecord,
+    NodeType,
+    RoleType,
+    UnaryAttributeRecord,
+    blake3_cid,
+    dequantize_int8_vector,
+    format_hyperedge_readable,
+    format_unary_attribute_readable,
+    matryoshka_project_and_quantize,
+)
+from src.core.graph_store import (
+    DEFAULT_DELTA_CACHE_PATH,
+    DeltaPageTable,
+    SQLiteHyperGraphStore,
+    UnionFindTable,
+)
+from src.core.lmstudio_client import (
+    AsyncLMStudioClient,
+    CompletionResult,
+    EmbeddingCache,
+    LMStudioConfig,
+    VRAMMonitor,
+    extract_concise_final_answer,
+    extract_thinking_and_content,
+    strip_thinking_tags,
+)
+from src.core.prompts import (
+    BASE_READER_SYSTEM_PROMPT,
+    DENTATE_READER_SYSTEM_PROMPT,
+    SHARED_OUTPUT_CONTRACT,
+    build_reader_system_prompt,
+)
+
+__all__ = [
+    "ACTIVE_INFINITY",
+    "AsyncLMStudioClient",
+    "BASE_READER_SYSTEM_PROMPT",
+    "CompletionResult",
+    "DENTATE_READER_SYSTEM_PROMPT",
+    "DEFAULT_DELTA_CACHE_PATH",
+    "DeltaPageTable",
+    "EdgeProvenance",
+    "EmbeddingCache",
+    "EpistemicPolarity",
+    "HyperEdgeRecord",
+    "HyperPath",
+    "LMStudioConfig",
+    "NodeRecord",
+    "NodeType",
+    "RoleType",
+    "SHARED_OUTPUT_CONTRACT",
+    "SQLiteHyperGraphStore",
+    "UnaryAttributeRecord",
+    "UnionFindTable",
+    "VRAMMonitor",
+    "blake3_cid",
+    "build_reader_system_prompt",
+    "dequantize_int8_vector",
+    "extract_concise_final_answer",
+    "extract_thinking_and_content",
+    "format_hyperedge_readable",
+    "format_unary_attribute_readable",
+    "matryoshka_project_and_quantize",
+    "strip_thinking_tags",
+]

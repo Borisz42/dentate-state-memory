@@ -1,0 +1,214 @@
+{
+ "_about": "plan09 5.1: outcome of each pre-registered prediction in output/v9_runs/predictions.md (step 0.5), scored by the orchestrator against the rule verdicts; scope = the 32 rules whose prediction is about a measured result of the method or a control. Process and budget rules (E-D1, E-R0, E-K1..E-K4, D-K, D-GPU, D-T, E-M0, E-A1, E-A10, E-A11, E-F1) are listed separately and not counted. Classes: held = the predicted direction and size range held on every stated clause; partly = at least one stated clause held and at least one missed; missed = no stated clause held; undirected = the prediction gave no direction (about 50 %); not_tested = the rule never produced an outcome. Counts are computed from the entries by scripts/plan09/predictions_ledger_counts.py (no hand-typed counts).",
+ "source": "output/v9_runs/predictions.md",
+ "entries": [
+  {
+   "rule": "E-P1",
+   "class": "partly",
+   "why": "state-synthetic +10..+60 held (+26.9 R_dev); state-natural positive after U.2 missed (U.2 not adopted; -11.9); controls non-inferiority missed (pooled bound below -2 pp at all Readers)",
+   "evidence": "EXP-68/reports/test_tables.json row_groups"
+  },
+  {
+   "rule": "E-R1",
+   "class": "not_tested",
+   "why": "not tested (budget)",
+   "evidence": "handoff_C.md"
+  },
+  {
+   "rule": "E-O1",
+   "class": "missed",
+   "why": "precision 12-25 % predicted, 6.18 % measured; bAbI retention >= 95 % predicted, 54 % measured",
+   "evidence": "EXP-57/reports/e_o1_v2_summary.json"
+  },
+  {
+   "rule": "E-O1b",
+   "class": "missed",
+   "why": "pass predicted; FAIL",
+   "evidence": "notes.md E-O1b"
+  },
+  {
+   "rule": "E-O1c",
+   "class": "missed",
+   "why": "pass predicted (60 %); FAIL",
+   "evidence": "notes.md E-O1c"
+  },
+  {
+   "rule": "E-O1d",
+   "class": "missed",
+   "why": "pass predicted (65 %); FAIL (FSR fall 16.6 % < 30 %)",
+   "evidence": "notes.md E-O1d"
+  },
+  {
+   "rule": "E-O2",
+   "class": "undirected",
+   "why": "adopt probability about 50 %; FAIL",
+   "evidence": "EXP-58/u2/sample/sample_report.json"
+  },
+  {
+   "rule": "E-L3",
+   "class": "not_tested",
+   "why": "v10 store not adopted (E-O2 FAIL), v9 baseline only",
+   "evidence": "EXP-57/layer3"
+  },
+  {
+   "rule": "E-V1",
+   "class": "partly",
+   "why": "overall fail and coverage as the failing clause held (P(pass) 35 %); certified precision >= 95 % on synthetic rows missed (45.0 % pooled dev)",
+   "evidence": "EXP-49/arv_decide/arv_decide.json"
+  },
+  {
+   "rule": "E-V1b",
+   "class": "partly",
+   "why": "not adopted, as predicted (P(adopt) 30 %); but wrong answers caught rose +28.6 %, predicted < 10 %",
+   "evidence": "notes.md E-V1b DECISION (2026-11-29), EXP-65/auditor_EV1b.md, EXP-49/arv_decide_nli"
+  },
+  {
+   "rule": "E-V3",
+   "class": "missed",
+   "why": "kappa 0.4-0.6 predicted; 0.135 / 0.105",
+   "evidence": "EXP-49 arv_decide e_v3"
+  },
+  {
+   "rule": "E-N2",
+   "class": "partly",
+   "why": "0 soundness violations held; necessity >= 80 % for certified-correct missed",
+   "evidence": "EXP-49 arv_decide e_n2"
+  },
+  {
+   "rule": "E-S1",
+   "class": "partly",
+   "why": "judge kappa >= 0.75 held (0.819); +5..+10 pp KU+TR gain from dates for Hybrid and Dentate missed",
+   "evidence": "EXP-53/reports/E-S1_3_1_verdict.json"
+  },
+  {
+   "rule": "E-S2",
+   "class": "partly",
+   "why": "headroom >= 15 % held (40 %); KU+TR rise +2..+6 missed (+0.0)",
+   "evidence": "EXP-53/reports/E-S2.json"
+  },
+  {
+   "rule": "E-S3",
+   "class": "missed",
+   "why": "authority precision rise and pooled non-inferiority predicted; both FAIL",
+   "evidence": "EXP-53/reports/E-S3.json"
+  },
+  {
+   "rule": "E-S4",
+   "class": "missed",
+   "why": "0 property violations predicted; 14 of 63 cases fail",
+   "evidence": "EXP-59/reports/E-S4_part_abc.md"
+  },
+  {
+   "rule": "E-S5",
+   "class": "missed",
+   "why": "+1..+4 pp predicted; -2.25 [-5.5, +1.0]",
+   "evidence": "EXP-61/s5_verdict.json"
+  },
+  {
+   "rule": "E-S6",
+   "class": "held",
+   "why": "positive Dentate - LLM-Modulo on BABILong predicted; CI excludes 0 favouring Dentate",
+   "evidence": "EXP-68/reports/test_tables.json"
+  },
+  {
+   "rule": "E-S7",
+   "class": "partly",
+   "why": "tree within +-5 pp held (-2.6); state and ledger +10..+30 over Hybrid missed on ledger (0 % every arm)",
+   "evidence": "EXP-69/reports/E-S7_test.json"
+  },
+  {
+   "rule": "E-S8",
+   "class": "partly",
+   "why": "render +5..+20 held (+7.86); residual CI above 0 held; binary flag recovering most of the gain missed (Dentate - flag +16.2)",
+   "evidence": "EXP-54/reports/E-S8_E-S9.json"
+  },
+  {
+   "rule": "E-S9",
+   "class": "partly",
+   "why": "date-recency and EdgeMem-style within CI held (as the 50 % / 40 % calls allowed); supersession filter recovering 30-60 % missed (-43.8 pp)",
+   "evidence": "EXP-54/reports/E-S8_E-S9.json"
+  },
+  {
+   "rule": "E-N3",
+   "class": "not_tested",
+   "why": "tier-2 item not run",
+   "evidence": "README plan09 E-N3"
+  },
+  {
+   "rule": "E-N4",
+   "class": "missed",
+   "why": "lower leakage slope predicted (65 %); FAIL",
+   "evidence": "EXP-50/reports/E-N4.json"
+  },
+  {
+   "rule": "E-A2",
+   "class": "missed",
+   "why": ">= 50 % predicted; 1 of 25 losses (4 %)",
+   "evidence": "notes.md E-A2"
+  },
+  {
+   "rule": "E-A4",
+   "class": "held",
+   "why": "module contributions outside +-2 pp only where predicted (P8-C on qa15/16; P8-M4 on VT)",
+   "evidence": "EXP-55/reports/E-A4_E-A6.json"
+  },
+  {
+   "rule": "E-A5",
+   "class": "partly",
+   "why": "VT drop is a design effect, no defect (held); NIAH errors are not retrieval misses, gold in prompt, recall 1 (missed)",
+   "evidence": "notes.md step 1.13 E-A5"
+  },
+  {
+   "rule": "E-A6",
+   "class": "missed",
+   "why": "token matching closing 30-60 % of the margin predicted; margin survives on every suite where Dentate led",
+   "evidence": "EXP-55/reports/E-A4_E-A6.json"
+  },
+  {
+   "rule": "E-A7",
+   "class": "missed",
+   "why": "free reasoning +5..+17 pp predicted; Dentate -26.5, Hybrid -10.3",
+   "evidence": "EXP-67/reports/E-A7.json"
+  },
+  {
+   "rule": "E-A8",
+   "class": "missed",
+   "why": "cold build 5-20x Hybrid predicted; about 1x (487.8 s vs 488.4 s)",
+   "evidence": "EXP-63/a8"
+  },
+  {
+   "rule": "E-A13",
+   "class": "missed",
+   "why": "Hybrid Stream 2 non-inferior predicted (65 %); FAIL",
+   "evidence": "EXP-61/a13_verdict.json"
+  },
+  {
+   "rule": "E-A17",
+   "class": "missed",
+   "why": "critic loop off non-inferior predicted (85 %); FAIL",
+   "evidence": "EXP-61/a17_verdict.json"
+  },
+  {
+   "rule": "E-A14",
+   "class": "not_tested",
+   "why": "0 human labels",
+   "evidence": "label_human --stats"
+  }
+ ],
+ "process_rules_not_counted": [
+  "E-D1",
+  "E-R0",
+  "E-K1",
+  "E-K2",
+  "E-K3",
+  "E-K4",
+  "D-K",
+  "D-GPU",
+  "D-T",
+  "E-M0",
+  "E-A1",
+  "E-A10",
+  "E-A11",
+  "E-F1"
+ ]
+}

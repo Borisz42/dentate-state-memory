@@ -1,0 +1,826 @@
+{
+ "adapter_meta": {
+  "missing_samples": {},
+  "missing_stores": {},
+  "structmemeval": "no v9 store"
+ },
+ "arms_included": {
+  "dentate": {
+   "ctl": "run_20261201_020843_t46_lfm3-1.7b_ctl_dentate",
+   "lme": "run_20261201_032910_t46_lfm3-1.7b_lme_dentate",
+   "syn": "run_20261201_012400_t46_lfm3-1.7b_syn_dentate"
+  }
+ },
+ "boxes": {
+  "accuracy_per_variant_arm": {
+   "AltForms": {
+    "off": {
+     "den": 372,
+     "num": 119,
+     "value": 0.3199
+    },
+    "on": {
+     "den": 372,
+     "num": 119,
+     "value": 0.3199
+    }
+   },
+   "AmbiRef": {
+    "off": {
+     "den": 467,
+     "num": 93,
+     "value": 0.1991
+    },
+    "on": {
+     "den": 467,
+     "num": 102,
+     "value": 0.2184
+    }
+   },
+   "MoveContents": {
+    "off": {
+     "den": 447,
+     "num": 141,
+     "value": 0.3154
+    },
+    "on": {
+     "den": 447,
+     "num": 141,
+     "value": 0.3154
+    }
+   },
+   "NumOps": {
+    "off": {
+     "den": 403,
+     "num": 120,
+     "value": 0.2978
+    },
+    "on": {
+     "den": 403,
+     "num": 120,
+     "value": 0.2978
+    }
+   },
+   "base": {
+    "off": {
+     "den": 466,
+     "num": 137,
+     "value": 0.294
+    },
+    "on": {
+     "den": 466,
+     "num": 137,
+     "value": 0.294
+    }
+   }
+  },
+  "label": "gold"
+ },
+ "items": {
+  "per_group": {
+   "controls": {
+    "abstention_f1": {
+     "f1": 0.0,
+     "fn": 1,
+     "fp": 0,
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 0,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 0
+     },
+     "n": 0,
+     "shares": {
+      "correct": null,
+      "ingestion": null,
+      "policy": null,
+      "reader": null,
+      "retrieval_budget": null,
+      "unattributed": null
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "proxy",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 58,
+    "proxy_items": 58,
+    "r_cur": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "abstention_f1": "zero_tp_and_fp_or_fn",
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_cur": "empty_denominator",
+     "r_stale": "empty_denominator",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "state_natural": {
+    "abstention_f1": {
+     "f1": 0.0,
+     "fn": 1,
+     "fp": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 40,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 1
+     },
+     "n": 41,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.9756,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 0.0244
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "proxy",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 42,
+    "proxy_items": 42,
+    "r_cur": {
+     "den": 41,
+     "num": 1,
+     "value": 0.0244
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_stale": "empty_denominator",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "state_synthetic": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 1,
+      "policy": 151,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 68
+     },
+     "n": 220,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0045,
+      "policy": 0.6864,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 0.3091
+     }
+    },
+    "closure_f1": {
+     "den": 120,
+     "num": 0.0,
+     "value": 0.0
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 220,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 60,
+     "num": 28,
+     "value": 0.4667
+    },
+    "r_stale": {
+     "den": 18,
+     "num": 0,
+     "value": 0.0
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "ledger_em": "no_v9_store_for_structmemeval"
+    },
+    "value_at": {
+     "den": 42,
+     "num": 40,
+     "value": 0.9524
+    }
+   }
+  },
+  "per_suite": {
+   "babilong_qa1": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 0,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 20
+     },
+     "n": 20,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.0,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 1.0
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 20,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 20,
+     "num": 20,
+     "value": 1.0
+    },
+    "r_stale": {
+     "den": 18,
+     "num": 0,
+     "value": 0.0
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval"
+    },
+    "value_at": {
+     "den": 42,
+     "num": 40,
+     "value": 0.9524
+    }
+   },
+   "babilong_qa15": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 0,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 20
+     },
+     "n": 20,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.0,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 1.0
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 20,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_cur": "no_slot_gold_for_suite",
+     "r_stale": "no_stale_history_gold",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "babilong_qa16": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 0,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 20
+     },
+     "n": 20,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.0,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 1.0
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 20,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_cur": "no_slot_gold_for_suite",
+     "r_stale": "no_stale_history_gold",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "babilong_qa2": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 13,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 7
+     },
+     "n": 20,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.65,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 0.35
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 20,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 20,
+     "num": 7,
+     "value": 0.35
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_stale": "no_stale_history_gold",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "babilong_qa3": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 19,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 1
+     },
+     "n": 20,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.95,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 0.05
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 20,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 20,
+     "num": 1,
+     "value": 0.05
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_stale": "no_stale_history_gold",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "longmemeval_s": {
+    "abstention_f1": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 0,
+      "policy": 40,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 1
+     },
+     "n": 41,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0,
+      "policy": 0.9756,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 0.0244
+     }
+    },
+    "closure_f1": {
+     "den": 0,
+     "num": 0.0,
+     "value": null
+    },
+    "label": "proxy",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 100,
+    "proxy_items": 100,
+    "r_cur": {
+     "den": 41,
+     "num": 1,
+     "value": 0.0244
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "closure_f1": "no_closure_gold_for_suite",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_stale": "no_stale_history_gold",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   },
+   "ruler_vt": {
+    "abstention_f1": {
+     "f1": null,
+     "fn": 0,
+     "fp": 0,
+     "precision": null,
+     "recall": null,
+     "tp": 0
+    },
+    "buckets": {
+     "counts": {
+      "correct": 0,
+      "ingestion": 1,
+      "policy": 119,
+      "reader": 0,
+      "retrieval_budget": 0,
+      "unattributed": 0
+     },
+     "n": 120,
+     "shares": {
+      "correct": 0.0,
+      "ingestion": 0.0083,
+      "policy": 0.9917,
+      "reader": 0.0,
+      "retrieval_budget": 0.0,
+      "unattributed": 0.0
+     }
+    },
+    "closure_f1": {
+     "den": 120,
+     "num": 0.0,
+     "value": 0.0
+    },
+    "label": "gold",
+    "ledger_em": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "n_items": 120,
+    "proxy_items": 0,
+    "r_cur": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "r_stale": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    },
+    "undefined_reasons": {
+     "abstention_f1": "no_abstention_positives_or_pairs",
+     "ledger_em": "no_v9_store_for_structmemeval",
+     "r_cur": "no_slot_gold_for_suite",
+     "r_stale": "no_stale_history_gold",
+     "value_at": "no_value_at_probes"
+    },
+    "value_at": {
+     "den": 0,
+     "num": 0,
+     "value": null
+    }
+   }
+  }
+ },
+ "lme_label": "proxy",
+ "mode": "report-only (G16)",
+ "per_arm_four_bucket": {
+  "dentate": {
+   "lme_label": "proxy",
+   "n_rows": 740,
+   "per_group": {
+    "ALL": {
+     "counts": {
+      "correct": 402,
+      "ingestion": 241,
+      "policy": 0,
+      "reader": 64,
+      "retrieval_budget": 33,
+      "unattributed": 0
+     },
+     "n": 740,
+     "shares": {
+      "correct": 0.5432,
+      "ingestion": 0.3257,
+      "policy": 0.0,
+      "reader": 0.0865,
+      "retrieval_budget": 0.0446,
+      "unattributed": 0.0
+     }
+    },
+    "controls": {
+     "counts": {
+      "correct": 236,
+      "ingestion": 224,
+      "policy": 0,
+      "reader": 4,
+      "retrieval_budget": 14,
+      "unattributed": 0
+     },
+     "n": 478,
+     "shares": {
+      "correct": 0.4937,
+      "ingestion": 0.4686,
+      "policy": 0.0,
+      "reader": 0.0084,
+      "retrieval_budget": 0.0293,
+      "unattributed": 0.0
+     }
+    },
+    "state_natural": {
+     "counts": {
+      "correct": 10,
+      "ingestion": 15,
+      "policy": 0,
+      "reader": 0,
+      "retrieval_budget": 17,
+      "unattributed": 0
+     },
+     "n": 42,
+     "shares": {
+      "correct": 0.2381,
+      "ingestion": 0.3571,
+      "policy": 0.0,
+      "reader": 0.0,
+      "retrieval_budget": 0.4048,
+      "unattributed": 0.0
+     }
+    },
+    "state_synthetic": {
+     "counts": {
+      "correct": 156,
+      "ingestion": 2,
+      "policy": 0,
+      "reader": 60,
+      "retrieval_budget": 2,
+      "unattributed": 0
+     },
+     "n": 220,
+     "shares": {
+      "correct": 0.7091,
+      "ingestion": 0.0091,
+      "policy": 0.0,
+      "reader": 0.2727,
+      "retrieval_budget": 0.0091,
+      "unattributed": 0.0
+     }
+    }
+   },
+   "run_dirs": {
+    "ctl": "run_20261201_020843_t46_lfm3-1.7b_ctl_dentate",
+    "lme": "run_20261201_032910_t46_lfm3-1.7b_lme_dentate",
+    "syn": "run_20261201_012400_t46_lfm3-1.7b_syn_dentate"
+   }
+  }
+ },
+ "rule": "E-L3",
+ "run_tag_prefix": "t46_lfm3-1.7b_",
+ "skipped_arms": {
+  "base_llm_window": "no_v9_store (retrieval-only baseline without persisted SQLite store)",
+  "dense_rag": "no_v9_store (retrieval-only baseline without persisted SQLite store)",
+  "hybrid_rag": "no_v9_store (retrieval-only baseline without persisted SQLite store)",
+  "llm_modulo_tools": "no_v9_store (retrieval-only baseline without persisted SQLite store)"
+ },
+ "split": "test",
+ "structmemeval": {
+  "label": "gold",
+  "reason": "no v9 store",
+  "status": "no v9 store"
+ }
+}

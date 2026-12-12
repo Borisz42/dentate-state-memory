@@ -1,0 +1,290 @@
+{
+  "clauses": {
+    "branch_accuracy_or_(t4_and_ni)": {
+      "pass": false,
+      "threshold": "accuracy_rises OR (t4_rise AND ni)",
+      "value": {
+        "accuracy_rises": false,
+        "ni": false,
+        "t4_rise": false
+      }
+    },
+    "no_r1r4_suite_drops_gt_2pp": {
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 90,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa1": {
+          "changed": 88,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa15": {
+          "changed": 90,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa16": {
+          "changed": 96,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa2": {
+          "changed": 82,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa3": {
+          "changed": 83,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 70,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 60,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 45,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_vt": {
+          "changed": 105,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "drops_pp": {
+        "2wikimultihopqa_corpus": 4.0,
+        "babilong_qa1": -1.0,
+        "babilong_qa15": -0.0,
+        "babilong_qa16": -0.0,
+        "babilong_qa2": 6.0,
+        "babilong_qa3": -8.0,
+        "hotpotqa_corpus": -5.0,
+        "musique_corpus": 2.0,
+        "ruler_niah_multikey_3": -0.0,
+        "ruler_vt": -2.285714285714286
+      },
+      "missing_rows": [],
+      "pass": false,
+      "threshold": 2.0,
+      "value": 6.0,
+      "violating_rows": [
+        "2wikimultihopqa_corpus",
+        "babilong_qa2"
+      ]
+    },
+    "pooled_accuracy_rises_ci_above_0": {
+      "ci": {
+        "ci_high_pp": 1.0,
+        "ci_low_pp": -5.5,
+        "mean_pp": -2.25,
+        "n": 400
+      },
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 90,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 70,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "longmemeval_s": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 60,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "deciding": false,
+      "pass": false,
+      "threshold": 0.0,
+      "value": -2.25
+    },
+    "pooled_ni_lower_ge_-0.5pp": {
+      "ci": {
+        "ci_high_pp": 1.0,
+        "ci_low_pp": -5.5,
+        "mean_pp": -2.25,
+        "n": 400
+      },
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 90,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 70,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "longmemeval_s": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 60,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "deciding": false,
+      "missing_rows": [],
+      "pass": false,
+      "threshold": -0.5,
+      "value": -2.25
+    },
+    "pooled_rows_present": {
+      "pass": true,
+      "threshold": [],
+      "value": []
+    },
+    "r1r4_rows_present": {
+      "pass": true,
+      "threshold": [],
+      "value": []
+    },
+    "t4_sufficiency_rise_ge_4pp": {
+      "deciding": false,
+      "pass": false,
+      "threshold": 4.0,
+      "value": null
+    }
+  },
+  "config_hash_fields": {},
+  "details": {
+    "g44": {
+      "changed_by_suite": {
+        "2wikimultihopqa_corpus": {
+          "changed": 90,
+          "identical": 10,
+          "n": 100
+        },
+        "babilong_qa1": {
+          "changed": 88,
+          "identical": 12,
+          "n": 100
+        },
+        "babilong_qa15": {
+          "changed": 90,
+          "identical": 10,
+          "n": 100
+        },
+        "babilong_qa16": {
+          "changed": 96,
+          "identical": 4,
+          "n": 100
+        },
+        "babilong_qa2": {
+          "changed": 82,
+          "identical": 18,
+          "n": 100
+        },
+        "babilong_qa3": {
+          "changed": 83,
+          "identical": 17,
+          "n": 100
+        },
+        "hotpotqa_corpus": {
+          "changed": 70,
+          "identical": 30,
+          "n": 100
+        },
+        "longmemeval_s": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "musique_corpus": {
+          "changed": 60,
+          "identical": 40,
+          "n": 100
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 45,
+          "identical": 60,
+          "n": 105
+        },
+        "ruler_vt": {
+          "changed": 105,
+          "identical": 0,
+          "n": 105
+        }
+      },
+      "changed_flip_count": 126,
+      "n_changed_prompts": 909,
+      "n_identical_prompts": 201,
+      "n_total": 1110,
+      "noise_flip_rate": 0.0,
+      "raw_flip_count": 126
+    },
+    "noise_flip_rate": 0.0,
+    "non_reader_latency_ms": {
+      "baseline": {
+        "median_ms": 652.5554999934684,
+        "n": 1110,
+        "p90_ms": 3079.330910000863
+      },
+      "median_speedup": 0.7503814545914141,
+      "variant": {
+        "median_ms": 869.6316999848932,
+        "n": 1110,
+        "p90_ms": 4773.573850054527
+      }
+    },
+    "reported": {
+      "non_reader_latency_ms": {
+        "baseline": {
+          "median_ms": 652.5554999934684,
+          "n": 1110,
+          "p90_ms": 3079.330910000863
+        },
+        "median_speedup": 0.7503814545914141,
+        "variant": {
+          "median_ms": 869.6316999848932,
+          "n": 1110,
+          "p90_ms": 4773.573850054527
+        }
+      }
+    }
+  },
+  "inputs_hash": "b370f9c27f389d436d19aab0fdf01922c34ef6dfd44d8e57c860858b91384d61",
+  "rule": "E-S5",
+  "verdict": "FAIL"
+}

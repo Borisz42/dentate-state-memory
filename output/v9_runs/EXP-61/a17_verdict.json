@@ -1,0 +1,260 @@
+{
+  "clauses": {
+    "no_suite_drops_gt_2pp": {
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 11,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa1": {
+          "changed": 9,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa15": {
+          "changed": 59,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa16": {
+          "changed": 0,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa2": {
+          "changed": 34,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa3": {
+          "changed": 30,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 4,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "longmemeval_s": {
+          "changed": 2,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 5,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 0,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_vt": {
+          "changed": 0,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "drops_pp": {
+        "2wikimultihopqa_corpus": -0.0,
+        "babilong_qa1": 2.0,
+        "babilong_qa15": 2.0,
+        "babilong_qa16": -0.0,
+        "babilong_qa2": 12.0,
+        "babilong_qa3": 5.0,
+        "hotpotqa_corpus": -0.0,
+        "longmemeval_s": -0.0,
+        "musique_corpus": -0.0,
+        "ruler_niah_multikey_3": -0.0,
+        "ruler_vt": -0.0
+      },
+      "missing_rows": [],
+      "pass": false,
+      "threshold": 2.0,
+      "value": 12.0,
+      "violating_rows": [
+        "babilong_qa2",
+        "babilong_qa3"
+      ]
+    },
+    "pooled_ni": {
+      "ci": {
+        "ci_high_pp": -1.0810810810810811,
+        "ci_low_pp": -2.7027027027027026,
+        "mean_pp": -1.891891891891892,
+        "n": 1110
+      },
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 11,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa1": {
+          "changed": 9,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa15": {
+          "changed": 59,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa16": {
+          "changed": 0,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa2": {
+          "changed": 34,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa3": {
+          "changed": 30,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 4,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "longmemeval_s": {
+          "changed": 2,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 5,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 0,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_vt": {
+          "changed": 0,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "missing_rows": [],
+      "pass": false,
+      "threshold": -0.5,
+      "value": -1.891891891891892
+    }
+  },
+  "config_hash_fields": {},
+  "details": {
+    "g44": {
+      "changed_by_suite": {
+        "2wikimultihopqa_corpus": {
+          "changed": 11,
+          "identical": 89,
+          "n": 100
+        },
+        "babilong_qa1": {
+          "changed": 9,
+          "identical": 91,
+          "n": 100
+        },
+        "babilong_qa15": {
+          "changed": 59,
+          "identical": 41,
+          "n": 100
+        },
+        "babilong_qa16": {
+          "changed": 0,
+          "identical": 100,
+          "n": 100
+        },
+        "babilong_qa2": {
+          "changed": 34,
+          "identical": 66,
+          "n": 100
+        },
+        "babilong_qa3": {
+          "changed": 30,
+          "identical": 70,
+          "n": 100
+        },
+        "hotpotqa_corpus": {
+          "changed": 4,
+          "identical": 96,
+          "n": 100
+        },
+        "longmemeval_s": {
+          "changed": 2,
+          "identical": 98,
+          "n": 100
+        },
+        "musique_corpus": {
+          "changed": 5,
+          "identical": 95,
+          "n": 100
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 0,
+          "identical": 105,
+          "n": 105
+        },
+        "ruler_vt": {
+          "changed": 0,
+          "identical": 105,
+          "n": 105
+        }
+      },
+      "changed_flip_count": 23,
+      "n_changed_prompts": 154,
+      "n_identical_prompts": 956,
+      "n_total": 1110,
+      "noise_flip_rate": 0.0,
+      "raw_flip_count": 23
+    },
+    "noise_flip_rate": 0.0,
+    "non_reader_latency_ms": {
+      "baseline": {
+        "median_ms": 652.5554999934684,
+        "n": 1110,
+        "p90_ms": 3079.330910000863
+      },
+      "median_speedup": 1.1254208004442023,
+      "variant": {
+        "median_ms": 579.8324499919545,
+        "n": 1110,
+        "p90_ms": 3086.4531400089622
+      }
+    }
+  },
+  "inputs_hash": "d78ce4e349ce10538a7855711b1b50ee8da23ed4114d3d240f48dd965911777f",
+  "rule": "E-A17",
+  "verdict": "FAIL"
+}

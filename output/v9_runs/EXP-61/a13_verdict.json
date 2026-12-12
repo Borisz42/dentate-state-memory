@@ -1,0 +1,269 @@
+{
+  "clauses": {
+    "no_r1r4_suite_drops_gt_3pp": {
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa1": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa15": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa16": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa2": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa3": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 105,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_vt": {
+          "changed": 105,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "drops_pp": {
+        "2wikimultihopqa_corpus": 11.0,
+        "babilong_qa1": -4.0,
+        "babilong_qa15": -0.0,
+        "babilong_qa16": -3.0,
+        "babilong_qa2": -0.0,
+        "babilong_qa3": 1.0,
+        "hotpotqa_corpus": -3.0,
+        "musique_corpus": -1.0,
+        "ruler_niah_multikey_3": 0.9523809523809524,
+        "ruler_vt": 19.428571428571427
+      },
+      "missing_rows": [],
+      "pass": false,
+      "threshold": 3.0,
+      "value": 19.428571428571427,
+      "violating_rows": [
+        "2wikimultihopqa_corpus",
+        "ruler_vt"
+      ]
+    },
+    "pooled_ni_vs_wavefront_ppr": {
+      "ci": {
+        "ci_high_pp": -0.23423423423423437,
+        "ci_low_pp": -5.477477477477477,
+        "mean_pp": -2.828828828828829,
+        "n": 1110
+      },
+      "counts": {
+        "2wikimultihopqa_corpus": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa1": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa15": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa16": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa2": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "babilong_qa3": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "hotpotqa_corpus": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "longmemeval_s": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "musique_corpus": {
+          "changed": 100,
+          "n": 100,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 105,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        },
+        "ruler_vt": {
+          "changed": 105,
+          "n": 105,
+          "zeroed": 0,
+          "zeroed_negative": 0
+        }
+      },
+      "missing_rows": [],
+      "pass": false,
+      "threshold": -1.0,
+      "value": -2.828828828828829
+    }
+  },
+  "config_hash_fields": {},
+  "details": {
+    "g44": {
+      "changed_by_suite": {
+        "2wikimultihopqa_corpus": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "babilong_qa1": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "babilong_qa15": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "babilong_qa16": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "babilong_qa2": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "babilong_qa3": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "hotpotqa_corpus": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "longmemeval_s": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "musique_corpus": {
+          "changed": 100,
+          "identical": 0,
+          "n": 100
+        },
+        "ruler_niah_multikey_3": {
+          "changed": 105,
+          "identical": 0,
+          "n": 105
+        },
+        "ruler_vt": {
+          "changed": 105,
+          "identical": 0,
+          "n": 105
+        }
+      },
+      "changed_flip_count": 247,
+      "n_changed_prompts": 1110,
+      "n_identical_prompts": 0,
+      "n_total": 1110,
+      "noise_flip_rate": 0.0,
+      "raw_flip_count": 247
+    },
+    "next": "test Tier-2 graph boost on top of Hybrid after 3.2 (global, pooled non-inferiority)",
+    "noise_flip_rate": 0.0,
+    "non_reader_latency_ms": {
+      "baseline": {
+        "median_ms": 652.5554999934684,
+        "n": 1110,
+        "p90_ms": 3079.330910000863
+      },
+      "median_speedup": 1.1566003874134174,
+      "variant": {
+        "median_ms": 564.2013500037137,
+        "n": 1110,
+        "p90_ms": 5655.575059985858
+      }
+    },
+    "reported": {
+      "non_reader_latency_ms": {
+        "baseline": {
+          "median_ms": 652.5554999934684,
+          "n": 1110,
+          "p90_ms": 3079.330910000863
+        },
+        "median_speedup": 1.1566003874134174,
+        "variant": {
+          "median_ms": 564.2013500037137,
+          "n": 1110,
+          "p90_ms": 5655.575059985858
+        }
+      }
+    }
+  },
+  "inputs_hash": "de79139d6b8f801d2ede4be759e2714f376766595585969c473a13b75bb89216",
+  "rule": "E-A13",
+  "verdict": "FAIL"
+}

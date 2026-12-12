@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta,positioning,fit,backgrounds,calc}
+
+\newtheorem{definition}{Definition}
+
+\newcommand{\systemname}{\textsc{Dentate}}
+% Claim anchors (scripts/verify_claims_plan09.py): \claim{<report cell>}{<printed number>}; \methodconst{<value>}.
+\newcommand{\claim}[2]{#2}
+\newcommand{\methodconst}[1]{#1}
+
+
+\title{Computed State, Presentation, or Task Modules? Decomposing a State Memory's Gain for Small Language Models}
+\author{D\'avid Borb\'ely \\ Independent researcher}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Structured memories help small language models answer questions about long, changing text, but part of such gains can be presentation rather than mechanism.
+We decompose the gain of one state memory, \systemname{}, for three small Readers of up to four billion parameters under pre-registered rules; its store of interval-stamped facts is built without any LLM call, and its state view states the current value before the retrieved passages.
+At a budget of \methodconst{4,096} tokens, \systemname{} leads the best equal-budget baseline on synthetic state questions by $+26.5$ pp with Qwen3.5-2B (\methodconst{95}\% CI [$+19.6$, $+33.1$]), and on BABILong it also beats an arm given only the gold passages. % claim:raw.t42.row_groups.state_synthetic.e_p1.pooled.mean_pp,raw.t42.row_groups.state_synthetic.e_p1.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.e_p1.pooled.ci_high_pp
+A post-hoc factorial on BABILong development data with Qwen3.5-2B attributes $+6.4$ pp over hybrid retrieval to the store's retrieval with matched presentation (CI [$+2.4$, $+10.6$]), % claim:raw.p1b_2x2.groups.babilong.contrasts.render_term.mean_pp,raw.p1b_2x2.groups.babilong.contrasts.render_term.ci_low_pp,raw.p1b_2x2.groups.babilong.contrasts.render_term.ci_high_pp
+$+8.6$ pp to interval closure (CI [$+4.8$, $+12.4$]), % claim:raw.p1b_2x2.groups.babilong.contrasts.mechanism_modules_off.mean_pp,raw.p1b_2x2.groups.babilong.contrasts.mechanism_modules_off.ci_low_pp,raw.p1b_2x2.groups.babilong.contrasts.mechanism_modules_off.ci_high_pp
+and most of the rest to task-shaped derivation modules.
+The Reader's part is to repeat a stated value: it gives the store's value when it is stated, but mostly fails to derive it from the same facts, even with the gold string in its prompt.
+The result does not carry over to natural conversation: on knowledge-update and temporal questions of LongMemEval, \systemname{} trails hybrid retrieval ($-14.3$ pp, CI [$-31.0$, $0.0$]), % claim:raw.t42.row_groups.state_natural.e_p1.pooled.mean_pp,raw.t42.row_groups.state_natural.e_p1.pooled.ci_low_pp,raw.t42.row_groups.state_natural.e_p1.pooled.ci_high_pp
+because its bAbI-shaped rules derive a value for few questions.
+We report every pre-registered prediction; \claim{raw.pred.missed}{15} of \claim{raw.pred.directional_with_outcome}{27} missed.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Agents that read long conversations, logs and stories must keep track of state: where an object is now, which value of a variable is current, which fact replaced which.
+Longer context windows have not removed these failures \cite{hsieh2024ruler,kuratov2024babilong}; mechanistic studies show that while sub-billion and small transformers can track entities in short or naturalistic text \cite{drozdz2026subbillion}, their internal state-tracking circuits are brittle under distractor interference and multi-step binding \cite{kim2023entity,li2025trackstate,tang2026entities}.
+Retrieval shortens the context \cite{gutierrez2025from}, but it returns passages, not state: when a fact changes, an append-only index holds both values, and the Reader still has to work out which one holds.
+Agent memories such as Zep's Graphiti \cite{rasmussen2025zep} and Mem0 \cite{chhikara2025mem0} keep the state current with an LLM in the loop, which costs LLM calls for every stored fact.
+
+A memory that hands the Reader the state, rather than passages, is the obvious remedy, and structured memories report gains of this kind.
+ESR \cite{jiang2026esr} showed that such comparisons also change how the Reader sees the context: much of a structured memory's gain can be a render effect.
+For small Readers, which are the ones that need help, three explanations compete: the memory may (a) only put the right passages in context, (b) only present them in a friendlier form, or (c) compute something the Reader cannot, here which value holds at question time.
+A fourth explanation is less flattering: (d) task-specific modules, written for the benchmarks being measured, may carry the result.
+
+ESR found that once presentation is matched, coarse invalidation still adds accuracy but the fine-grained ledger adds little; its Readers have seven billion parameters or more.
+We ask the same question for small Readers and separate these explanations for one memory, \systemname{}, whose store is compiled from text without any LLM call and whose state view states the value that holds at question time before the passages (\S\ref{sec:store}).
+Neither part is new on its own: LLM-free stores that retire superseded facts \cite{yadav2026memstrata} and state views with current and historical values \cite{shi2026atma} exist.
+What is new is the decomposition: render-matched, flag and token-matched controls, a gold-passages arm and module ablations, run on the same store under one token budget.
+The study was run under pre-registered rules with three Readers of up to four billion parameters, and every negative outcome is reported.
+Our contributions are:
+\begin{enumerate}
+  \item[\textbf{(i)}] \textbf{A decomposition of the gain} (\S\ref{sec:decomp}) into retrieval (a gold-passages-only arm), presentation (a render-matched and a binary-flag control in the sense of ESR), the interval mechanism, and task-shaped modules (leave-one-out ablations with fire rates, and a post-hoc run with all modules off).
+  \item[\textbf{(ii)}] \textbf{A measured limit} (\S\ref{sec:natural}): on natural conversation the mechanism does not help: the store derives a value for few questions, and its retrieval trails Hybrid on the rest.
+  \item[\textbf{(iii)}] \textbf{The cost of the write path} (\S\ref{sec:cost}): an LLM-free store against an LLM-maintained graph memory on the same questions.
+\end{enumerate}
+The short answer: on BABILong, small Readers given the right passages still fail to track state, and what helps is a stated derived answer, which the interval store supplies on the current-value tasks and task-shaped modules supply on the rest; the store's retrieval and presentation explain a small part.
+Alongside ESR's 7B+ results (on different tasks), this is consistent with, though it does not test, a \emph{Scale $\times$ Structure} boundary: small Readers need explicit computed state when an ontology fits the domain, while on open dialogue naive retrieval remains hard to beat \cite{bao2026naiverag}.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig9_dentate_tikz.tex}
+\caption{\systemname{} around a fixed small Reader. The store is built by an extractor and rules, without LLM calls; the state view holds the value valid at question time $t_q$ with pointers to its source sentences and is placed before the retrieved passages under one token budget $B$; the audit reads the answer back into the store.}
+\label{fig:overview}
+\end{figure}
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+% ==============================================================================
+
+\paragraph{Presentation versus mechanism.}
+ESR \cite{jiang2026esr} shows that structured-versus-flat memory comparisons also change how the Reader sees the context, so much of a structured memory's gain can be a render effect; it frames supersession with update semantics in the sense of Katsuno and Mendelzon \cite{katsuno1991difference}.
+We run its control (\S\ref{sec:controls}) with small Readers and an LLM-free write path, and the answer differs: for a 2B Reader a large gain remains once presentation is matched, most of it from stated derived values.
+A study of memory under many ordered updates \cite{lee2026minteval} finds that frontier full-context models stay competitive; our claim is scoped to small Readers.
+Concurrent evaluations further show that naive RAG often rivals complex agentic memories on conversational benchmarks \cite{bao2026naiverag}, that agents struggle to detect when stored memories become stale or superseded \cite{chao2026stale,patel2026supersede}, and that intent-driven orchestration can tailor memory to small language models \cite{chen2026memflow}.
+
+\paragraph{Temporal and LLM-free memories.}
+Graphiti keeps a bi-temporal graph in which an LLM invalidates an edge when a newer fact contradicts it \cite{rasmussen2025zep}; Mem0 decides per fact with an LLM whether to add, update or delete \cite{chhikara2025mem0}, and MemGPT and A-MEM let the model page or link its own memories \cite{packer2023memgpt,xu2025amem}. Memory and entity networks learn to update a memory on bAbI end to end \cite{weston2015memory,sukhbaatar2015end,henaff2017tracking}; our store is compiled by rules for a frozen Reader.
+LLM-free memories exist: EdgeMem builds a multi-anchor hypergraph without generative calls \cite{cui2026edgemem}, MemStrata retires superseded facts at write time \cite{yadav2026memstrata}, and NuggetIndex filters by validity interval before retrieval \cite{zerhoudi2026nuggetindex}.
+TGMS \cite{zhang2026tgms} and TOKI \cite{wang2026toki} define bitemporal operators for agent memory, and Kumiho \cite{park2026kumiho} proves belief-revision postulates for a versioned memory.
+A-TMA \cite{shi2026atma} hands the Reader evidence labelled as current, historical or transition state over a Graphiti store and separates failures of the memory bank, of retrieval and of the answer.
+The store and the state view of \systemname{} are therefore instances of known ideas, not our contribution; we use them as the object whose gain we decompose.
+We run the filtering and the LLM-free keyword-and-time ideas as baselines in their style rather than claim they are absent.
+
+\paragraph{Graph retrieval and structured benchmarks.}
+HippoRAG~2 \cite{gutierrez2025from} runs Personalized PageRank over atemporal triples; an analysis of graph retrieval finds that it often does not beat plain retrieval outside multi-hop questions \cite{xiang2026graphs}.
+StructMemEval \cite{shutova2026structmemeval} tests whether agents structure memory as ledgers, trees and state, and BEAM \cite{tavakoli2026beam} tests memory over million-token conversations.
+LLM-Modulo \cite{kambhampati2024llms} separates generation from sound critics; we use its tool variant as a baseline that shares our critic bank.
+
+% ==============================================================================
+\section{The Instrument: an LLM-free Interval Store}
+\label{sec:store}
+% ==============================================================================
+
+\paragraph{Write path.}
+Documents are split into sentence-aligned chunks of about \methodconst{150} words.
+A zero-shot joint entity and relation extractor, GLiNER-Relex \cite{zaratiana2024gliner,stepanov2026glinerrelex}, proposes typed spans and relations; universal span rules trim articles and copulas and normalise dates and numbers.
+No LLM is called while the store is built. Some rules use English words (time phrases, question words, relation cues), so the method is English-only; every such literal is listed in Appendix~\ref{sec:app-baselines} (Table~\ref{tab:allowlist}) and a lint rejects new ones.
+
+\begin{definition}[Fact]
+A stored fact is a tuple
+\[
+f = \langle p,\, \mathcal{R},\, \pi,\, [t_s, t_e),\, \mathrm{prov} \rangle,
+\]
+comprising a relation $p$, role bindings $\mathcal{R}$ (subject, object, location, time) to entity identifiers, a polarity $\pi$, a validity interval with $t_e=\infty$ while the fact holds, and the source sentence $\mathrm{prov}$.
+\end{definition}
+
+\paragraph{Update policy by relation class.}
+Each relation class is declared with one of three policies: \emph{interval close} for functional relations (location, possession, role, \texttt{part\_of}), \emph{additive ledger} for counters, and \emph{append} for time-invariant facts.
+When a functional fact for the same subject and relation arrives at $t$, the open fact is closed at $t$ and the new one opens at $t$, so at most one functional fact per subject and relation holds at any time.
+A carrier rule propagates location to carried objects.
+We wrote a property-test suite from the update postulates of Katsuno and Mendelzon \cite{katsuno1991difference}; the operator failed \claim{facts.es4_cases_failed}{14} of its \claim{facts.es4_cases_total}{63} synthetic cases (a return to an earlier value is dropped as a duplicate, and a role change can leave two values open), so we make no postulate claim for it.
+
+\paragraph{State view before decoding.}
+At question time the question's time scope (``before $Y$'', ``after $X$'', a date) is parsed by rule into $t_q$.
+Derivation modules then state, ahead of the passages, the value of each queried functional relation that holds at $t_q$, with its history and source sentences: the current value, a time-scoped value, a deduction over class membership, or the whole chain for a variable-tracking question.
+A module that does not fire leaves the prompt byte-identical.
+When a module states a value, one sentence says that it takes precedence over conflicting passages; critics, which are hand-written instances of generic constraint templates, may send up to two back-prompts if the answer contradicts a stated value.
+Passages are retrieved by a forward and backward PageRank wavefront over the fact graph and packed by coverage; the state view and the passages share one budget $B$ and one token counter with every baseline.
+
+% ==============================================================================
+\section{Experimental Setup}
+\label{sec:eval}
+% ==============================================================================
+
+\label{sec:setup}
+
+\paragraph{Readers and serving.}
+The development Reader is Qwen3.5-2B (8-bit); Qwen3.5-4B and LFM3-1.7B are two further sizes and families on the same test questions.
+All three run on one consumer GPU through one llama.cpp server with one slot, temperature 0, top-$k$ 1 and a fixed seed.
+For Qwen3.5-2B this serving profile returned byte-identical outputs on \claim{pct.ed1.clauses.a_cell_qualifies.identical_raw_rate}{100}\% of \claim{raw.ed1.details.cells[0].n_prompts}{49} repeated prompts, so reruns do not move its scores.
+Every arm answers through the same bounded JSON schema; only the final answer field is scored, with each benchmark's metric.
+
+\paragraph{Row groups.}
+State, synthetic: BABILong qa1, qa2, qa3, qa15 and qa16 (\claim{raw.t42.per_row_accuracy.babilong_qa1.dentate.n}{20} questions each) and RULER variable tracking (VT, \claim{raw.t42.per_row_accuracy.ruler_vt.dentate.n}{120}) \cite{kuratov2024babilong,hsieh2024ruler}.
+State, natural: the knowledge-update and temporal-reasoning questions of LongMemEval\_S (KU+TR, \claim{raw.t42.row_groups.state_natural.e_p1.pooled.n}{42}) \cite{wu2025longmemeval}, and StructMemEval reported apart \cite{shutova2026structmemeval}.
+Controls, where no state changes: RULER NIAH multi-key, MuSiQue, 2WikiMultihopQA and HotpotQA over pooled corpora \cite{trivedi2022musique,ho20202wikimultihopqa,yang2018hotpotqa}, and the other LongMemEval\_S questions (\claim{raw.t42.row_groups.controls.e_p1.pooled.n}{478} in all).
+On control rows we claim at most non-inferiority (margin $-2$ pp pooled); a loss is reported.
+LongMemEval\_S questions carry their session dates for every arm and are scored by \texttt{gemini-4-hydrogen-low}, calibrated against blind human labels ($\kappa{=}\claim{raw.p1b_human_cal.lme.kappa}{0.98}$; Appendix~\ref{sec:app-checks}).
+
+\paragraph{Arms.}
+At $B$ = \methodconst{4,096} tokens: Base (window), a head and tail window; Dense and Hybrid (BM25 and dense) retrieval; HippoRAG~2 \cite{gutierrez2025from}; LLM-Modulo (tools) \cite{kambhampati2024llms}, Hybrid plus our critic bank; and \systemname{}.
+The Qwen3.5-4B and LFM3-1.7B runs omit HippoRAG~2.
+Controls with Qwen3.5-2B: \emph{Oracle evidence} packs only the gold-matching chunks (chunk-level substring match to supporting sentences), with no state view; \emph{render-matched} disables interval closure over the same extracted store before retrieval and state-view rendering (listing all extracted branch facts as current, with a store-wide entity fallback when branches hold no functional-tier edge, and omitting derived module values, the precedence sentence and its back-prompt); \emph{binary flag} preserves interval closure in the store and retrieval but replaces intervals with ``no longer valid'' markers at render time; a \emph{supersession filter} in the style of NuggetIndex and MemStrata drops a passage chunk when all of its extracted functional-tier facts are superseded; an \emph{EdgeMem-style} memory retrieves by keyword, co-occurrence and month; \emph{date-recency Hybrid} orders dated passages and keeps the latest of near-duplicates; and \emph{token-matched} Dense and Hybrid remove the development-tuned top-$k$ cutoff to match \systemname{}'s packed tokens.
+
+\paragraph{Protocol.}
+Development and test splits were fixed before any result.
+Every choice was made on development data by a rule written before its run, the configuration was frozen before test, and test numbers are reported whatever they show.
+Two rules (the comparison with LLM-Modulo and the stale-value leakage slope) were written before the test results of this system's previous version were seen; all other rules were written after them, which we disclose.
+One prediction per rule was committed before any number of this study; of the \claim{raw.pred.directional_with_outcome}{27} directional predictions with an outcome, \claim{raw.pred.held}{2} held, \claim{raw.pred.partly}{10} held in part and \claim{raw.pred.missed}{15} missed (Appendix~\ref{sec:app-tables}, Table~\ref{tab:ledger}).
+Differences carry \methodconst{95}\% paired percentile-bootstrap intervals (\claim{raw.t42.bootstrap_resamples}{10,000} resamples; fewer for the development factorial and the $\kappa$ intervals); because BABILong embeds the same bAbI stories across lengths, we also verify our BABILong contrasts under story-clustered resampling (\S\ref{sec:controls}, \S\ref{sec:modules}).
+
+\input{tables/p9_rowgroups.tex}
+
+\section{Where the Gain Comes From}
+\label{sec:decomp}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_decomp.pdf}
+\caption{Where the gain comes from (development data, Qwen3.5-2B, paired rows per task). Hatched: all modules off (post hoc); solid: modules on. On qa1 and qa2 the interval mechanism carries the gain without modules; on qa3, qa15 and qa16 the modules state the answer, which the render-matched control never shows; on variable tracking (VT) the store's retrieval and presentation explain the gain and the list-answer module costs accuracy.}
+\label{fig:decomp}
+\end{figure}
+
+\subsection{Overall: the State View Leads on BABILong}
+\label{sec:state}
+
+Table~\ref{tab:rowgroups} gives the test results by row group.
+On synthetic state rows \systemname{} answers \claim{pct.t42.row_groups.state_synthetic.arms.dentate.acc}{80.2}\% of questions with Qwen3.5-2B and leads the best baseline of each row by $+26.5$ pp (CI [$+19.6$, $+33.1$]). % claim:raw.t42.row_groups.state_synthetic.e_p1.pooled.mean_pp,raw.t42.row_groups.state_synthetic.e_p1.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.e_p1.pooled.ci_high_pp
+The margin holds at the other two Readers, $+29.7$ pp with Qwen3.5-4B and $+44.3$ pp with LFM3-1.7B. % claim:raw.t46_4b.row_groups.state_synthetic.e_p1.pooled.mean_pp,raw.t46_lfm3.row_groups.state_synthetic.e_p1.pooled.mean_pp
+It comes from BABILong; on RULER VT the interval spans zero at 2B ($-0.7$ pp, CI [$-9.7$, $+8.3$], HippoRAG~2 best) and at 4B ($+2.0$ pp), % claim:raw.t42.row_groups.state_synthetic.e_p1.rows.ruler_vt.mean_pp,raw.t42.row_groups.state_synthetic.e_p1.rows.ruler_vt.ci_low_pp,raw.t42.row_groups.state_synthetic.e_p1.rows.ruler_vt.ci_high_pp,raw.t46_4b.row_groups.state_synthetic.e_p1.rows.ruler_vt.mean_pp
+and only LFM3-1.7B, without HippoRAG~2 among its baselines, gains there ($+27.0$ pp). % claim:raw.t46_lfm3.row_groups.state_synthetic.e_p1.rows.ruler_vt.mean_pp
+On every BABILong task with Qwen3.5-2B the interval against the best baseline lies above zero, including qa1, where LLM-Modulo (tools) with the same critic bank is the best baseline ($+40.0$ pp, CI [$+20.0$, $+60.0$]). % claim:raw.t42.row_groups.state_synthetic.e_p1.rows.babilong_qa1.mean_pp,raw.t42.row_groups.state_synthetic.e_p1.rows.babilong_qa1.ci_low_pp,raw.t42.row_groups.state_synthetic.e_p1.rows.babilong_qa1.ci_high_pp
+
+\paragraph{Gold packed, not read.}
+The arm that packs only the gold passages answers \claim{pct.t42.row_groups.state_synthetic.arms.oracle_evidence.acc}{71.9}\% of the synthetic state questions, below \systemname{} ($+8.3$ pp, CI [$+0.8$, $+15.6$]; Table~\ref{tab:arms}). % claim:raw.t42.row_groups.state_synthetic.arms.oracle_evidence.dentate_minus_arm.pooled.mean_pp,raw.t42.row_groups.state_synthetic.arms.oracle_evidence.dentate_minus_arm.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.arms.oracle_evidence.dentate_minus_arm.pooled.ci_high_pp
+The pooled figure hides a split: on the location tasks qa2 and qa3 the gold-only arm answers \claim{pct.t42.per_row_accuracy.babilong_qa2.oracle_evidence.acc}{25}\% (qa2) and \claim{pct.t42.per_row_accuracy.babilong_qa3.oracle_evidence.acc}{35}\% (qa3) against \claim{pct.t42.per_row_accuracy.babilong_qa2.dentate.acc}{70}\% and \claim{pct.t42.per_row_accuracy.babilong_qa3.dentate.acc}{75}\% for \systemname{}, while on variable tracking it answers \claim{pct.t42.per_row_accuracy.ruler_vt.oracle_evidence.acc}{86.8}\% against \claim{pct.t42.per_row_accuracy.ruler_vt.dentate.acc}{78.7}\%.
+On BABILong, a small Reader that is given every passage it needs, and nothing else, still answers fewer state questions than one given the state; on variable tracking, where the state is one chain of assignments, the gold passages suffice.
+Figure~\ref{fig:length_recall} makes this decoupling explicit: on BABILong test, Hybrid retrieves at least one gold sentence on \claim{raw.p1b_diag.recall_vs_acc_test.hybrid_rag.any_gold_pct}{97.0}\% of items (all gold on \claim{raw.p1b_diag.recall_vs_acc_test.hybrid_rag.all_gold_pct}{49.0}\%) yet answers only \claim{raw.p1b_diag.recall_vs_acc_test.hybrid_rag.acc_pct}{16.0}\% correctly, whereas \systemname{} achieves \claim{raw.p1b_diag.recall_vs_acc_test.dentate.acc_pct}{82.0}\% from comparable passage recall (\claim{raw.p1b_diag.recall_vs_acc_test.dentate.any_gold_pct}{92.0}\% any, \claim{raw.p1b_diag.recall_vs_acc_test.dentate.all_gold_pct}{52.0}\% all) and beats Oracle (\claim{raw.p1b_diag.recall_vs_acc_test.oracle_evidence.acc_pct}{54.0}\%).
+Across dev context lengths from \methodconst{8}K to \methodconst{128}K tokens, \systemname{} remains nearly flat (\claim{raw.p1b_diag.length_dev.D_on.8k.acc_pct}{75.0}\% to \claim{raw.p1b_diag.length_dev.D_on.128k.acc_pct}{70.0}\%), while binary flag (\claim{raw.p1b_diag.length_dev.F_on.8k.acc_pct}{44.0}\% to \claim{raw.p1b_diag.length_dev.F_on.128k.acc_pct}{31.0}\%) and render-matched (\claim{raw.p1b_diag.length_dev.R_on.8k.acc_pct}{33.0}\% to \claim{raw.p1b_diag.length_dev.R_on.128k.acc_pct}{22.0}\%) decline; since every arm packs at most $B$ tokens, the decay reflects what each arm selects from a longer haystack, not the Reader's context length.
+Furthermore, on the \claim{raw.p1b_diag.babilong_unseen_stories.unseen.n}{60} BABILong test items whose underlying bAbI stories never appear in development (vs.\ \claim{raw.p1b_diag.babilong_unseen_stories.seen.n}{40} seen-story items), \systemname{} scores \claim{raw.p1b_diag.babilong_unseen_stories.unseen.acc.dentate.pct}{85.0}\% (vs.\ \claim{raw.p1b_diag.babilong_unseen_stories.seen.acc.dentate.pct}{77.5}\% on seen stories), leading Hybrid (\claim{raw.p1b_diag.babilong_unseen_stories.unseen.acc.hybrid_rag.pct}{16.7}\%), render-matched (\claim{raw.p1b_diag.babilong_unseen_stories.unseen.acc.esr_render_matched.pct}{30.0}\%), and binary flag (\claim{raw.p1b_diag.babilong_unseen_stories.unseen.acc.binary_flag.pct}{23.3}\%), so story overlap does not explain the lead.
+We make no claim about frontier models \cite{lee2026minteval}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_length_recall.pdf}
+\caption{\textbf{(a)} Development BABILong accuracy across context lengths (\methodconst{8}K--\methodconst{128}K tokens, $n{=}\methodconst{100}$ per length): \systemname{} stays nearly flat while presentation-matched controls decay as distractors accumulate. \textbf{(b)} Test BABILong ($n{=}\methodconst{100}$): non-oracle arms have nearly identical passage recall, yet accuracy diverges sharply: passage recall is not the bottleneck.}
+\label{fig:length_recall}
+\end{figure*}
+
+\input{tables/p9_arms_state.tex}
+
+\subsection{Presentation and Mechanism}
+\label{sec:controls}
+
+
+On development data the render-matched arm, which retrieves from the same store, gains over Hybrid by $+8.2$ pp (CI [$+5.6$, $+10.8$]). % claim:raw.s89.e_s8.contrasts.render_term.pooled.mean_pp,raw.s89.e_s8.contrasts.render_term.pooled.ci_low_pp,raw.s89.e_s8.contrasts.render_term.pooled.ci_high_pp
+\systemname{} gains a further $+18.1$ pp over the render-matched arm (CI [$+15.7$, $+20.8$]), so the interval store and its modules add accuracy beyond presentation. % claim:raw.s89.e_s8.contrasts.mechanism_residual.pooled.mean_pp,raw.s89.e_s8.contrasts.mechanism_residual.pooled.ci_low_pp,raw.s89.e_s8.contrasts.mechanism_residual.pooled.ci_high_pp
+On test the same order holds on synthetic state rows ($+19.3$ pp over render-matched, CI [$+12.5$, $+25.9$]), % claim:raw.t42.row_groups.state_synthetic.arms.esr_render_matched.dentate_minus_arm.pooled.mean_pp,raw.t42.row_groups.state_synthetic.arms.esr_render_matched.dentate_minus_arm.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.arms.esr_render_matched.dentate_minus_arm.pooled.ci_high_pp
+and, with modules on, the state view adds accuracy beyond a binary current-or-stale flag ($+18.5$ pp, CI [$+11.4$, $+25.4$]). % claim:raw.t42.row_groups.state_synthetic.arms.binary_flag.dentate_minus_arm.pooled.mean_pp,raw.t42.row_groups.state_synthetic.arms.binary_flag.dentate_minus_arm.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.arms.binary_flag.dentate_minus_arm.pooled.ci_high_pp
+Restricting to BABILong test rows and clustering the bootstrap by story (\claim{raw.p1b_diag.story_clustered_test_babilong.dentate_minus_render_matched.n_clusters}{82} story clusters across \claim{raw.p1b_diag.story_clustered_test_babilong.dentate_minus_render_matched.n_items}{100} items), both margins remain strictly positive: $+55.0$ pp over render-matched (clustered CI [$+44.3$, $+65.3$]) and $+55.0$ pp over binary flag ([$+43.1$, $+66.3$]). % claim:raw.p1b_diag.story_clustered_test_babilong.dentate_minus_render_matched.mean_pp,raw.p1b_diag.story_clustered_test_babilong.dentate_minus_render_matched.ci_low_pp,raw.p1b_diag.story_clustered_test_babilong.dentate_minus_render_matched.ci_high_pp,raw.p1b_diag.story_clustered_test_babilong.dentate_minus_binary_flag.mean_pp,raw.p1b_diag.story_clustered_test_babilong.dentate_minus_binary_flag.ci_low_pp,raw.p1b_diag.story_clustered_test_babilong.dentate_minus_binary_flag.ci_high_pp
+Both margins come from BABILong: on variable tracking the render-matched arm (\claim{pct.t42.per_row_accuracy.ruler_vt.esr_render_matched.acc}{89.2}\%) and the binary flag (\claim{pct.t42.per_row_accuracy.ruler_vt.binary_flag.acc}{90.7}\%) answer more questions than \systemname{} (\claim{pct.t42.per_row_accuracy.ruler_vt.dentate.acc}{78.7}\%), whose list-answer module lowers accuracy there (below).
+Because \emph{render-matched} disables interval closure before retrieval (altering branch selection as well as rendering), \emph{binary flag}---which keeps closure during retrieval---provides the cleaner render-only contrast, yet the controls' fact lists name the queried entity on only \claim{raw.p1b_diag.stream1_entity_coverage.binary_flag.entity_k}{33} of \claim{raw.p1b_diag.stream1_entity_coverage.binary_flag.n}{60} qa1--qa3 test items (\claim{raw.p1b_diag.stream1_entity_coverage.dentate.entity_k}{60} for \systemname{}), so their deficit mixes retrieval with the missing value (Figure~\ref{fig:example}).
+
+\begin{figure}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{\dimexpr\columnwidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{BABILong qa2 (\methodconst{128}K):} \emph{Where is the football?} \hfill \textbf{Gold:} \texttt{bedroom} \\
+\midrule
+\textbf{\systemname{}} $\rightarrow$ \texttt{bedroom} (\checkmark)\\
+\texttt{Entity: football}\\
+\texttt{Current State: location: bedroom [ACTIVE CURRENT STATE]}\\
+\texttt{History: was hallway, then kitchen; now bedroom}\\
+\texttt{Verified Current Active State: bedroom}\\
+\midrule
+\textbf{Binary flag} $\rightarrow$ \texttt{Clifford dwelling} ($\times$)\\
+\texttt{Memory Facts:} raw branch facts only (no derived carrier location; superseded facts marked ``no longer valid'' when retrieved).\\
+\midrule
+\textbf{Render-matched} $\rightarrow$ \texttt{West Point} ($\times$)\\
+\texttt{Current State:} closure-ablated branch facts all marked \texttt{(latest state)}, with no derived current value.\\
+\bottomrule
+\end{tabular}
+\caption{Worked trace example on a BABILong qa2 test item (\texttt{qa2\_128k\_016}) where \systemname{} is right and both controls are wrong; control rows summarize their fact lists. The state view names the football and states its derived location, and Qwen3.5-2B answers correctly; neither control's fact list mentions the football, so this item shows retrieval as well as presentation failing in the controls.}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Store right, Reader right?}
+Post hoc, we split the BABILong state rows of the test runs by whether the store's derived value is correct (exact match against the gold answer).
+The store derives a value for \claim{raw.p1b_split.q2b_dentate_syn.coverage.pct}{95.0}\% of these questions and is correct on \claim{raw.p1b_split.q2b_dentate_syn.precision.pct}{93.7}\% of them, so read out directly it would answer \claim{raw.p1b_diag.binary_flag_prompt_sufficiency.n_store_correct}{89} of the \methodconst{100} questions, more than \systemname{} with Qwen3.5-2B (\claim{raw.p1b_diag.recall_vs_acc_test.dentate.acc_pct}{82.0}\%): the store and its modules compute the answer, and the Reader repeats it.
+\claim{raw.p1b_split.paired.module_supplied.pct}{60.7}\% of the correct values come from a module rather than from interval closure alone.
+On those \claim{raw.p1b_diag.binary_flag_prompt_sufficiency.n_store_correct}{89} store-correct questions, Qwen3.5-2B answers \claim{raw.p1b_split.paired.dentate.pct}{88.8}\% when the value is stated, but \claim{raw.p1b_split.paired.esr_render_matched.pct}{28.1}\% under the render-matched control and \claim{raw.p1b_split.paired.binary_flag.pct}{24.7}\% under the binary flag, which list the store's facts without the derived value.
+Even restricting binary flag to the \claim{raw.p1b_diag.binary_flag_prompt_sufficiency.n_gold_in_prompt}{63} of \claim{raw.p1b_diag.binary_flag_prompt_sufficiency.n_store_correct}{89} rows (\claim{raw.p1b_diag.binary_flag_prompt_sufficiency.gold_in_prompt_pct}{70.8}\%) where the exact gold answer string appears in its Reader prompt, Qwen3.5-2B still answers only \claim{raw.p1b_diag.binary_flag_prompt_sufficiency.acc_given_gold_in_prompt_pct}{34.9}\% correctly, confirming that raw fact presence does not substitute for stating the derived value.
+Qwen3.5-4B answers \claim{raw.p1b_split.q4b_dentate_syn.compliance.pct}{100.0}\% and LFM3-1.7B \claim{raw.p1b_split.lfm3_dentate_syn.compliance.pct}{88.8}\% of the questions with a correct stated value.
+On the six questions where the store is wrong, none of the three Readers answers correctly; the system prompt tells the Reader to trust a verified value, so this cell cannot show whether a Reader would override a wrong value without that instruction.
+The Reader thus gives a correct value it is told far more often than it derives it from what the controls show; on LongMemEval, by contrast, the store derives a value for only \claim{raw.p1b_split.q2b_dentate_lme.coverage.pct}{8.0}\% of test questions (\S\ref{sec:natural}), so there the mechanism cannot help.
+
+\subsection{Cheaper Explanations}
+
+Filtering stale evidence at the passage level does not do what stating the value does: on the state rows of development data the supersession filter trails \systemname{} by $-44.3$ pp (CI [$-48.2$, $-40.4$]), and on test synthetic state rows it matches plain Hybrid (\claim{pct.t42.row_groups.state_synthetic.arms.supersession_filter.acc}{27.9}\%; Table~\ref{tab:arms}). % claim:raw.s89.e_s9.comparisons.supersession_filter_vs_dentate_state_rows.ci.mean_pp,raw.s89.e_s9.comparisons.supersession_filter_vs_dentate_state_rows.ci.ci_low_pp,raw.s89.e_s9.comparisons.supersession_filter_vs_dentate_state_rows.ci.ci_high_pp
+The reason is granularity: dropping a \methodconst{128}-token retrieval chunk (the baseline chunk size) only when \emph{all} of its extracted facts are superseded rarely fires when short state updates share chunks with background filler, so a chunk-level filter is too coarse here.
+On natural state questions the two cheap explanations survive: date-recency Hybrid (arm minus \systemname{}: $-9.5$ pp, CI [$-26.2$, $+7.1$]) and the keyword-and-time memory ($-14.3$ pp, CI [$-35.7$, $+7.1$]) are both within the interval of \systemname{} on development data. % claim:raw.s89.e_s9.comparisons.date_recency_hybrid_vs_dentate_lme_ku_tr.ci.mean_pp,raw.s89.e_s9.comparisons.date_recency_hybrid_vs_dentate_lme_ku_tr.ci.ci_low_pp,raw.s89.e_s9.comparisons.date_recency_hybrid_vs_dentate_lme_ku_tr.ci.ci_high_pp,raw.s89.e_s9.comparisons.edgemem_style_vs_dentate_state_natural.ci.mean_pp,raw.s89.e_s9.comparisons.edgemem_style_vs_dentate_state_natural.ci.ci_low_pp,raw.s89.e_s9.comparisons.edgemem_style_vs_dentate_state_natural.ci.ci_high_pp
+State tracking therefore adds nothing measurable there.
+Budget utilization is not the explanation either. Because plain Hybrid and Dense apply a development-tuned top-$k$ cutoff, they pack on average \claim{raw.p1b_diag.packed_tokens_test_syn.hybrid_rag.pct_of_budget}{80.6}\% and \claim{raw.p1b_diag.packed_tokens_test_syn.dense_rag.pct_of_budget}{70.3}\% of $B$ on synthetic state rows (and \claim{raw.p1b_diag.packed_tokens_test_lme.hybrid_rag.pct_of_budget}{55.5}\% for Hybrid on LongMemEval), against \claim{raw.p1b_diag.packed_tokens_test_syn.dentate.pct_of_budget}{97.0}\% for \systemname{}.
+Removing the top-$k$ cutoff fills the budget (\claim{raw.p1b_diag.packed_tokens_test_syn.hybrid_rag_tm.pct_of_budget}{94.9}\% on synthetic state, \claim{raw.p1b_diag.packed_tokens_test_lme.hybrid_rag_tm.pct_of_budget}{97.0}\% on LongMemEval), yet \systemname{} still leads token-matched Hybrid by $+50.0$ pp (CI [$+43.4$, $+56.4$]; \claim{pct.t42.row_groups.state_synthetic.arms.hybrid_rag_tm.acc}{30.2}\%) and token-matched Dense by $+31.4$ pp (CI [$+24.2$, $+38.6$]; \claim{pct.t42.row_groups.state_synthetic.arms.dense_rag_tm.acc}{48.8}\%) on synthetic state (Table~\ref{tab:arms}). % claim:raw.t42.row_groups.state_synthetic.arms.hybrid_rag_tm.dentate_minus_arm.pooled.mean_pp,raw.t42.row_groups.state_synthetic.arms.hybrid_rag_tm.dentate_minus_arm.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.arms.hybrid_rag_tm.dentate_minus_arm.pooled.ci_high_pp,raw.t42.row_groups.state_synthetic.arms.dense_rag_tm.dentate_minus_arm.pooled.mean_pp,raw.t42.row_groups.state_synthetic.arms.dense_rag_tm.dentate_minus_arm.pooled.ci_low_pp,raw.t42.row_groups.state_synthetic.arms.dense_rag_tm.dentate_minus_arm.pooled.ci_high_pp
+
+\subsection{Task-shaped Modules}
+\label{sec:modules}
+
+\input{tables/p9_modules.tex}
+
+The deduction and list-answer modules fire only where their structure occurs (Table~\ref{tab:modules}): the deduction module fires on 5.1\% of test questions, all of them BABILong qa15 and qa16, and the list-answer module only on variable tracking. % claim:pct.t42.dentate_module_fire_rates.pooled.P8C.fire_rate
+On development data deduction adds $+59.8$ pp where it fires (CI [$+53.6$, $+65.9$]), % claim:raw.a4a6.e_a4.modules.P8C.pooled.paired_diff.mean_pp,raw.a4a6.e_a4.modules.P8C.pooled.paired_diff.ci_low_pp,raw.a4a6.e_a4.modules.P8C.pooled.paired_diff.ci_high_pp
+the time-scoped module $+33.3$ pp, % claim:raw.a4a6.e_a4.modules.RB2.pooled.paired_diff.mean_pp
+the precedence sentence $+0.2$ pp (CI [$-4.2$, $+4.6$]), % claim:raw.a4a6.e_a4.modules.P8K.pooled.paired_diff.mean_pp,raw.a4a6.e_a4.modules.P8K.pooled.paired_diff.ci_low_pp,raw.a4a6.e_a4.modules.P8K.pooled.paired_diff.ci_high_pp
+and the list-answer module \emph{costs} $-13.5$ pp where it fires, on variable tracking (CI [$-21.0$, $-6.1$]); it stayed in the frozen configuration, and variable tracking is the synthetic row where \systemname{} does not lead at 2B and 4B. % claim:raw.a4a6.e_a4.modules.P8M4.pooled.paired_diff.mean_pp,raw.a4a6.e_a4.modules.P8M4.pooled.paired_diff.ci_low_pp,raw.a4a6.e_a4.modules.P8M4.pooled.paired_diff.ci_high_pp
+These are task-shaped modules, not general capabilities.
+
+\paragraph{Three-step cumulative decomposition.}
+The contrasts above are measured with every module on, so they mix the interval mechanism with the modules.
+A post-hoc development run with every module switched off, for \systemname{} and for the render-matched control (same Reader, server and rows), yields a three-step cumulative ladder over Hybrid on BABILong (Figure~\ref{fig:decomp}): the store's retrieval with matched presentation adds $+6.4$ pp, % claim:raw.p1b_2x2.groups.babilong.contrasts.render_term.mean_pp
+adding interval closure without modules adds $+8.6$ pp (CI [$+4.8$, $+12.4$]; story-clustered CI over \claim{raw.p1b_diag.story_clustered_dev_babilong.mechanism_modules_off.n_clusters}{274} clusters: [$+4.4$, $+12.7$]), % claim:raw.p1b_2x2.groups.babilong.contrasts.mechanism_modules_off.mean_pp,raw.p1b_2x2.groups.babilong.contrasts.mechanism_modules_off.ci_low_pp,raw.p1b_2x2.groups.babilong.contrasts.mechanism_modules_off.ci_high_pp,raw.p1b_diag.story_clustered_dev_babilong.mechanism_modules_off.ci_low_pp,raw.p1b_diag.story_clustered_dev_babilong.mechanism_modules_off.ci_high_pp
+most of it on the current-location tasks qa1 ($+10.0$ pp) and qa2 ($+28.0$ pp, CI [$+16.0$, $+39.0$]), % claim:raw.p1b_2x2.suites.babilong_qa1.contrasts.mechanism_modules_off.mean_pp,raw.p1b_2x2.suites.babilong_qa2.contrasts.mechanism_modules_off.mean_pp,raw.p1b_2x2.suites.babilong_qa2.contrasts.mechanism_modules_off.ci_low_pp,raw.p1b_2x2.suites.babilong_qa2.contrasts.mechanism_modules_off.ci_high_pp
+and enabling task-shaped modules adds $+33.0$ pp (CI [$+28.4$, $+37.8$]), for $+48.0$ pp over Hybrid in all. % claim:raw.p1b_2x2.groups.babilong.contrasts.modules_on_dentate.mean_pp,raw.p1b_2x2.groups.babilong.contrasts.modules_on_dentate.ci_low_pp,raw.p1b_2x2.groups.babilong.contrasts.modules_on_dentate.ci_high_pp,raw.p1b_2x2.groups.babilong.contrasts.total_dentate_minus_hybrid.mean_pp
+On qa3, qa15 and qa16 the modules-off interval does not exclude zero, while the modules add nothing to the render-matched control ($-1.0$ pp, CI [$-2.0$, $0.0$]). % claim:raw.p1b_2x2.groups.babilong.contrasts.modules_on_render.mean_pp,raw.p1b_2x2.groups.babilong.contrasts.modules_on_render.ci_low_pp,raw.p1b_2x2.groups.babilong.contrasts.modules_on_render.ci_high_pp
+This is by construction, not an interaction of two mechanisms: the render-matched control never shows a module's output, and the deduction module that answers qa15 and qa16 uses class membership rather than intervals; only the time-scoped module on qa3 reads the intervals.
+Nor are critic repair loops driving \systemname{}'s lead: on test synthetic state rows, \systemname{} triggers multi-round critic repair on only \claim{raw.p1b_diag.critic_rounds.dentate.state_synthetic.multi_round_k}{19} of \claim{raw.p1b_diag.critic_rounds.dentate.state_synthetic.n}{220} items (\claim{raw.p1b_diag.critic_rounds.dentate.state_synthetic.multi_round_pct}{8.6}\%; render-matched \claim{raw.p1b_diag.critic_rounds.esr_render_matched.state_synthetic.multi_round_k}{3}, binary flag \claim{raw.p1b_diag.critic_rounds.binary_flag.state_synthetic.multi_round_k}{11}), too few to account for its margin on these rows, and on RULER VT a quantitative-ledger critic misfires on \claim{raw.p1b_diag.critic_rounds.dentate_vt_quant_ledger_misfires}{2} items.
+The ladder therefore supports a simpler reading: the Reader gains when a derived answer is stated, the interval store supplies it on qa1 and qa2, and modules supply it on qa3, qa15 and qa16.
+All four cells were re-run on the corrected stores (Appendix~\ref{sec:app-checks}); the cells with modules on use the frozen configuration of the pre-registered development runs on the final code.
+On qa1, intervals do not clearly beat the binary flag ($+5.0$ pp, CI [$-2.0$, $+13.0$]): for the plainest current-value question coarse invalidation suffices, as ESR finds for stronger Readers. % claim:raw.p1b_2x2.suites.babilong_qa1.contrasts.interval_minus_flag_modules_on.mean_pp,raw.p1b_2x2.suites.babilong_qa1.contrasts.interval_minus_flag_modules_on.ci_low_pp,raw.p1b_2x2.suites.babilong_qa1.contrasts.interval_minus_flag_modules_on.ci_high_pp
+This run is post hoc and on development data only; Table~\ref{tab:rowgroups} remains the pre-registered test result.
+
+\section{Where It Fails: Natural Conversation}
+\label{sec:natural}
+
+For the knowledge-update and temporal questions of LongMemEval\_S, \systemname{} answers \claim{pct.t42.row_groups.state_natural.arms.dentate.acc}{47.6}\% against \claim{pct.t42.row_groups.state_natural.arms.hybrid_rag.acc}{61.9}\% for Hybrid with Qwen3.5-2B ($-14.3$ pp, CI [$-31.0$, $0.0$]), % claim:raw.t42.row_groups.state_natural.e_p1.pooled.mean_pp,raw.t42.row_groups.state_natural.e_p1.pooled.ci_low_pp,raw.t42.row_groups.state_natural.e_p1.pooled.ci_high_pp
+trails by $-2.4$ pp with Qwen3.5-4B, and leads by $+4.8$ pp with LFM3-1.7B (CI [$-11.9$, $+21.4$]); no interval excludes zero (Table~\ref{tab:rowgroups}). % claim:raw.t46_4b.row_groups.state_natural.e_p1.pooled.mean_pp,raw.t46_lfm3.row_groups.state_natural.e_p1.pooled.mean_pp,raw.t46_lfm3.row_groups.state_natural.e_p1.pooled.ci_low_pp,raw.t46_lfm3.row_groups.state_natural.e_p1.pooled.ci_high_pp
+Joining the official judge labels by question type at 2B, \systemname{} trails Hybrid on both knowledge-update (\claim{raw.p1b_diag.lme_judge_split.per_arm.dentate.knowledge_update.pct}{62.5}\% vs.\ \claim{raw.p1b_diag.lme_judge_split.per_arm.hybrid_rag.knowledge_update.pct}{81.2}\%) and temporal-reasoning (\claim{raw.p1b_diag.lme_judge_split.per_arm.dentate.temporal_reasoning.pct}{38.5}\% vs.\ \claim{raw.p1b_diag.lme_judge_split.per_arm.hybrid_rag.temporal_reasoning.pct}{50.0}\%), echoing recent findings that naive retrieval outperforms complex agentic memories on conversational QA when staleness detection is imperfect \cite{bao2026naiverag,chao2026stale,patel2026supersede}; on the \claim{raw.p1b_diag.lme_judge_split.dentate_asserted_all100.n}{8} of \methodconst{100} test questions where \systemname{} asserts a state value, \systemname{} and Hybrid tie (\claim{raw.p1b_diag.lme_judge_split.dentate_asserted_all100.dentate.pct}{50.0}\% each).
+On StructMemEval state tracking \systemname{} answers \claim{pct.sme_test.suites.structmemeval_state.arms.dentate.judge.mean}{35.7}\% against \claim{pct.sme_test.suites.structmemeval_state.arms.base_llm_window.judge.mean}{42.9}\% for Base (window), on tree questions it trails Hybrid by \claim{pct.sme_test.suites.structmemeval_tree.arms.hybrid_rag.judge.dentate_minus_arm.mean}{2.6} pp, and no arm answers a ledger question (Appendix~\ref{sec:app-tables}, Table~\ref{tab:sme}).
+The state view rarely fires, and where it does not, the store's retrieval trails Hybrid.
+On development conversations, closure precision (the share of closed intervals that an uncalibrated judge, Appendix~\ref{sec:app-checks}, rates as genuine updates) is \claim{pct.eo1.verdict.clauses.precision_ge_2x_base_and_ge_20pct.base.p}{4.8}\% (\claim{pct.eo1.verdict.clauses.precision_ge_2x_base_and_ge_20pct.value}{6.2}\% with a typed gate), and none of the five pre-registered changes to the store (a typed gate, a modality gate, a contradiction gate, alias merging, a new extractor version) reached its bar.
+Two further changes, an extra temporal index and an authority marking for certified values, did not raise accuracy for those questions ($+0.0$ pp, CI [$-7.1$, $+7.1$]) or lost on the pooled development rows ($-9.5$ pp). % claim:raw.es2.verdict.clauses.ku_tr_rises_ci_above_0.delta_pp,raw.es2.verdict.clauses.ku_tr_rises_ci_above_0.ci_low_pp,raw.es2.verdict.clauses.ku_tr_rises_ci_above_0.ci_high_pp,raw.es3.verdict.clauses.ii_pooled_ni_lower_ge_-0_5pp.ci.mean_pp
+Closure by rule works on templated state changes and not on conversation; we report this as a measured limit.
+
+\paragraph{Why a bAbI-shaped ontology misfires on dialogue.}
+Two structural mismatches explain why coverage (\claim{raw.p1b_split.q2b_dentate_lme.coverage.pct}{8.0}\%) and closure precision (\claim{pct.eo1.verdict.clauses.precision_ge_2x_base_and_ge_20pct.base.p}{4.8}\%) both collapse on natural chat.
+First, the \emph{interval close} schema in \systemname{} was built around physical translocation, object possession, variable assignment, and formal office-holding---the closed world of bAbI and RULER---while marking biographical relations such as employment and partnership, along with any unmapped predicate, as \emph{append}.
+Conversational updates in LongMemEval instead center on first-person user attributes, preferences, plans, and evolving counts or frequencies that no \emph{interval close} class in the ontology represents, so closure cannot fire even when extraction succeeds.
+Second, functional closure over possession, location, and mereological \texttt{part\_of} relations assumes individuated referents; on open dialogue it spuriously closes intervals across generic nouns, reflexive or function-word spans, and assistant-written lists.
+Conversely, guarding generic pronouns and speaker tokens against cross-turn collisions suppresses genuine first-person user updates unless resolved to a named entity, and receipt-order closure misses retrospective mentions as well as implicit or incremental updates.
+
+\section{Control Rows and the Cost of the Write Path}
+\label{sec:cost}
+
+On control rows the pooled difference to the best baseline is $+1.0$ pp with Qwen3.5-2B (CI [$-2.7$, $+4.8$]), % claim:raw.t42.row_groups.controls.e_p1.pooled.mean_pp,raw.t42.row_groups.controls.e_p1.pooled.ci_low_pp,raw.t42.row_groups.controls.e_p1.pooled.ci_high_pp
+and the lower bound is below the margin at all three Readers, so non-inferiority is not established at these sample sizes.
+Splitting Controls into static multi-hop/NIAH (\claim{raw.p1b_diag.controls_static_vs_dialogue.q2b.arms.dentate.static.n}{420} items) and conversational LongMemEval-other (\claim{raw.p1b_diag.controls_static_vs_dialogue.q2b.arms.dentate.dialogue.n}{58} items) localizes the drag: on static controls \systemname{} leads Hybrid at 2B (\claim{raw.p1b_diag.controls_static_vs_dialogue.q2b.arms.dentate.static.pct}{52.9}\% vs.\ \claim{raw.p1b_diag.controls_static_vs_dialogue.q2b.arms.hybrid_rag.static.pct}{46.9}\%) and LFM3-1.7B (\claim{raw.p1b_diag.controls_static_vs_dialogue.lfm3.arms.dentate.static.pct}{50.0}\% vs.\ \claim{raw.p1b_diag.controls_static_vs_dialogue.lfm3.arms.hybrid_rag.static.pct}{45.7}\%) and matches at 4B (\claim{raw.p1b_diag.controls_static_vs_dialogue.q4b.arms.dentate.static.pct}{57.9}\% vs.\ \claim{raw.p1b_diag.controls_static_vs_dialogue.q4b.arms.hybrid_rag.static.pct}{58.1}\%), whereas it trails Hybrid on conversational controls on all three (\claim{raw.p1b_diag.controls_static_vs_dialogue.q2b.arms.dentate.dialogue.pct}{48.3}\% vs.\ \claim{raw.p1b_diag.controls_static_vs_dialogue.q2b.arms.hybrid_rag.dialogue.pct}{56.9}\% at 2B; \claim{raw.p1b_diag.controls_static_vs_dialogue.q4b.arms.dentate.dialogue.pct}{53.4}\% vs.\ \claim{raw.p1b_diag.controls_static_vs_dialogue.q4b.arms.hybrid_rag.dialogue.pct}{65.5}\% at 4B; \claim{raw.p1b_diag.controls_static_vs_dialogue.lfm3.arms.dentate.dialogue.pct}{55.2}\% vs.\ \claim{raw.p1b_diag.controls_static_vs_dialogue.lfm3.arms.hybrid_rag.dialogue.pct}{60.3}\% at LFM3-1.7B).
+
+\paragraph{Graph write-path cost.}
+The store of \systemname{} is built with zero LLM calls; its build was not profiled apart from the shared passage indexing, and the cold builds of all retrieval arms on ten development documents take about equally long (E-A8 in Table~\ref{tab:ledger}).
+To measure a graph maintained by the same 2B model, we built Graphiti with GLiNER-Relex triples and its LLM invalidation on a cloud GPU for the \claim{raw.k5b_paired.n}{40} test questions of the two shortest BABILong haystacks (8K and \methodconst{16}K tokens) and answered locally with the same Reader, packing and budget.
+It answers \claim{pct.k5b_paired.acc.graphiti}{17.5}\% of this slice against \claim{pct.k5b_paired.acc.dentate}{77.5}\% for \systemname{} ($+60.0$ pp, CI [$+42.5$, $+75.0$]) and \claim{pct.k5b_paired.acc.hybrid_rag}{22.5}\% for Hybrid. % claim:raw.k5b_paired.dentate_minus_arm.graphiti.mean_pp,raw.k5b_paired.dentate_minus_arm.graphiti.ci_low_pp,raw.k5b_paired.dentate_minus_arm.graphiti.ci_high_pp
+Its ingestion took \claim{raw.k5b_paired.graphiti_ingest.llm_calls}{105,036} LLM calls for \claim{raw.k5b_paired.graphiti_ingest.triples}{81,876} facts (\claim{raw.k5b_paired.graphiti_ingest.llm_calls_per_triple}{1.28} per fact); \systemname{}'s took none.
+This slice measures Graphiti paired with a 2B invalidation model rather than a frontier API, and Graphiti ran with two disclosed runtime fixes to its full-text search (Appendix~\ref{sec:app-baselines}).
+
+\paragraph{Self-auditing bottleneck.}
+The deterministic answer audit shown in Figure~\ref{fig:overview} re-reads each answer with the same LLM-free extractor and checks consistency against the store at $t_q$ (Appendix~\ref{sec:audit}).
+Every certificate is sound with respect to the store, yet test coverage is only \claim{pct.arv_t42.e_v1.dentate.pooled.coverage}{2.2}\% at 2B (certified precision \claim{pct.arv_t42.e_v1.dentate.pooled.certified_precision}{50.0}\%, below the \claim{facts.ev1_precision_bar}{95}\% / \claim{facts.ev1_coverage_bar}{40}\% pre-registered bar) because short entity answers rarely re-parse into relational triples, making the audit a provenance diagnostic rather than a reliability filter.
+
+
+\section{Conclusion}
+
+For small Readers on BABILong state questions, the gain of a state memory is not one effect.
+The gold passages alone are not enough; presentation explains a small part on BABILong; what helps is a stated derived answer, supplied by the interval store on current-value tasks and by task-shaped modules on the few tasks they were written for.
+When the store holds the right value, the Reader usually gives it; where the store cannot derive one, as in natural conversation, nothing downstream recovers it, and \systemname{} does not beat retrieval there.
+A memory for small Readers should therefore be judged with presentation-matched controls, with its modules ablated and reported, and on natural data.
+Transferring LLM-free state memory to dialogue requires speaker-gated user-attribute and quantity slots, distinguishing specific from generic referents before closure, or deferring supersession to question time.
+
+\section*{Limitations}
+\label{sec:limitations}
+% ==============================================================================
+
+The gain is on synthetic state rows; on natural state questions \systemname{} does not beat retrieval at any Reader size, because its \emph{interval close} ontology and unique-object assumptions are shaped around physical-world and variable-tracking benchmarks rather than open-domain personal dialogue (\S\ref{sec:natural}).
+Several modules are task-shaped, and one of them harms the row it was built for at 2B.
+We ran Readers of up to four billion parameters; a larger Qwen3.5 Reader planned for this study was dropped for time, and we claim nothing for larger models. Every control, the factorial and the module ablations use Qwen3.5-2B only, so the decomposition is shown for one Reader. The test questions are those of this system's previous version, whose test results were seen before most rules were written (\S\ref{sec:setup}), and the diagnostics added after the test run (story splits, the store and Reader split, entity coverage, the factorial) are post hoc.
+The comparison with LLM-Modulo (tools) shares our hand-written critic bank; its back-prompts cannot see the whole-document store, so the comparison measures what the store adds to the same critics.
+All arms answer through one bounded schema; free reasoning lowers accuracy for every arm we tried, so the comparison is valid for the bounded contract only (Appendix~\ref{sec:app-checks}).
+The LongMemEval judge agrees with blind human labels, but the closure judge does not, so the closure precision in \S\ref{sec:natural} rests on an uncalibrated judge; StructMemEval judge scores were not human-calibrated (Appendix~\ref{sec:app-checks}).
+The Graphiti comparison covers one slice; floor-level rows of the previous version (PlanBench, LongBench v2) were not rerun.
+For qa1--qa3, BABILong embeds the same bAbI story at every haystack length, and our development and test splits were drawn by (length, index), so development and test share stories in different haystacks; choices made on development data could have seen test stories, and the BABILong test rows are not fully held out. For the generated qa15 and qa16 the same index is a different story at each length, so we identify a story by the bAbI facts inserted into its haystack, for the unseen-story split and for every story-clustered interval.
+Item-level bootstrap intervals on BABILong are narrower than story-level ones; we report story-clustered intervals with the headline BABILong contrasts.
+The official BABILong metric rejects plural answers; scoring them correct on qa15 narrows \systemname{}'s lead there but keeps it (Appendix~\ref{sec:app-checks}).
+The $2{\times}2$ is reported for BABILong only, because on variable tracking the list-answer module, not the store, changes the answer.
+After the pre-registered runs, two defects were found and fixed: rule-derived facts could overwrite other facts in the BABILong and LongMemEval stores, and the precedence sentence and its value-quoting back-prompt also ran in the two presentation controls. Every affected row was re-run with the frozen configuration, and all numbers in this paper come from the reruns (Appendix~\ref{sec:app-checks}); development decisions taken before the fixes were not revisited.
+The critics that read the store stay on for every arm, so in the binary-flag control, whose store keeps its intervals, a critic can still name the current value in a back-prompt; both controls keep \systemname{}'s system prompt, and the binary flag renders its facts as a flat list without passage pointers. The quantitative-ledger critic hard-codes a few benchmark-specific entity and noise strings (counted under its file in Table~\ref{tab:allowlist}).
+
+% ==============================================================================
+The modules-off run is post hoc and on development data only; it was not part of the pre-registered rules and decides nothing.
+
+\section*{Code Availability}
+The code, frozen configurations, run records and the scripts that rebuild every table, figure and reported number are released under the Apache License (\url{https://www.apache.org/licenses/LICENSE-2.0}).
+
+\section*{Ethics Statement}
+% ==============================================================================
+
+All experiments used public benchmarks and open-weights Readers on one consumer GPU and, for one baseline slice, a rented cloud GPU; judge models saw benchmark items only.
+No human subjects or private data were involved.
+A memory that runs locally avoids sending documents to a hosted service; we did not measure energy use.
+
+\paragraph{Use of AI assistants.} The author conceived the core ideas, refined them with AI-assisted literature review, wrote and approved the pre-registered rules, and supervised every run, outcome and claim. AI agents (coding and writing assistants from Anthropic and Google) implemented the code, ran the experiments, carried out the analyses and drafted the text under that supervision; a claim-anchoring script checks every reported number against the run records, and the author takes responsibility for the content. No AI assistant is a benchmarked system: the Readers are the open-weights models named in \S\ref{sec:setup}, and Gemini models serve only as judges (Appendix~\ref{sec:app-checks}).
+
+\bibliography{references}
+
+\appendix
+
+\section{The Answer Audit}
+
+\label{sec:audit}
+% ==============================================================================
+
+The audit re-reads the Reader's answer with the same LLM-free extractor, as a set of claims about the question's entities, and checks each claim against the store at $t_q$.
+An answer is \textsc{Certified} when every claim matches a fact that holds at $t_q$, \textsc{Contradicted} when a claim conflicts with a fact that holds at $t_q$ for a functional relation, \textsc{Unsupported} when the store has no matching fact, and \textsc{Unverifiable} when no claim can be extracted.
+A certificate lists the supporting facts with their intervals and source sentences (their why-provenance).
+The audit is deterministic and never changes an answer.
+A certificate means consistency with the store, not correctness: if extraction stored a wrong fact, a wrong answer can be certified.
+We report how often that happens.
+
+% ==============================================================================
+\label{sec:auditres}
+
+Table~\ref{tab:audit} gives the audit on test.
+No certificate was unsound: every certified answer's supporting facts hold in the store at $t_q$.
+Coverage is low, \claim{pct.arv_t42.e_v1.dentate.pooled.coverage}{2.2}\% with Qwen3.5-2B, because most answers name values that the extractor does not re-read as a fact about the question's entities.
+Certified precision is \claim{pct.arv_t42.e_v1.dentate.pooled.certified_precision}{50.0}\% at 2B, below the arm's accuracy of \claim{pct.arv_t42.e_v1.dentate.pooled.accuracy}{61.9}\%, and \claim{pct.arv_4b.e_v1.dentate.pooled.certified_precision}{87.5}\% and \claim{pct.arv_lfm3.e_v1.dentate.pooled.certified_precision}{84.6}\% at the other Readers, on \claim{raw.arv_4b.e_v1.dentate.pooled.n_certified}{16} and \claim{raw.arv_lfm3.e_v1.dentate.pooled.n_certified}{13} answers.
+A certified wrong answer is consistent with a wrong stored fact, which is what the certificate exposes.
+Our pre-registered bar (certified precision of at least \claim{facts.ev1_precision_bar}{95}\% at a coverage of at least \claim{facts.ev1_coverage_bar}{40}\%) failed on development data (\claim{pct.arv_dev.e_v1.dentate.pooled.certified_precision}{45.0}\% precision, \claim{pct.arv_dev.e_v1.dentate.pooled.coverage}{3.6}\% coverage),
+so the audit is a diagnostic: it is sound and cheap, and it shows which stored fact an answer leans on, but it does not certify reliability.
+Agreement between the audit's claim labels and a Gemini judge was low (Cohen's $\kappa$ = \claim{raw.arv_dev.e_v3.kappa_3class}{0.135} against the Reader's cited evidence and \claim{raw.arv_dev_rerun.e_v3.kappa_3class}{0.105} on a disclosed rerun with the retrieved passages).
+
+% ==============================================================================
+
+\input{tables/p9_audit.tex}
+
+\section{Judge Calibration, Scoring and Corrections}
+\label{sec:app-checks}
+
+\paragraph{Judges.} LongMemEval\_S answers are scored by \texttt{gemini-4-hydrogen-low}; development closure pairs were rated by \texttt{gemini-3.8-flash-medium}.
+To calibrate the judges, an author blindly labelled \claim{raw.p1b_human_cal.lme.n_items}{100} stratified LongMemEval\_S test outputs across all three Readers (\claim{raw.p1b_human_cal.lme.n_unsure}{4} marked unsure) and \claim{raw.p1b_human_cal.closure.n_items}{50} development closure pairs (\claim{raw.p1b_human_cal.closure.n_unsure}{2} unsure): on LongMemEval\_S, human--judge agreement is \claim{raw.p1b_human_cal.lme.agreement_pct}{99.0}\% (Cohen's $\kappa = \claim{raw.p1b_human_cal.lme.kappa}{0.98}$, \methodconst{95}\% CI [\claim{raw.p1b_human_cal.lme.kappa_ci_low}{0.92}, \claim{raw.p1b_human_cal.lme.kappa_ci_high}{1.00}]; $\kappa = \claim{raw.p1b_human_cal.lme.state_kappa}{1.00}$ on the \claim{raw.p1b_human_cal.lme.state_n}{45} knowledge-update and temporal items), while on closure pairs human and judge agree on \claim{raw.p1b_human_cal.closure.genuine_agreement_pct}{91.7}\% of binary genuine-update decisions (\claim{raw.p1b_human_cal.closure.human_genuine_k}{4} of \claim{raw.p1b_human_cal.closure.n_scored}{48}, \claim{raw.p1b_human_cal.closure.human_genuine_pct}{8.3}\%, rated genuine updates by the human versus \claim{raw.p1b_human_cal.closure.judge_genuine_k}{0} by the judge, so this agreement is what a judge that always says ``no'' would reach: binary $\kappa = \claim{raw.p1b_human_cal.closure.genuine_kappa}{0.00}$ and three-class $\kappa = \claim{raw.p1b_human_cal.closure.three_class_kappa}{0.05}$ [\claim{raw.p1b_human_cal.closure.three_class_kappa_ci_low}{0.00}, \claim{raw.p1b_human_cal.closure.three_class_kappa_ci_high}{0.18}], below the pre-registered target, so the closure precision in \S\ref{sec:natural} rests on an uncalibrated judge); StructMemEval judge scores were not separately human-calibrated.
+
+\paragraph{Free reasoning.} All arms answer through one bounded schema: on development data free reasoning lowered accuracy for both \systemname{} ($-26.5$ pp) and Hybrid ($-10.3$ pp), and \claim{raw.a7.per_arm.dentate.pooled.ceiling_hits}{159} of \claim{raw.a7.per_arm.dentate.pooled.n}{210} free answers hit the output cap, so the comparison is valid for the bounded contract only. % claim:raw.a7.per_arm.dentate.pooled.free_minus_bounded.mean_pp,raw.a7.per_arm.hybrid_rag.pooled.free_minus_bounded.mean_pp
+
+\paragraph{Story clustering and scoring.} Because items are clustered by story, item-level bootstrap intervals on BABILong are slightly narrower than story-level intervals; as reported in \S\ref{sec:controls} and \S\ref{sec:modules}, story-clustered resampling leaves all headline BABILong contrasts strictly above zero (including the dev render term, clustered CI [$+2.3$, $+10.7$] pp). % claim:raw.p1b_diag.story_clustered_dev_babilong.render_term.ci_low_pp,raw.p1b_diag.story_clustered_dev_babilong.render_term.ci_high_pp
+The official BABILong metric rejects a plural answer (``wolves'' for ``wolf''); on test qa15 accepting the plural raises the gold-passages arm from \claim{raw.p1b_diag_qa15_plural.oracle_evidence.official_k}{9} to \claim{raw.p1b_diag_qa15_plural.oracle_evidence.lenient_k}{18} of \claim{raw.p1b_diag_qa15_plural.oracle_evidence.n}{20}, Hybrid from \claim{raw.p1b_diag_qa15_plural.hybrid_rag.official_k}{3} to \claim{raw.p1b_diag_qa15_plural.hybrid_rag.lenient_k}{13}, render-matched from \claim{raw.p1b_diag_qa15_plural.esr_render_matched.official_k}{5} to \claim{raw.p1b_diag_qa15_plural.esr_render_matched.lenient_k}{12} and \systemname{} from \claim{raw.p1b_diag_qa15_plural.dentate.official_k}{16} to \claim{raw.p1b_diag_qa15_plural.dentate.lenient_k}{19}, so the official metric widens \systemname{}'s qa15 lead.
+
+\paragraph{Derived-fact identifiers.} After the pre-registered runs, a code review found that the store numbered its rule-derived facts (for example an object's location inferred from the person carrying it) so that a derived fact could take the identifier of a fact not yet written, and one then overwrote the other. The RULER stores were not affected; the BABILong and LongMemEval stores were. We fixed the numbering, rebuilt every BABILong and LongMemEval store from the cached extractions, and re-ran every BABILong and LongMemEval row of every arm that reads the store, for all three Readers, with the frozen configuration. All BABILong and LongMemEval numbers in our main tables and decompositions come from the corrected stores (changed LongMemEval answers were judged by the same judge, unchanged answers keep their labels, and arms that do not read the store are unchanged); \systemname{}'s accuracy on the \claim{raw.p1b_diag.k5b_slice_fx.n}{40}-question 8K+\methodconst{16}K Graphiti slice is identical on the corrected stores (\claim{raw.p1b_diag.k5b_slice_fx.dentate_acc_pct}{77.5}\%), while the static multi-hop QA corpora and StructMemEval were not rebuilt. The correction leaves the value that the state view states on BABILong test questions unchanged and helps the render-matched and binary-flag controls most, so it narrows the margins in \S\ref{sec:controls}; their conclusions hold. On LongMemEval it moves the accuracy of \systemname{} by at most three questions per row group and Reader; on knowledge-update and temporal questions the gap to Hybrid widens with Qwen3.5-2B and turns positive with LFM3-1.7B, and no interval there excludes zero before or after. Development decisions taken before the fix were not revisited.
+
+\paragraph{Control-arm leak.} A second review found that the precedence sentence and the consistency back-prompt, which quotes the module's derived value, also ran in the render-matched and binary-flag controls, so the controls were shown part of what they are meant to withhold. We switched both off for the controls and re-ran every control row of every Reader with the configuration otherwise unchanged; all control numbers in this paper come from these reruns. The reruns lowered the controls on BABILong and left the other suites almost unchanged, so the margins over the controls widened. The critics that read the store, shared by all arms, stay on, so in the binary-flag control, whose store keeps its intervals, a critic can still name the current value in a back-prompt. Both controls keep \systemname{}'s system prompt, and the binary flag renders its facts as a flat list without passage pointers. The quantitative-ledger critic hard-codes a few benchmark-specific entity and noise strings (counted under its file in Table~\ref{tab:allowlist}).
+
+\section{Per-Suite Results, StructMemEval, and Pre-Registered Ledger}
+\label{sec:app-tables}
+
+Tables~\ref{tab:rows_t42}, \ref{tab:rows_t46_4b} and \ref{tab:rows_t46_lfm3} report test accuracy per suite and arm across all three Readers at $B$ = \methodconst{4,096} tokens.
+Table~\ref{tab:sme} gives the StructMemEval test results, and Table~\ref{tab:ledger} lists all \claim{raw.pred.directional_with_outcome}{27} pre-registered directional predictions with an outcome (plus undirected and untested rules).
+
+\section{Baseline Specifications and Audited English Literals}
+\label{sec:app-baselines}
+
+Baseline specifications, upstream commits, and every modification made to a ported baseline are documented in \texttt{docs/baselines/} of the code release; an arm named after a system runs that system's code, and an arm in a system's style is marked ``-style''.
+For the Graphiti slice (\S\ref{sec:cost}), two minimal runtime fixes were applied to its full-text search query builder to prevent empty-query crashes on punctuation-only entity names.
+Table~\ref{tab:allowlist} inventories every English-language literal permitted in the method path by the automated allowlist lint.
+
+\input{tables/p9_rows_t42.tex}
+\input{tables/p9_rows_t46_4b.tex}
+\input{tables/p9_rows_t46_lfm3.tex}
+\input{tables/p9_sme.tex}
+\input{tables/p9_ledger.tex}
+\input{tables/p9_allowlist.tex}
+
+\end{document}

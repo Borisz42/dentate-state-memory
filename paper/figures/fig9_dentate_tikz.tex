@@ -1,0 +1,23 @@
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={rectangle, draw=black!70, rounded corners=2pt, fill=black!3, thick, text width=2.55cm, minimum height=1.25cm, inner sep=3pt, align=center},
+    sbox/.style={box, draw=blue!70!black, fill=blue!5},
+    abox/.style={box, draw=red!70!black, fill=red!5},
+    arrow/.style={-{Stealth[length=2.2mm, width=1.6mm]}, thick, draw=black!80},
+    dsh/.style={-{Stealth[length=2.0mm, width=1.4mm]}, thick, dashed, draw=red!70!black}
+]
+\node[box] (doc) {\textbf{Text stream}\\\scriptsize sentences in order};
+\node[sbox, right=0.55cm of doc] (store) {\textbf{Typed state store}\\\scriptsize extractor + rules, no LLM; intervals $[t_s, t_e)$};
+\node[box, right=0.55cm of store] (view) {\textbf{State view}\\\scriptsize current value at $t_q$, with source pointers};
+\node[box, below=0.55cm of view] (pack) {\textbf{Prompt}\\\scriptsize state view, then passages (budget $B$)};
+\node[box, left=0.55cm of pack] (reader) {\textbf{Small Reader}\\\scriptsize fixed; same schema for every arm};
+\node[abox, left=0.55cm of reader] (audit) {\textbf{Audit}\\\scriptsize answer re-read into the store, checked at $t_q$};
+\draw[arrow] (doc) -- (store);
+\draw[arrow] (store) -- (view);
+\draw[arrow] (view) -- (pack);
+\draw[arrow] (pack) -- (reader);
+\draw[arrow] (reader) -- (audit);
+\draw[dsh] (store.south) -- (audit.north east);
+\end{tikzpicture}%
+}

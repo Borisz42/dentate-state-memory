@@ -1,0 +1,61 @@
+{
+ "acc": {
+  "base_llm_window": 0.175,
+  "dense_rag": 0.15,
+  "dentate": 0.775,
+  "graphiti": 0.175,
+  "hipporag2": 0.25,
+  "hybrid_rag": 0.225,
+  "llm_modulo_tools": 0.25,
+  "oracle_evidence": 0.5
+ },
+ "bootstrap_resamples": 10000,
+ "dentate_minus_arm": {
+  "base_llm_window": {
+   "ci_high_pp": 77.5,
+   "ci_low_pp": 40.0,
+   "mean_pp": 60.0
+  },
+  "dense_rag": {
+   "ci_high_pp": 80.0,
+   "ci_low_pp": 45.0,
+   "mean_pp": 62.5
+  },
+  "graphiti": {
+   "ci_high_pp": 75.0,
+   "ci_low_pp": 42.5,
+   "mean_pp": 60.0
+  },
+  "hipporag2": {
+   "ci_high_pp": 67.5,
+   "ci_low_pp": 37.5,
+   "mean_pp": 52.5
+  },
+  "hybrid_rag": {
+   "ci_high_pp": 72.5,
+   "ci_low_pp": 37.5,
+   "mean_pp": 55.0
+  },
+  "llm_modulo_tools": {
+   "ci_high_pp": 70.0,
+   "ci_low_pp": 35.0,
+   "mean_pp": 52.5
+  },
+  "oracle_evidence": {
+   "ci_high_pp": 47.5,
+   "ci_low_pp": 7.5,
+   "mean_pp": 27.5
+  }
+ },
+ "graphiti_ingest": {
+  "llm_calls": 105036,
+  "llm_calls_per_triple": 1.28286677414627,
+  "samples": 40,
+  "seconds_per_triple_mean": 1.7908132053356502,
+  "triples": 81876
+ },
+ "label": "8K+16K slice",
+ "n": 40,
+ "report_only": true,
+ "seed": 20261123
+}

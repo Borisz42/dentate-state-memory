@@ -1,0 +1,616 @@
+{
+  "arms": [
+    {
+      "arm_id": "base_llm",
+      "build": "none",
+      "gpu_build": false,
+      "note": "no build",
+      "p8d": false
+    },
+    {
+      "arm_id": "dense_rag",
+      "build": "embed",
+      "gpu_build": true,
+      "note": "dense embeddings",
+      "p8d": false
+    },
+    {
+      "arm_id": "hybrid_rag",
+      "build": "embed",
+      "gpu_build": true,
+      "note": "dense + BM25",
+      "p8d": false
+    },
+    {
+      "arm_id": "hipporag2",
+      "build": "openie_embed",
+      "gpu_build": true,
+      "note": "OpenIE (LLM) + embeddings; OpenIE cache is warm in plan08, cold here",
+      "p8d": false
+    },
+    {
+      "arm_id": "llm_modulo_raw",
+      "build": "none",
+      "gpu_build": false,
+      "note": "no build",
+      "p8d": false
+    },
+    {
+      "arm_id": "dentate",
+      "build": "store",
+      "gpu_build": true,
+      "note": "GLiNER-Relex store build (LLM-free)",
+      "p8d": true
+    },
+    {
+      "arm_id": "dentate_hybrid_r",
+      "build": "store",
+      "gpu_build": true,
+      "note": "shares the Dentate store build (measured once)",
+      "p8d": true
+    }
+  ],
+  "cold_build": {
+    "base_llm": {
+      "arm_id": "base_llm",
+      "completion_tokens": 0,
+      "gpu_seconds": 0.0,
+      "llm_calls": 0,
+      "note": "no build stage",
+      "prompt_tokens": 0,
+      "wall_seconds": 0.0
+    },
+    "dense_rag": {
+      "arm_id": "dense_rag",
+      "completion_tokens": null,
+      "gpu_seconds": 500.9050086999996,
+      "llm_calls": null,
+      "note": "counters from gates.json",
+      "prompt_tokens": null,
+      "wall_seconds": 500.9050086999996
+    },
+    "dentate": {
+      "arm_id": "dentate",
+      "completion_tokens": null,
+      "gpu_seconds": 487.76948749999974,
+      "llm_calls": null,
+      "note": "counters from gates.json",
+      "prompt_tokens": null,
+      "wall_seconds": 487.76948749999974
+    },
+    "dentate_hybrid_r": {
+      "arm_id": "dentate_hybrid_r",
+      "completion_tokens": null,
+      "gpu_seconds": 487.76948749999974,
+      "llm_calls": null,
+      "note": "shares the dentate store build",
+      "prompt_tokens": null,
+      "wall_seconds": 487.76948749999974
+    },
+    "hipporag2": {
+      "arm_id": "hipporag2",
+      "completion_tokens": null,
+      "gpu_seconds": 491.44922009999937,
+      "llm_calls": null,
+      "note": "counters from gates.json",
+      "prompt_tokens": null,
+      "wall_seconds": 491.44922009999937
+    },
+    "hybrid_rag": {
+      "arm_id": "hybrid_rag",
+      "completion_tokens": null,
+      "gpu_seconds": 488.3580020999998,
+      "llm_calls": null,
+      "note": "counters from gates.json",
+      "prompt_tokens": null,
+      "wall_seconds": 488.3580020999998
+    },
+    "llm_modulo_raw": {
+      "arm_id": "llm_modulo_raw",
+      "completion_tokens": 0,
+      "gpu_seconds": 0.0,
+      "llm_calls": 0,
+      "note": "no build stage",
+      "prompt_tokens": 0,
+      "wall_seconds": 0.0
+    }
+  },
+  "documents": [
+    [
+      "babilong_qa1",
+      "babilong_qa1_qa1_8k_004"
+    ],
+    [
+      "babilong_qa15",
+      "babilong_qa15_qa15_64k_005"
+    ],
+    [
+      "babilong_qa15",
+      "babilong_qa15_qa15_8k_019"
+    ],
+    [
+      "babilong_qa16",
+      "babilong_qa16_qa16_8k_005"
+    ],
+    [
+      "babilong_qa2",
+      "babilong_qa2_qa2_128k_001"
+    ],
+    [
+      "longmemeval_s",
+      "00ca467f"
+    ],
+    [
+      "longmemeval_s",
+      "71315a70"
+    ],
+    [
+      "longmemeval_s",
+      "eeda8a6d_abs"
+    ],
+    [
+      "ruler_niah_multikey_3",
+      "ruler_niah_multikey_3_L32768_002"
+    ],
+    [
+      "ruler_vt",
+      "ruler_vt_L65536_011"
+    ]
+  ],
+  "gliner_throughput": {
+    "_env": {
+      "cuda": true,
+      "device": "NVIDIA GeForce RTX 3070",
+      "note": "isolated section; no store written; never mixed into FP32 stores",
+      "torch": "2.10.0+cu128"
+    },
+    "fp16": {
+      "batch_size": 8,
+      "first_call_s": 1.2991729999994277,
+      "median_s": 0.46266360000117857,
+      "texts": 64,
+      "texts_per_s": 143.64775057694698
+    },
+    "fp16_compile": {
+      "error": "InductorError: CalledProcessError: Command '['gcc', '\\\\\\\\?\\\\<TEMP>\\\\tmpl9p7yftm\\\\cuda_utils.c', '-O3', '-shared', '-Wno-psabi', '-o', '\\\\\\\\?\\\\<HOME>\\\\A"
+    },
+    "fp32": {
+      "batch_size": 8,
+      "first_call_s": 3.4600281000002724,
+      "median_s": 0.910007600001336,
+      "texts": 64,
+      "texts_per_s": 72.3536074547458
+    }
+  },
+  "mode": "local",
+  "p8d_on_off": {
+    "dentate": {
+      "off": {
+        "completion_tokens": 2590,
+        "n_questions": 10,
+        "prompt_tokens": 58445,
+        "reader_calls": 10,
+        "stages_ms": {
+          "critic_ms": {
+            "median": 63.79164999998466,
+            "n": 10,
+            "p90": 427.1583100005954
+          },
+          "ingestion_ms": {
+            "median": 404.0632000005644,
+            "n": 10,
+            "p90": 1625.2942000015535
+          },
+          "non_reader_ms": {
+            "median": 3237.7429500011203,
+            "n": 10,
+            "p90": 5934.784730001411
+          },
+          "reader_ms": {
+            "median": 8584.164300000339,
+            "n": 10,
+            "p90": 10061.842279999471
+          },
+          "retrieval_ms": {
+            "median": 1838.7412499996572,
+            "n": 10,
+            "p90": 3271.841660000063
+          },
+          "wall_ms": {
+            "median": 11198.401850000664,
+            "n": 10,
+            "p90": 14324.396589999922
+          }
+        }
+      },
+      "on": {
+        "completion_tokens": 2727,
+        "n_questions": 10,
+        "prompt_tokens": 58445,
+        "reader_calls": 10,
+        "stages_ms": {
+          "critic_ms": {
+            "median": 143.75555000060558,
+            "n": 10,
+            "p90": 472.4164999999629
+          },
+          "ingestion_ms": {
+            "median": 174.6247000000949,
+            "n": 10,
+            "p90": 601.3090400017971
+          },
+          "non_reader_ms": {
+            "median": 4016.005899999982,
+            "n": 10,
+            "p90": 4483.772770000178
+          },
+          "reader_ms": {
+            "median": 5139.361149999786,
+            "n": 10,
+            "p90": 8186.534610000489
+          },
+          "retrieval_ms": {
+            "median": 1915.0086000008741,
+            "n": 10,
+            "p90": 2755.0326499997027
+          },
+          "wall_ms": {
+            "median": 8084.847000000082,
+            "n": 10,
+            "p90": 12617.862039999636
+          }
+        }
+      },
+      "procs_on": 4
+    },
+    "dentate_hybrid_r": {
+      "off": {
+        "completion_tokens": 2190,
+        "n_questions": 10,
+        "prompt_tokens": 35126,
+        "reader_calls": 10,
+        "stages_ms": {
+          "critic_ms": {
+            "median": 58.439850001377636,
+            "n": 10,
+            "p90": 495.0590100002954
+          },
+          "ingestion_ms": {
+            "median": 430.3361499996754,
+            "n": 10,
+            "p90": 1397.9611500011736
+          },
+          "non_reader_ms": {
+            "median": 3430.6597499999043,
+            "n": 10,
+            "p90": 4784.854409999571
+          },
+          "reader_ms": {
+            "median": 5274.2752500007555,
+            "n": 10,
+            "p90": 7065.42524000033
+          },
+          "retrieval_ms": {
+            "median": 1849.420449999343,
+            "n": 10,
+            "p90": 2416.521829999692
+          },
+          "wall_ms": {
+            "median": 8679.410149999967,
+            "n": 10,
+            "p90": 11850.2796499999
+          }
+        }
+      },
+      "on": {
+        "completion_tokens": 1757,
+        "n_questions": 10,
+        "prompt_tokens": 35126,
+        "reader_calls": 10,
+        "stages_ms": {
+          "critic_ms": {
+            "median": 55.41864999941026,
+            "n": 10,
+            "p90": 511.7336799992699
+          },
+          "ingestion_ms": {
+            "median": 210.9523999997691,
+            "n": 10,
+            "p90": 624.6458699994035
+          },
+          "non_reader_ms": {
+            "median": 3692.187999999078,
+            "n": 10,
+            "p90": 4846.053109999775
+          },
+          "reader_ms": {
+            "median": 3901.2563000005684,
+            "n": 10,
+            "p90": 6149.717069999679
+          },
+          "retrieval_ms": {
+            "median": 1389.252500001021,
+            "n": 10,
+            "p90": 2503.5678900019775
+          },
+          "wall_ms": {
+            "median": 7300.067950000994,
+            "n": 10,
+            "p90": 11323.731840000619
+          }
+        }
+      },
+      "procs_on": 4
+    }
+  },
+  "query_timing": {
+    "base_llm": {
+      "completion_tokens": 1981,
+      "n_questions": 10,
+      "prompt_tokens": 638118,
+      "reader_calls": 10,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 0.0,
+          "n": 10,
+          "p90": 0.0
+        },
+        "ingestion_ms": {
+          "median": 31.568749999678403,
+          "n": 10,
+          "p90": 64.48302999888256
+        },
+        "non_reader_ms": {
+          "median": 32.64275000037742,
+          "n": 10,
+          "p90": 67.2339100003228
+        },
+        "reader_ms": {
+          "median": 24052.540149999913,
+          "n": 10,
+          "p90": 45402.89989999982
+        },
+        "retrieval_ms": {
+          "median": 0.0,
+          "n": 10,
+          "p90": 0.0
+        },
+        "wall_ms": {
+          "median": 24102.279049999197,
+          "n": 10,
+          "p90": 45467.21729000018
+        }
+      }
+    },
+    "dense_rag": {
+      "completion_tokens": 1356,
+      "n_questions": 10,
+      "prompt_tokens": 15118,
+      "reader_calls": 10,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 0.0,
+          "n": 10,
+          "p90": 0.0
+        },
+        "ingestion_ms": {
+          "median": 12.851350001255923,
+          "n": 10,
+          "p90": 26.35325000082956
+        },
+        "non_reader_ms": {
+          "median": 172.71915000037552,
+          "n": 10,
+          "p90": 8731.012980000196
+        },
+        "reader_ms": {
+          "median": 6187.913300000218,
+          "n": 10,
+          "p90": 8376.056649999555
+        },
+        "retrieval_ms": {
+          "median": 154.70335000009072,
+          "n": 10,
+          "p90": 8712.927790000504
+        },
+        "wall_ms": {
+          "median": 8003.157900000588,
+          "n": 10,
+          "p90": 10265.059400000428
+        }
+      }
+    },
+    "dentate": {
+      "completion_tokens": 2590,
+      "n_questions": 10,
+      "prompt_tokens": 58445,
+      "reader_calls": 10,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 63.79164999998466,
+          "n": 10,
+          "p90": 427.1583100005954
+        },
+        "ingestion_ms": {
+          "median": 404.0632000005644,
+          "n": 10,
+          "p90": 1625.2942000015535
+        },
+        "non_reader_ms": {
+          "median": 3237.7429500011203,
+          "n": 10,
+          "p90": 5934.784730001411
+        },
+        "reader_ms": {
+          "median": 8584.164300000339,
+          "n": 10,
+          "p90": 10061.842279999471
+        },
+        "retrieval_ms": {
+          "median": 1838.7412499996572,
+          "n": 10,
+          "p90": 3271.841660000063
+        },
+        "wall_ms": {
+          "median": 11198.401850000664,
+          "n": 10,
+          "p90": 14324.396589999922
+        }
+      }
+    },
+    "dentate_hybrid_r": {
+      "completion_tokens": 2190,
+      "n_questions": 10,
+      "prompt_tokens": 35126,
+      "reader_calls": 10,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 58.439850001377636,
+          "n": 10,
+          "p90": 495.0590100002954
+        },
+        "ingestion_ms": {
+          "median": 430.3361499996754,
+          "n": 10,
+          "p90": 1397.9611500011736
+        },
+        "non_reader_ms": {
+          "median": 3430.6597499999043,
+          "n": 10,
+          "p90": 4784.854409999571
+        },
+        "reader_ms": {
+          "median": 5274.2752500007555,
+          "n": 10,
+          "p90": 7065.42524000033
+        },
+        "retrieval_ms": {
+          "median": 1849.420449999343,
+          "n": 10,
+          "p90": 2416.521829999692
+        },
+        "wall_ms": {
+          "median": 8679.410149999967,
+          "n": 10,
+          "p90": 11850.2796499999
+        }
+      }
+    },
+    "hipporag2": {
+      "completion_tokens": 1447,
+      "n_questions": 10,
+      "prompt_tokens": 15312,
+      "reader_calls": 10,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 0.0,
+          "n": 10,
+          "p90": 0.0
+        },
+        "ingestion_ms": {
+          "median": 13.494900000296184,
+          "n": 10,
+          "p90": 28.10979999976552
+        },
+        "non_reader_ms": {
+          "median": 12744.359700000132,
+          "n": 10,
+          "p90": 117627.47466000073
+        },
+        "reader_ms": {
+          "median": 3694.6020499999577,
+          "n": 10,
+          "p90": 6240.479850000338
+        },
+        "retrieval_ms": {
+          "median": 12740.499499999714,
+          "n": 10,
+          "p90": 117608.55319000038
+        },
+        "wall_ms": {
+          "median": 18872.7296499992,
+          "n": 10,
+          "p90": 119485.61597999942
+        }
+      }
+    },
+    "hybrid_rag": {
+      "completion_tokens": 1577,
+      "n_questions": 10,
+      "prompt_tokens": 15517,
+      "reader_calls": 10,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 0.0,
+          "n": 10,
+          "p90": 0.0
+        },
+        "ingestion_ms": {
+          "median": 12.165450000793498,
+          "n": 10,
+          "p90": 24.838659999841173
+        },
+        "non_reader_ms": {
+          "median": 87.83875000153785,
+          "n": 10,
+          "p90": 10019.438720001199
+        },
+        "reader_ms": {
+          "median": 4947.939149999911,
+          "n": 10,
+          "p90": 5519.977360001211
+        },
+        "retrieval_ms": {
+          "median": 48.73004999899422,
+          "n": 10,
+          "p90": 9995.198790000177
+        },
+        "wall_ms": {
+          "median": 5233.72025000117,
+          "n": 10,
+          "p90": 12684.449430001223
+        }
+      }
+    },
+    "llm_modulo_raw": {
+      "completion_tokens": 1979,
+      "n_questions": 10,
+      "prompt_tokens": 15118,
+      "reader_calls": 11,
+      "stages_ms": {
+        "critic_ms": {
+          "median": 0.03440000000409782,
+          "n": 10,
+          "p90": 0.09120000104303472
+        },
+        "ingestion_ms": {
+          "median": 12.809650000235706,
+          "n": 10,
+          "p90": 26.986209999449773
+        },
+        "non_reader_ms": {
+          "median": 47.582900000634254,
+          "n": 10,
+          "p90": 5468.375470001047
+        },
+        "reader_ms": {
+          "median": 2986.5619499996683,
+          "n": 10,
+          "p90": 4616.694329999881
+        },
+        "retrieval_ms": {
+          "median": 9.127800000896968,
+          "n": 10,
+          "p90": 5447.957150000184
+        },
+        "wall_ms": {
+          "median": 3142.7222000002075,
+          "n": 10,
+          "p90": 8297.908080000705
+        }
+      }
+    }
+  },
+  "rule": "E-A8 (measurement only)",
+  "seed": 20261123
+}

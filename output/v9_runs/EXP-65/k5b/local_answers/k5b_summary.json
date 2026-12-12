@@ -1,0 +1,107 @@
+{
+  "label": "8K+16K slice",
+  "n_samples": 40,
+  "n_scored": 40,
+  "n_errors": 0,
+  "token_budget": 4096,
+  "reader_model": "qwen3.5-2b-mtp@q8_0",
+  "reasoning_schema": "R2",
+  "overall_accuracy": 0.175,
+  "accuracy_by_suite": {
+    "babilong_qa1": {
+      "n": 8,
+      "accuracy": 0.5
+    },
+    "babilong_qa15": {
+      "n": 8,
+      "accuracy": 0.25
+    },
+    "babilong_qa16": {
+      "n": 8,
+      "accuracy": 0.0
+    },
+    "babilong_qa2": {
+      "n": 8,
+      "accuracy": 0.0
+    },
+    "babilong_qa3": {
+      "n": 8,
+      "accuracy": 0.125
+    }
+  },
+  "accuracy_by_tier": {
+    "16k": {
+      "n": 20,
+      "accuracy": 0.15
+    },
+    "8k": {
+      "n": 20,
+      "accuracy": 0.2
+    }
+  },
+  "accuracy_by_suite_tier": {
+    "babilong_qa15:16k": {
+      "n": 4,
+      "accuracy": 0.25
+    },
+    "babilong_qa15:8k": {
+      "n": 4,
+      "accuracy": 0.25
+    },
+    "babilong_qa16:16k": {
+      "n": 4,
+      "accuracy": 0.0
+    },
+    "babilong_qa16:8k": {
+      "n": 4,
+      "accuracy": 0.0
+    },
+    "babilong_qa1:16k": {
+      "n": 4,
+      "accuracy": 0.25
+    },
+    "babilong_qa1:8k": {
+      "n": 4,
+      "accuracy": 0.75
+    },
+    "babilong_qa2:16k": {
+      "n": 4,
+      "accuracy": 0.0
+    },
+    "babilong_qa2:8k": {
+      "n": 4,
+      "accuracy": 0.0
+    },
+    "babilong_qa3:16k": {
+      "n": 4,
+      "accuracy": 0.25
+    },
+    "babilong_qa3:8k": {
+      "n": 4,
+      "accuracy": 0.0
+    }
+  },
+  "reader_serving": {
+    "reader_id": "qwen3.5-2b-mtp@q8_0",
+    "quantisation": "Qwen3.5-2B-Q8_0.gguf",
+    "mtp": true,
+    "thinking_off": "chat_template_kwargs.enable_thinking=false",
+    "backend": "llama-server",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "server_version": "b12211-7d7f02875",
+    "context_length": 16384,
+    "slots": 1,
+    "kv_unified": false,
+    "effective_slot_context": 16384,
+    "response_cache": {
+      "enabled": true,
+      "path": "data\\cache\\reader_response_cache_v1.sqlite",
+      "schema_version": "g36-v1"
+    },
+    "temperature": 0.0,
+    "top_k": 1,
+    "seed": 20261123,
+    "cache_prompt": true,
+    "serving_profile": "s_dev"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "boxes_ra3": {
+    "accuracy_per_variant": {
+      "AltForms": {
+        "den": 372,
+        "num": 125,
+        "value": 0.336
+      },
+      "AmbiRef": {
+        "den": 467,
+        "num": 116,
+        "value": 0.2484
+      },
+      "MoveContents": {
+        "den": 447,
+        "num": 144,
+        "value": 0.3221
+      },
+      "NumOps": {
+        "den": 403,
+        "num": 131,
+        "value": 0.3251
+      },
+      "base": {
+        "den": 466,
+        "num": 156,
+        "value": 0.3348
+      }
+    },
+    "arm": "v10",
+    "extractor_id": "gliner_relex_v10_0",
+    "label": "gold",
+    "pooled": {
+      "den": 2155,
+      "num": 672,
+      "value": 0.3118
+    },
+    "source": "v10_in_memory",
+    "status": "ok",
+    "stream1_accuracy": 0.3118
+  },
+  "chunks_per_row_cap": 300,
+  "chunks_processed": {
+    "2wikimultihopqa_corpus": 270,
+    "babilong_qa1": 300,
+    "babilong_qa15": 300,
+    "babilong_qa16": 300,
+    "babilong_qa2": 300,
+    "babilong_qa3": 300,
+    "hotpotqa_corpus": 200,
+    "longmemeval_s": 300,
+    "musique_corpus": 236,
+    "ruler_niah_multikey_3": 300,
+    "ruler_vt": 300
+  },
+  "e_o2_spec": {
+    "config_hashes": {
+      "extractor_id": "gliner_relex_v10_0",
+      "policy_algebra_sha256": "c2c3386769335e303667315fb2a029446b3fe8f66e6930ea7a426088512fb540"
+    },
+    "sample": {
+      "babi_retention": 0.021871915742395904,
+      "clustering_ratio": 0.213589,
+      "degree_ratio": 0.560997,
+      "fsr_tier1": 0.005,
+      "fsr_v9": 0.4,
+      "genuine_retention": 0.0,
+      "graph_retrieval_survived": true,
+      "precision_tier1": 0.0,
+      "precision_v9": 0.03614457831325301,
+      "recall_tier1": 0.346154,
+      "recall_tier12": 0.494083,
+      "recall_v9": 0.730769,
+      "rtpc_jaccard_v10": 0.108333,
+      "rtpc_jaccard_v9": 0.238555
+    }
+  },
+  "e_o2_verdict": {
+    "clauses": {
+      "i_recall_tier12_ge_v9_minus_2pp": {
+        "pass": false,
+        "threshold": 0.710769,
+        "tier1_only_recall": 0.346154,
+        "value": 0.494083
+      },
+      "ii_babi_retention_ge_95pct": {
+        "pass": false,
+        "threshold": 0.95,
+        "value": 0.021871915742395904
+      },
+      "ii_fsr_down_ge_50pct_rel": {
+        "pass": true,
+        "threshold": 0.5,
+        "value": 0.9875
+      },
+      "ii_genuine_retention_ge_90pct": {
+        "pass": false,
+        "threshold": 0.9,
+        "value": 0.0
+      },
+      "ii_precision_ge_50pct_and_5x_v9": {
+        "pass": false,
+        "threshold": {
+          "5x_v9": 0.18072289156626506,
+          "floor": 0.5
+        },
+        "value": 0.0
+      },
+      "iii_rtpc_jaccard_ge_0.70_and_above_v9": {
+        "pass": false,
+        "threshold": {
+          "floor": 0.7,
+          "v9": 0.238555
+        },
+        "value": 0.108333
+      },
+      "iv_degree_clustering_ge_90pct_of_v9": {
+        "pass": false,
+        "threshold": 0.9,
+        "value": {
+          "clustering": 0.213589,
+          "degree": 0.560997
+        }
+      }
+    },
+    "config_hash_fields": {
+      "extractor_id": "gliner_relex_v10_0",
+      "policy_algebra_sha256": "c2c3386769335e303667315fb2a029446b3fe8f66e6930ea7a426088512fb540"
+    },
+    "details": {
+      "adopt": null
+    },
+    "inputs_hash": "7e3a6b37257614b8bc59711e301ca344635f8e00056aa3bd0568586dbc69b357",
+    "rule": "E-O2",
+    "verdict": "FAIL"
+  },
+  "extractor_id": "gliner_relex_v10_0",
+  "graph_retrieval_survived": true,
+  "missing_v9_stores": {},
+  "mode": "live",
+  "policy_algebra_sha256": "c2c3386769335e303667315fb2a029446b3fe8f66e6930ea7a426088512fb540",
+  "recall": {
+    "matcher": "src.evaluation.metrics.evaluate_ie_extraction_quality",
+    "n_gold_triples": 338,
+    "n_samples_with_gold": 163,
+    "per_suite": {
+      "2wikimultihopqa_corpus": {
+        "n_gold_triples": 254,
+        "n_samples_with_gold": 100,
+        "tier1_only": 0.433071,
+        "tier1_union_tier2": 0.598425,
+        "v9": 0.84252
+      },
+      "musique_corpus": {
+        "n_gold_triples": 84,
+        "n_samples_with_gold": 63,
+        "tier1_only": 0.083333,
+        "tier1_union_tier2": 0.178571,
+        "v9": 0.392857
+      }
+    },
+    "source": "dev_samples",
+    "status": "ok",
+    "suites_with_gold": [
+      "2wikimultihopqa_corpus",
+      "musique_corpus"
+    ],
+    "suites_without_gold": [
+      "babilong_qa1",
+      "babilong_qa15",
+      "babilong_qa16",
+      "babilong_qa2",
+      "babilong_qa3",
+      "hotpotqa_corpus",
+      "longmemeval_s",
+      "ruler_niah_multikey_3",
+      "ruler_vt"
+    ],
+    "tier1_only": 0.346154,
+    "tier1_union_tier2": 0.494083,
+    "v9": 0.730769
+  },
+  "rtpc": {
+    "jaccard_v10": 0.108333,
+    "jaccard_v9": 0.238555,
+    "n_facts": 100
+  },
+  "rule": "E-O2",
+  "t5_closure": {
+    "babi_retention": 0.021871915742395904,
+    "fsr_tier1": 0.005,
+    "fsr_v9": 0.4,
+    "genuine_retention": 0.0,
+    "n_babi_pairs": 662351,
+    "n_t5_pairs": 600,
+    "precision_tier1": 0.0,
+    "precision_v9": 0.03614457831325301
+  },
+  "thresholds": {
+    "adjacency_threshold": 0.55,
+    "relation_threshold": 0.8
+  },
+  "tier2_built": true,
+  "topology": {
+    "clustering_ratio": 0.213589,
+    "degree_ratio": 0.560997,
+    "v10": {
+      "tier1": {
+        "E": 7885,
+        "V": 8047,
+        "avg_degree": 1.9597,
+        "clustering": 0.0267
+      },
+      "tier1_tier2": {
+        "E": 20720,
+        "V": 15757,
+        "avg_degree": 2.6299,
+        "clustering": 0.0635
+      },
+      "tier2_present": true
+    },
+    "v9": {
+      "tier1": {
+        "E": 56435,
+        "V": 24077,
+        "avg_degree": 4.6879,
+        "clustering": 0.2973
+      },
+      "tier1_tier2": {
+        "E": 56435,
+        "V": 24077,
+        "avg_degree": 4.6879,
+        "clustering": 0.2973
+      },
+      "tier2_present": false
+    }
+  }
+}

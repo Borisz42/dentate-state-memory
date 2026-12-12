@@ -1,0 +1,38 @@
+{
+ "_doc": "plan09 5.1: values the paper prints that exist only in markdown reports. Each entry: value, source (repo-relative), quote (verbatim substring of the source that contains the value). Checked by scripts/plan09/export_paper_claims.py; exported under facts.<name>.",
+ "es4_cases_total": {
+  "value": 63,
+  "source": "output/v9_runs/EXP-59/reports/E-S4_part_abc.md",
+  "quote": "output/v9_runs/EXP-59/hidden_tests/test_km_properties.py (63 cases, seed 20261123)"
+ },
+ "es4_cases_failed": {
+  "value": 14,
+  "source": "output/v9_runs/EXP-59/reports/E-S4_part_abc.md",
+  "quote": "Result: 49 passed, **14 failed**"
+ },
+ "es4_cases_passed": {
+  "value": 49,
+  "source": "output/v9_runs/EXP-59/reports/E-S4_part_abc.md",
+  "quote": "Result: 49 passed, **14 failed**"
+ },
+ "ev1_precision_bar": {
+  "value": 95,
+  "source": "plans/plan09/rules.md",
+  "quote": "Pass if ≥ 95 % pooled"
+ },
+ "ev1_coverage_bar": {
+  "value": 40,
+  "source": "plans/plan09/rules.md",
+  "quote": "coverage ≥ 40 % pooled"
+ },
+ "en2_necessity_bar_correct": {
+  "value": 80,
+  "source": "plans/plan09/rules.md",
+  "quote": "(≥ 80 % vs ≤ 50 %)"
+ },
+ "en2_necessity_bar_wrong": {
+  "value": 50,
+  "source": "plans/plan09/rules.md",
+  "quote": "(≥ 80 % vs ≤ 50 %)"
+ }
+}

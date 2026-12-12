@@ -1,0 +1,1373 @@
+{
+  "experiment": "EXP-55",
+  "step": "3.9",
+  "report_only": true,
+  "judge_model": "gemini-4-hydrogen-low",
+  "bootstrap_seed": 20261123,
+  "bootstrap_resamples": 10000,
+  "n_paired_rows": 1110,
+  "runs_used": {
+    "dentate": [
+      "run_20261124_233753_cal_dentate",
+      "run_20261126_015627_lme_dentate"
+    ],
+    "hybrid": [
+      "run_20261125_012215_cal_hybrid_rag",
+      "run_20261126_020343_lme_hybrid_rag"
+    ],
+    "dense": [
+      "run_20261125_025917_cal_dense_rag",
+      "run_20261126_021342_lme_dense_rag"
+    ],
+    "dentate_minus_rb2": [
+      "run_20261128_043940_s46_dentate_minus_rb2"
+    ],
+    "dentate_minus_p8k": [
+      "run_20261128_060638_s46_dentate_minus_p8k"
+    ],
+    "dentate_minus_p8c": [
+      "run_20261128_043524_smoke_s46_dentate_minus_p8c"
+    ],
+    "dentate_minus_p8m4": [
+      "run_20261128_091047_s46_dentate_minus_p8m4"
+    ],
+    "dense_rag_tm": [
+      "run_20261128_115331_s46_dense_rag_tm"
+    ],
+    "hybrid_rag_tm": [
+      "run_20261128_043754_smoke2_s46_hybrid_rag_tm"
+    ]
+  },
+  "e_a4": {
+    "rule": "E-A4",
+    "rule_text": "Report-only. Per module: fire rate per suite, paired accuracy difference on fired rows (95 % CI), Stream 1 tokens. A module whose fired-row CI lies within ±2 pp on every suite where it fires is described as \"no measured contribution\".",
+    "modules": {
+      "RB2": {
+        "ablation_arm": "dentate_minus_rb2",
+        "per_suite": {
+          "2wikimultihopqa_corpus": {
+            "n_total": 100,
+            "n_fired": 1,
+            "fire_rate": 0.01,
+            "acc_with": 0.0,
+            "acc_without": 0.0,
+            "paired_diff": {
+              "n": 1,
+              "mean_pp": 0.0,
+              "ci_low_pp": 0.0,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 0
+            },
+            "ci_within_pm2pp": true,
+            "stream1_tokens_mean_fired": 102.0,
+            "stream1_tokens_mean_minus_fired": 102.0,
+            "packed_tokens_mean_fired": 4054.0
+          },
+          "babilong_qa1": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa15": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa16": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa2": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa3": {
+            "n_total": 100,
+            "n_fired": 100,
+            "fire_rate": 1.0,
+            "acc_with": 0.73,
+            "acc_without": 0.33,
+            "paired_diff": {
+              "n": 100,
+              "mean_pp": 40.0,
+              "ci_low_pp": 27.0,
+              "ci_high_pp": 53.0,
+              "n_changed_prompts": 97
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 115.91,
+            "stream1_tokens_mean_minus_fired": 116.53,
+            "packed_tokens_mean_fired": 4046.73
+          },
+          "hotpotqa_corpus": {
+            "n_total": 100,
+            "n_fired": 3,
+            "fire_rate": 0.03,
+            "acc_with": 0.3333333333333333,
+            "acc_without": 0.3333333333333333,
+            "paired_diff": {
+              "n": 3,
+              "mean_pp": 0.0,
+              "ci_low_pp": 0.0,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 0
+            },
+            "ci_within_pm2pp": true,
+            "stream1_tokens_mean_fired": 44.666666666666664,
+            "stream1_tokens_mean_minus_fired": 44.666666666666664,
+            "packed_tokens_mean_fired": 4079.3333333333335
+          },
+          "longmemeval_s": {
+            "n_total": 100,
+            "n_fired": 6,
+            "fire_rate": 0.06,
+            "acc_with": 0.6666666666666666,
+            "acc_without": 0.5,
+            "paired_diff": {
+              "n": 6,
+              "mean_pp": 0.0,
+              "ci_low_pp": 0.0,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 0
+            },
+            "ci_within_pm2pp": true,
+            "stream1_tokens_mean_fired": 45.0,
+            "stream1_tokens_mean_minus_fired": 45.0,
+            "packed_tokens_mean_fired": 4082.3333333333335
+          },
+          "musique_corpus": {
+            "n_total": 100,
+            "n_fired": 10,
+            "fire_rate": 0.1,
+            "acc_with": 0.1,
+            "acc_without": 0.1,
+            "paired_diff": {
+              "n": 10,
+              "mean_pp": 0.0,
+              "ci_low_pp": 0.0,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 0
+            },
+            "ci_within_pm2pp": true,
+            "stream1_tokens_mean_fired": 36.2,
+            "stream1_tokens_mean_minus_fired": 36.2,
+            "packed_tokens_mean_fired": 4086.1
+          },
+          "ruler_niah_multikey_3": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "ruler_vt": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          }
+        },
+        "pooled": {
+          "n_total": 1110,
+          "n_fired": 120,
+          "fire_rate": 0.10810810810810811,
+          "acc_with": 0.6583333333333333,
+          "acc_without": 0.31666666666666665,
+          "paired_diff": {
+            "n": 120,
+            "mean_pp": 33.33333333333333,
+            "ci_low_pp": 22.5,
+            "ci_high_pp": 43.333333333333336,
+            "n_changed_prompts": 97
+          },
+          "ci_within_pm2pp": false,
+          "stream1_tokens_mean_fired": 103.825,
+          "stream1_tokens_mean_minus_fired": 104.34166666666667,
+          "packed_tokens_mean_fired": 4052.6666666666665
+        },
+        "no_measured_contribution": false,
+        "verdict": "measured contribution on: babilong_qa3"
+      },
+      "P8K": {
+        "ablation_arm": "dentate_minus_p8k",
+        "per_suite": {
+          "2wikimultihopqa_corpus": {
+            "n_total": 100,
+            "n_fired": 11,
+            "fire_rate": 0.11,
+            "acc_with": 0.09090909090909091,
+            "acc_without": 0.18181818181818182,
+            "paired_diff": {
+              "n": 11,
+              "mean_pp": -9.090909090909092,
+              "ci_low_pp": -27.27272727272727,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 11
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 89.36363636363636,
+            "stream1_tokens_mean_minus_fired": 89.36363636363636,
+            "packed_tokens_mean_fired": 4059.4545454545455
+          },
+          "babilong_qa1": {
+            "n_total": 100,
+            "n_fired": 90,
+            "fire_rate": 0.9,
+            "acc_with": 0.9555555555555556,
+            "acc_without": 0.9555555555555556,
+            "paired_diff": {
+              "n": 90,
+              "mean_pp": 0.0,
+              "ci_low_pp": -6.666666666666667,
+              "ci_high_pp": 6.666666666666667,
+              "n_changed_prompts": 90
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 82.27777777777777,
+            "stream1_tokens_mean_minus_fired": 82.22222222222223,
+            "packed_tokens_mean_fired": 4049.8444444444444
+          },
+          "babilong_qa15": {
+            "n_total": 100,
+            "n_fired": 96,
+            "fire_rate": 0.96,
+            "acc_with": 0.5416666666666666,
+            "acc_without": 0.625,
+            "paired_diff": {
+              "n": 96,
+              "mean_pp": -8.333333333333332,
+              "ci_low_pp": -17.708333333333336,
+              "ci_high_pp": 1.0416666666666665,
+              "n_changed_prompts": 96
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 56.895833333333336,
+            "stream1_tokens_mean_minus_fired": 56.958333333333336,
+            "packed_tokens_mean_fired": 4055.34375
+          },
+          "babilong_qa16": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa2": {
+            "n_total": 100,
+            "n_fired": 97,
+            "fire_rate": 0.97,
+            "acc_with": 0.6082474226804123,
+            "acc_without": 0.5979381443298969,
+            "paired_diff": {
+              "n": 97,
+              "mean_pp": 1.0309278350515463,
+              "ci_low_pp": -7.216494845360824,
+              "ci_high_pp": 10.309278350515463,
+              "n_changed_prompts": 97
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 104.80412371134021,
+            "stream1_tokens_mean_minus_fired": 104.75257731958763,
+            "packed_tokens_mean_fired": 4048.453608247423
+          },
+          "babilong_qa3": {
+            "n_total": 100,
+            "n_fired": 100,
+            "fire_rate": 1.0,
+            "acc_with": 0.73,
+            "acc_without": 0.64,
+            "paired_diff": {
+              "n": 100,
+              "mean_pp": 9.0,
+              "ci_low_pp": -2.0,
+              "ci_high_pp": 20.0,
+              "n_changed_prompts": 100
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 115.91,
+            "stream1_tokens_mean_minus_fired": 115.92,
+            "packed_tokens_mean_fired": 4046.73
+          },
+          "hotpotqa_corpus": {
+            "n_total": 100,
+            "n_fired": 6,
+            "fire_rate": 0.06,
+            "acc_with": 0.16666666666666666,
+            "acc_without": 0.16666666666666666,
+            "paired_diff": {
+              "n": 6,
+              "mean_pp": 0.0,
+              "ci_low_pp": -50.0,
+              "ci_high_pp": 50.0,
+              "n_changed_prompts": 6
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 83.83333333333333,
+            "stream1_tokens_mean_minus_fired": 83.83333333333333,
+            "packed_tokens_mean_fired": 4062.0
+          },
+          "longmemeval_s": {
+            "n_total": 100,
+            "n_fired": 7,
+            "fire_rate": 0.07,
+            "acc_with": 0.8571428571428571,
+            "acc_without": 0.8571428571428571,
+            "paired_diff": {
+              "n": 7,
+              "mean_pp": 0.0,
+              "ci_low_pp": 0.0,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 7
+            },
+            "ci_within_pm2pp": true,
+            "stream1_tokens_mean_fired": 78.71428571428571,
+            "stream1_tokens_mean_minus_fired": 78.71428571428571,
+            "packed_tokens_mean_fired": 4056.0
+          },
+          "musique_corpus": {
+            "n_total": 100,
+            "n_fired": 2,
+            "fire_rate": 0.02,
+            "acc_with": 0.0,
+            "acc_without": 0.0,
+            "paired_diff": {
+              "n": 2,
+              "mean_pp": 0.0,
+              "ci_low_pp": 0.0,
+              "ci_high_pp": 0.0,
+              "n_changed_prompts": 2
+            },
+            "ci_within_pm2pp": true,
+            "stream1_tokens_mean_fired": 90.5,
+            "stream1_tokens_mean_minus_fired": 90.5,
+            "packed_tokens_mean_fired": 4054.5
+          },
+          "ruler_niah_multikey_3": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "ruler_vt": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          }
+        },
+        "pooled": {
+          "n_total": 1110,
+          "n_fired": 409,
+          "fire_rate": 0.3684684684684685,
+          "acc_with": 0.6797066014669927,
+          "acc_without": 0.6772616136919315,
+          "paired_diff": {
+            "n": 409,
+            "mean_pp": 0.24449877750611246,
+            "ci_low_pp": -4.156479217603912,
+            "ci_high_pp": 4.645476772616137,
+            "n_changed_prompts": 409
+          },
+          "ci_within_pm2pp": false,
+          "stream1_tokens_mean_fired": 90.07823960880195,
+          "stream1_tokens_mean_minus_fired": 90.07090464547677,
+          "packed_tokens_mean_fired": 4050.60880195599
+        },
+        "no_measured_contribution": false,
+        "verdict": "measured contribution on: 2wikimultihopqa_corpus, babilong_qa1, babilong_qa15, babilong_qa2, babilong_qa3, hotpotqa_corpus"
+      },
+      "P8C": {
+        "ablation_arm": "dentate_minus_p8c",
+        "per_suite": {
+          "2wikimultihopqa_corpus": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa1": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa15": {
+            "n_total": 100,
+            "n_fired": 96,
+            "fire_rate": 0.96,
+            "acc_with": 0.5416666666666666,
+            "acc_without": 0.15625,
+            "paired_diff": {
+              "n": 96,
+              "mean_pp": 38.54166666666667,
+              "ci_low_pp": 29.166666666666668,
+              "ci_high_pp": 47.91666666666667,
+              "n_changed_prompts": 96
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 56.895833333333336,
+            "stream1_tokens_mean_minus_fired": 19.520833333333332,
+            "packed_tokens_mean_fired": 4055.34375
+          },
+          "babilong_qa16": {
+            "n_total": 100,
+            "n_fired": 83,
+            "fire_rate": 0.83,
+            "acc_with": 0.963855421686747,
+            "acc_without": 0.12048192771084337,
+            "paired_diff": {
+              "n": 83,
+              "mean_pp": 84.33734939759037,
+              "ci_low_pp": 75.90361445783132,
+              "ci_high_pp": 91.56626506024097,
+              "n_changed_prompts": 83
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 58.53012048192771,
+            "stream1_tokens_mean_minus_fired": 21.337349397590362,
+            "packed_tokens_mean_fired": 4067.253012048193
+          },
+          "babilong_qa2": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa3": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "hotpotqa_corpus": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "longmemeval_s": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "musique_corpus": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "ruler_niah_multikey_3": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "ruler_vt": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          }
+        },
+        "pooled": {
+          "n_total": 1110,
+          "n_fired": 179,
+          "fire_rate": 0.16126126126126125,
+          "acc_with": 0.7374301675977654,
+          "acc_without": 0.13966480446927373,
+          "paired_diff": {
+            "n": 179,
+            "mean_pp": 59.77653631284916,
+            "ci_low_pp": 53.63128491620112,
+            "ci_high_pp": 65.92178770949721,
+            "n_changed_prompts": 179
+          },
+          "ci_within_pm2pp": false,
+          "stream1_tokens_mean_fired": 57.6536312849162,
+          "stream1_tokens_mean_minus_fired": 20.363128491620113,
+          "packed_tokens_mean_fired": 4060.8659217877093
+        },
+        "no_measured_contribution": false,
+        "verdict": "measured contribution on: babilong_qa15, babilong_qa16"
+      },
+      "P8M4": {
+        "ablation_arm": "dentate_minus_p8m4",
+        "per_suite": {
+          "2wikimultihopqa_corpus": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa1": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa15": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa16": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa2": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "babilong_qa3": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "hotpotqa_corpus": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "longmemeval_s": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "musique_corpus": {
+            "n_total": 100,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "ruler_niah_multikey_3": {
+            "n_total": 105,
+            "n_fired": 0,
+            "fire_rate": 0.0,
+            "acc_with": null,
+            "acc_without": null,
+            "paired_diff": {
+              "n": 0,
+              "mean_pp": null,
+              "ci_low_pp": null,
+              "ci_high_pp": null
+            },
+            "ci_within_pm2pp": null,
+            "stream1_tokens_mean_fired": null,
+            "stream1_tokens_mean_minus_fired": null,
+            "packed_tokens_mean_fired": null
+          },
+          "ruler_vt": {
+            "n_total": 105,
+            "n_fired": 105,
+            "fire_rate": 1.0,
+            "acc_with": 0.8019047619047619,
+            "acc_without": 0.9371428571428573,
+            "paired_diff": {
+              "n": 105,
+              "mean_pp": -13.523809523809524,
+              "ci_low_pp": -20.952380952380953,
+              "ci_high_pp": -6.095238095238095,
+              "n_changed_prompts": 105
+            },
+            "ci_within_pm2pp": false,
+            "stream1_tokens_mean_fired": 115.6952380952381,
+            "stream1_tokens_mean_minus_fired": 17.0,
+            "packed_tokens_mean_fired": 3907.7619047619046
+          }
+        },
+        "pooled": {
+          "n_total": 1110,
+          "n_fired": 105,
+          "fire_rate": 0.0945945945945946,
+          "acc_with": 0.8019047619047619,
+          "acc_without": 0.9371428571428573,
+          "paired_diff": {
+            "n": 105,
+            "mean_pp": -13.523809523809524,
+            "ci_low_pp": -20.952380952380953,
+            "ci_high_pp": -6.095238095238095,
+            "n_changed_prompts": 105
+          },
+          "ci_within_pm2pp": false,
+          "stream1_tokens_mean_fired": 115.6952380952381,
+          "stream1_tokens_mean_minus_fired": 17.0,
+          "packed_tokens_mean_fired": 3907.7619047619046
+        },
+        "no_measured_contribution": false,
+        "verdict": "measured contribution on: ruler_vt"
+      }
+    }
+  },
+  "e_a6": {
+    "rule": "E-A6",
+    "rule_text": "Report-only; predictions first. If Dentate − token-matched Hybrid has a paired CI containing 0 on a row where Dentate beat Hybrid, the paper attributes that row's margin to packed tokens and does not claim it.",
+    "per_suite": {
+      "2wikimultihopqa_corpus": {
+        "n": 100,
+        "dentate_acc": 0.46,
+        "hybrid_acc": 0.34,
+        "hybrid_rag_tm_acc": 0.3,
+        "dense_rag_tm_acc": 0.35,
+        "dentate_packed_tokens_mean": 4086.01,
+        "hybrid_packed_tokens_mean": 3875.74,
+        "hybrid_rag_tm_packed_tokens_mean": 4021.8,
+        "dense_rag_tm_packed_tokens_mean": 4023.33,
+        "dense_acc": 0.39,
+        "dense_packed_tokens_mean": 3887.34,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 12.0,
+          "ci_low_pp": 2.0,
+          "ci_high_pp": 22.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 16.0,
+          "ci_low_pp": 6.0,
+          "ci_high_pp": 26.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 11.0,
+          "ci_low_pp": 3.0,
+          "ci_high_pp": 20.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      },
+      "babilong_qa1": {
+        "n": 100,
+        "dentate_acc": 0.91,
+        "hybrid_acc": 0.7,
+        "hybrid_rag_tm_acc": 0.63,
+        "dense_rag_tm_acc": 0.63,
+        "dentate_packed_tokens_mean": 4053.49,
+        "hybrid_packed_tokens_mean": 2962.57,
+        "hybrid_rag_tm_packed_tokens_mean": 3969.65,
+        "dense_rag_tm_packed_tokens_mean": 3957.09,
+        "dense_acc": 0.54,
+        "dense_packed_tokens_mean": 2394.65,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 21.0,
+          "ci_low_pp": 11.0,
+          "ci_high_pp": 31.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 28.000000000000004,
+          "ci_low_pp": 18.0,
+          "ci_high_pp": 38.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 28.000000000000004,
+          "ci_low_pp": 17.0,
+          "ci_high_pp": 38.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      },
+      "babilong_qa15": {
+        "n": 100,
+        "dentate_acc": 0.54,
+        "hybrid_acc": 0.14,
+        "hybrid_rag_tm_acc": 0.14,
+        "dense_rag_tm_acc": 0.08,
+        "dentate_packed_tokens_mean": 4055.8,
+        "hybrid_packed_tokens_mean": 2991.72,
+        "hybrid_rag_tm_packed_tokens_mean": 3974.5,
+        "dense_rag_tm_packed_tokens_mean": 3965.66,
+        "dense_acc": 0.08,
+        "dense_packed_tokens_mean": 2491.41,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 40.0,
+          "ci_low_pp": 30.0,
+          "ci_high_pp": 50.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 40.0,
+          "ci_low_pp": 30.0,
+          "ci_high_pp": 50.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 46.0,
+          "ci_low_pp": 35.0,
+          "ci_high_pp": 56.00000000000001,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      },
+      "babilong_qa16": {
+        "n": 100,
+        "dentate_acc": 0.81,
+        "hybrid_acc": 0.19,
+        "hybrid_rag_tm_acc": 0.17,
+        "dense_rag_tm_acc": 0.18,
+        "dentate_packed_tokens_mean": 4069.78,
+        "hybrid_packed_tokens_mean": 2928.64,
+        "hybrid_rag_tm_packed_tokens_mean": 3986.38,
+        "dense_rag_tm_packed_tokens_mean": 3970.8,
+        "dense_acc": 0.15,
+        "dense_packed_tokens_mean": 2244.18,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 62.0,
+          "ci_low_pp": 51.0,
+          "ci_high_pp": 72.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 64.0,
+          "ci_low_pp": 53.0,
+          "ci_high_pp": 74.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 63.0,
+          "ci_low_pp": 52.0,
+          "ci_high_pp": 73.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      },
+      "babilong_qa2": {
+        "n": 100,
+        "dentate_acc": 0.6,
+        "hybrid_acc": 0.06,
+        "hybrid_rag_tm_acc": 0.08,
+        "dense_rag_tm_acc": 0.04,
+        "dentate_packed_tokens_mean": 4049.34,
+        "hybrid_packed_tokens_mean": 2927.8,
+        "hybrid_rag_tm_packed_tokens_mean": 3966.24,
+        "dense_rag_tm_packed_tokens_mean": 3949.66,
+        "dense_acc": 0.07,
+        "dense_packed_tokens_mean": 2202.57,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 54.0,
+          "ci_low_pp": 44.0,
+          "ci_high_pp": 64.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 52.0,
+          "ci_low_pp": 42.0,
+          "ci_high_pp": 62.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 56.00000000000001,
+          "ci_low_pp": 46.0,
+          "ci_high_pp": 66.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      },
+      "babilong_qa3": {
+        "n": 100,
+        "dentate_acc": 0.73,
+        "hybrid_acc": 0.1,
+        "hybrid_rag_tm_acc": 0.05,
+        "dense_rag_tm_acc": 0.07,
+        "dentate_packed_tokens_mean": 4046.73,
+        "hybrid_packed_tokens_mean": 3092.76,
+        "hybrid_rag_tm_packed_tokens_mean": 3967.75,
+        "dense_rag_tm_packed_tokens_mean": 3961.05,
+        "dense_acc": 0.09,
+        "dense_packed_tokens_mean": 2582.94,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 63.0,
+          "ci_low_pp": 54.0,
+          "ci_high_pp": 72.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 68.0,
+          "ci_low_pp": 57.99999999999999,
+          "ci_high_pp": 77.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 66.0,
+          "ci_low_pp": 56.99999999999999,
+          "ci_high_pp": 75.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      },
+      "hotpotqa_corpus": {
+        "n": 100,
+        "dentate_acc": 0.34,
+        "hybrid_acc": 0.4,
+        "hybrid_rag_tm_acc": 0.43,
+        "dense_rag_tm_acc": 0.32,
+        "dentate_packed_tokens_mean": 4085.8,
+        "hybrid_packed_tokens_mean": 3922.86,
+        "hybrid_rag_tm_packed_tokens_mean": 4017.25,
+        "dense_rag_tm_packed_tokens_mean": 4016.52,
+        "dense_acc": 0.36,
+        "dense_packed_tokens_mean": 3851.84,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": -6.0,
+          "ci_low_pp": -16.0,
+          "ci_high_pp": 4.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": -9.0,
+          "ci_low_pp": -19.0,
+          "ci_high_pp": 1.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 2.0,
+          "ci_low_pp": -8.0,
+          "ci_high_pp": 12.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": false,
+        "tm_ci_contains_zero": true,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "n/a (Dentate did not beat Hybrid)"
+      },
+      "longmemeval_s": {
+        "n": 100,
+        "dentate_acc": 0.53,
+        "hybrid_acc": 0.5,
+        "hybrid_rag_tm_acc": 0.52,
+        "dense_rag_tm_acc": 0.57,
+        "dentate_packed_tokens_mean": 4084.62,
+        "hybrid_packed_tokens_mean": 2228.91,
+        "hybrid_rag_tm_packed_tokens_mean": 3969.69,
+        "dense_rag_tm_packed_tokens_mean": 3952.04,
+        "dense_acc": 0.53,
+        "dense_packed_tokens_mean": 1762.02,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 3.0,
+          "ci_low_pp": -7.000000000000001,
+          "ci_high_pp": 13.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 1.0,
+          "ci_low_pp": -10.024999999999778,
+          "ci_high_pp": 12.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": -4.0,
+          "ci_low_pp": -14.000000000000002,
+          "ci_high_pp": 6.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": false,
+        "tm_ci_contains_zero": true,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "n/a (Dentate did not beat Hybrid)"
+      },
+      "musique_corpus": {
+        "n": 100,
+        "dentate_acc": 0.16,
+        "hybrid_acc": 0.16,
+        "hybrid_rag_tm_acc": 0.16,
+        "dense_rag_tm_acc": 0.16,
+        "dentate_packed_tokens_mean": 4082.17,
+        "hybrid_packed_tokens_mean": 3703.14,
+        "hybrid_rag_tm_packed_tokens_mean": 4002.58,
+        "dense_rag_tm_packed_tokens_mean": 4004.18,
+        "dense_acc": 0.17,
+        "dense_packed_tokens_mean": 3595.66,
+        "dentate_minus_hybrid": {
+          "n": 100,
+          "mean_pp": 0.0,
+          "ci_low_pp": -8.0,
+          "ci_high_pp": 8.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 100,
+          "mean_pp": 0.0,
+          "ci_low_pp": -8.0,
+          "ci_high_pp": 8.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_minus_dense_tm": {
+          "n": 100,
+          "mean_pp": 0.0,
+          "ci_low_pp": -9.0,
+          "ci_high_pp": 9.0,
+          "n_changed_prompts": 100
+        },
+        "dentate_beat_hybrid": false,
+        "tm_ci_contains_zero": true,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "n/a (Dentate did not beat Hybrid)"
+      },
+      "ruler_niah_multikey_3": {
+        "n": 105,
+        "dentate_acc": 1.0,
+        "hybrid_acc": 1.0,
+        "hybrid_rag_tm_acc": 0.9809523809523809,
+        "dense_rag_tm_acc": 0.9904761904761905,
+        "dentate_packed_tokens_mean": 3932.0666666666666,
+        "hybrid_packed_tokens_mean": 3384.980952380952,
+        "hybrid_rag_tm_packed_tokens_mean": 3822.342857142857,
+        "dense_rag_tm_packed_tokens_mean": 3827.4190476190474,
+        "dense_acc": 0.9904761904761905,
+        "dense_packed_tokens_mean": 3203.2571428571428,
+        "dentate_minus_hybrid": {
+          "n": 105,
+          "mean_pp": 0.0,
+          "ci_low_pp": 0.0,
+          "ci_high_pp": 0.0,
+          "n_changed_prompts": 105
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 105,
+          "mean_pp": 1.9047619047619049,
+          "ci_low_pp": 0.0,
+          "ci_high_pp": 4.761904761904762,
+          "n_changed_prompts": 105
+        },
+        "dentate_minus_dense_tm": {
+          "n": 105,
+          "mean_pp": 0.9523809523809524,
+          "ci_low_pp": 0.0,
+          "ci_high_pp": 2.857142857142857,
+          "n_changed_prompts": 105
+        },
+        "dentate_beat_hybrid": false,
+        "tm_ci_contains_zero": true,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "n/a (Dentate did not beat Hybrid)"
+      },
+      "ruler_vt": {
+        "n": 105,
+        "dentate_acc": 0.8019047619047619,
+        "hybrid_acc": 0.3866666666666666,
+        "hybrid_rag_tm_acc": 0.39809523809523795,
+        "dense_rag_tm_acc": 0.7466666666666667,
+        "dentate_packed_tokens_mean": 3907.7619047619046,
+        "hybrid_packed_tokens_mean": 3544.295238095238,
+        "hybrid_rag_tm_packed_tokens_mean": 3811.847619047619,
+        "dense_rag_tm_packed_tokens_mean": 3796.657142857143,
+        "dense_acc": 0.7847619047619048,
+        "dense_packed_tokens_mean": 3295.609523809524,
+        "dentate_minus_hybrid": {
+          "n": 105,
+          "mean_pp": 41.52380952380953,
+          "ci_low_pp": 31.8095238095238,
+          "ci_high_pp": 51.047619047619044,
+          "n_changed_prompts": 105
+        },
+        "dentate_minus_hybrid_tm": {
+          "n": 105,
+          "mean_pp": 40.38095238095239,
+          "ci_low_pp": 30.666666666666664,
+          "ci_high_pp": 50.095238095238095,
+          "n_changed_prompts": 105
+        },
+        "dentate_minus_dense_tm": {
+          "n": 105,
+          "mean_pp": 5.523809523809525,
+          "ci_low_pp": -4.190476190476191,
+          "ci_high_pp": 15.619047619047619,
+          "n_changed_prompts": 105
+        },
+        "dentate_beat_hybrid": true,
+        "tm_ci_contains_zero": false,
+        "margin_attributed_to_packed_tokens": false,
+        "verdict": "margin survives token matching"
+      }
+    },
+    "pooled": {
+      "n": 1110,
+      "dentate_acc": 0.6281081081081079,
+      "hybrid_acc": 0.3645045045045039,
+      "hybrid_rag_tm_acc": 0.35387387387387326,
+      "dense_rag_tm_acc": 0.3805405405405406,
+      "dentate_packed_tokens_mean": 4040.1405405405403,
+      "hybrid_packed_tokens_mean": 3235.1243243243243,
+      "hybrid_rag_tm_packed_tokens_mean": 3954.210810810811,
+      "dense_rag_tm_packed_tokens_mean": 3946.451351351351,
+      "dense_acc": 0.3823423423423424,
+      "dense_packed_tokens_mean": 2868.145945945946,
+      "dentate_minus_hybrid": {
+        "n": 1110,
+        "mean_pp": 26.360360360360364,
+        "ci_low_pp": 23.585585585585587,
+        "ci_high_pp": 29.171621621621618,
+        "n_changed_prompts": 1110
+      },
+      "dentate_minus_hybrid_tm": {
+        "n": 1110,
+        "mean_pp": 27.423423423423422,
+        "ci_low_pp": 24.594594594594597,
+        "ci_high_pp": 30.28828828828829,
+        "n_changed_prompts": 1110
+      },
+      "dentate_minus_dense_tm": {
+        "n": 1110,
+        "mean_pp": 24.756756756756758,
+        "ci_low_pp": 21.98198198198198,
+        "ci_high_pp": 27.585585585585587,
+        "n_changed_prompts": 1110
+      },
+      "dentate_beat_hybrid": true,
+      "tm_ci_contains_zero": false,
+      "margin_attributed_to_packed_tokens": false,
+      "verdict": "margin survives token matching"
+    }
+  }
+}

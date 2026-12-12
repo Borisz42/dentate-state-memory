@@ -1,0 +1,44 @@
+{
+  "clauses": {
+    "cpu_lt_90pct": {
+      "pass": true,
+      "threshold": 90.0,
+      "value": 21.5
+    },
+    "identical_after_rdb_restore": {
+      "pass": true,
+      "threshold": true,
+      "value": true
+    },
+    "seconds_per_triple_le_4_at_12_jobs": {
+      "concurrent_jobs": 12,
+      "pass": true,
+      "threshold": 4.0,
+      "value": 1.7628581167347657
+    },
+    "two_searches_identical": {
+      "pass": true,
+      "threshold": true,
+      "value": true
+    },
+    "valid_structured_output_ge_95pct": {
+      "pass": true,
+      "threshold": 0.95,
+      "value": 1.0
+    },
+    "zero_query_timeouts": {
+      "pass": true,
+      "threshold": 0,
+      "value": 0
+    }
+  },
+  "config_hash_fields": {
+    "output_hash": "198e3fa04aa2f056cda5c4f68bcfd5756d21221435ae5fefde290897f73cab60"
+  },
+  "details": {
+    "consequence": "go for K.5b"
+  },
+  "inputs_hash": "d45b26956b2b0c28f06d25dcc4325fe30e383613cbb76f40ecf646e64fd78cbc",
+  "rule": "E-K3",
+  "verdict": "PASS"
+}

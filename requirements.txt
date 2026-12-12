@@ -1,0 +1,38 @@
+# Python 3.11. Versions on the right are the ones the paper's runs used (2026-11/12); lower bounds as in the
+# private development repository.
+
+# --- Level 1: claim check, tables, figures, claims rebuild (CPU only, seconds) ---
+# The claim checker, make_paper_tables.py and check_claims_export.py use the standard library only.
+matplotlib>=3.8            # 3.10.8  (scripts/paper/fig_*.py)
+
+# --- Level 2/3: report builders and the benchmark runner (src/, scripts/run_v7_experiments.py) ---
+numpy>=1.26.0              # 1.26.4
+scipy>=1.12.0              # 1.17.1
+pandas>=2.0                # 3.0.3
+httpx>=0.27.0              # 0.28.1
+blake3>=0.4.1              # 1.0.9
+pydantic>=2.7.0            # 2.12.5
+psutil>=5.9.0              # 7.2.2
+PyYAML>=6.0                # 6.0.3
+jsonschema>=4.0            # 4.25.1
+jinja2>=3.1                # 3.1.6
+datasets>=2.19.0           # 4.3.0
+huggingface_hub>=0.24.0    # 1.33.0
+tiktoken>=0.6.0            # 0.6.0
+tokenizers>=0.19           # 0.23.3
+gguf>=0.10                 # 0.19.0  (Reader tokenizer read from the GGUF file)
+torch>=2.2.0               # 2.10.0+cu128
+transformers>=4.45.0       # 5.22.1
+sentence-transformers>=3.0 # 6.1.0
+scikit-learn>=1.4          # 1.8.0
+onnxruntime>=1.18.0        # 1.31.1
+gliner>=0.2.13             # 0.2.30  (GLiNER / GLiNER-Relex extraction)
+glirel>=1.0.0              # 1.2.1
+spacy>=3.7.0               # 3.8.18
+wordfreq==3.1.1
+rank-bm25>=0.2.2           # 0.2.2
+dateparser>=1.1            # 1.1.8   (EdgeMem-style baseline)
+igraph>=0.11               # 1.0.0   (HippoRAG 2 baseline)
+
+# Optional: fallback tokenizer path in src/core/reader_tokenizer.py
+# llama-cpp-python>=0.3    # 0.3.35

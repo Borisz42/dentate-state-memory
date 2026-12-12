@@ -1,0 +1,560 @@
+{
+  "rule": "E-S3",
+  "rule_text": "On all R1-R4 dev + LongMemEval_S dev: (i) authority precision (share of authority-marked Stream 1 values equal to the gold-consistent value, plan08 A.5 T2 protocol) rises; (ii) pooled accuracy non-inferior (lower bound of the paired 95 % CI >= -0.5 pp); (iii) qa1 + qa2 + qa3 accuracy drops <= 2 pp (E21a changed-prompt clause). Adopt if all three hold. Render variant: (b) 'uncertified omitted' is chosen unless (a) beats (b) on the state rows with a paired 95 % CI above 0 (fewer tokens and the by-construction fallback win ties). (iv) Reported, not deciding: the same comparison on the LFM3-1.7B and Qwen3.5-4B slices, Dentate - Hybrid with and without S.3.",
+  "judge_model": "gemini-4-hydrogen-low",
+  "chosen_variant": "a",
+  "summary": {
+    "n_paired": 1110,
+    "n_lme_paired": 100,
+    "n_lme_identical_a": 48,
+    "n_lme_identical_b": 51,
+    "n_a_stream1_rendered": 909,
+    "n_b_stream1_rendered": 27,
+    "bootstrap_seed": 20261123,
+    "bootstrap_resamples": 10000
+  },
+  "per_suite": {
+    "2wikimultihopqa_corpus": {
+      "n": 100,
+      "base_acc": 0.46,
+      "s3_a_acc": 0.4,
+      "s3_b_acc": 0.41,
+      "delta_a_pp": -6.0,
+      "delta_b_pp": -5.000000000000004,
+      "s3_a_rendered": 97,
+      "s3_b_rendered": 0
+    },
+    "babilong_qa1": {
+      "n": 100,
+      "base_acc": 0.91,
+      "s3_a_acc": 0.82,
+      "s3_b_acc": 0.63,
+      "delta_a_pp": -9.000000000000007,
+      "delta_b_pp": -28.000000000000004,
+      "s3_a_rendered": 96,
+      "s3_b_rendered": 4
+    },
+    "babilong_qa15": {
+      "n": 100,
+      "base_acc": 0.51,
+      "s3_a_acc": 0.19,
+      "s3_b_acc": 0.12,
+      "delta_a_pp": -32.0,
+      "delta_b_pp": -39.0,
+      "s3_a_rendered": 99,
+      "s3_b_rendered": 0
+    },
+    "babilong_qa16": {
+      "n": 100,
+      "base_acc": 0.83,
+      "s3_a_acc": 0.61,
+      "s3_b_acc": 0.12,
+      "delta_a_pp": -21.999999999999996,
+      "delta_b_pp": -71.0,
+      "s3_a_rendered": 89,
+      "s3_b_rendered": 0
+    },
+    "babilong_qa2": {
+      "n": 100,
+      "base_acc": 0.61,
+      "s3_a_acc": 0.31,
+      "s3_b_acc": 0.06,
+      "delta_a_pp": -30.0,
+      "delta_b_pp": -55.00000000000001,
+      "s3_a_rendered": 98,
+      "s3_b_rendered": 1
+    },
+    "babilong_qa3": {
+      "n": 100,
+      "base_acc": 0.68,
+      "s3_a_acc": 0.45,
+      "s3_b_acc": 0.15,
+      "delta_a_pp": -23.000000000000004,
+      "delta_b_pp": -53.0,
+      "s3_a_rendered": 100,
+      "s3_b_rendered": 21
+    },
+    "hotpotqa_corpus": {
+      "n": 100,
+      "base_acc": 0.34,
+      "s3_a_acc": 0.33,
+      "s3_b_acc": 0.35,
+      "delta_a_pp": -1.0000000000000009,
+      "delta_b_pp": 0.9999999999999953,
+      "s3_a_rendered": 94,
+      "s3_b_rendered": 0
+    },
+    "longmemeval_s": {
+      "n": 100,
+      "base_acc": 0.53,
+      "s3_a_acc": 0.5,
+      "s3_b_acc": 0.49,
+      "delta_a_pp": -3.0000000000000027,
+      "delta_b_pp": -4.0000000000000036,
+      "s3_a_rendered": 39,
+      "s3_b_rendered": 1
+    },
+    "musique_corpus": {
+      "n": 100,
+      "base_acc": 0.16,
+      "s3_a_acc": 0.21,
+      "s3_b_acc": 0.2,
+      "delta_a_pp": 4.999999999999999,
+      "delta_b_pp": 4.000000000000001,
+      "s3_a_rendered": 92,
+      "s3_b_rendered": 0
+    },
+    "ruler_niah_multikey_3": {
+      "n": 105,
+      "base_acc": 1.0,
+      "s3_a_acc": 1.0,
+      "s3_b_acc": 1.0,
+      "delta_a_pp": 0.0,
+      "delta_b_pp": 0.0,
+      "s3_a_rendered": 0,
+      "s3_b_rendered": 0
+    },
+    "ruler_vt": {
+      "n": 105,
+      "base_acc": 0.8019047619047619,
+      "s3_a_acc": 0.9447619047619049,
+      "s3_b_acc": 0.9257142857142858,
+      "delta_a_pp": 14.285714285714302,
+      "delta_b_pp": 12.380952380952392,
+      "s3_a_rendered": 105,
+      "s3_b_rendered": 0
+    }
+  },
+  "variants": {
+    "a": {
+      "rule": "E-S3",
+      "inputs_hash": "1a94076b76dac8a275ac7ece4e019e11d5e589cd9895382b55ca8f8816f3a058",
+      "config_hash_fields": {},
+      "verdict": "FAIL",
+      "clauses": {
+        "i_authority_precision_rises": {
+          "value": 0.8148148148148148,
+          "threshold": 0.9045226130653267,
+          "pass": false,
+          "without": {
+            "k": 540,
+            "n": 597,
+            "p": 0.9045226130653267,
+            "wilson_low": 0.8782965594886072,
+            "wilson_high": 0.9255760643280178
+          },
+          "with_cv": {
+            "k": 22,
+            "n": 27,
+            "p": 0.8148148148148148,
+            "wilson_low": 0.6330131638145156,
+            "wilson_high": 0.9181929285702346
+          }
+        },
+        "ii_pooled_ni_lower_ge_-0.5pp": {
+          "value": -9.54954954954955,
+          "threshold": -0.5,
+          "pass": false,
+          "ci": {
+            "n": 1110,
+            "mean_pp": -9.54954954954955,
+            "ci_low_pp": -12.126576576576573,
+            "ci_high_pp": -6.990990990990991
+          },
+          "counts": {
+            "2wikimultihopqa_corpus": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa1": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa15": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa16": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa2": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa3": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "hotpotqa_corpus": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "longmemeval_s": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "musique_corpus": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "ruler_niah_multikey_3": {
+              "n": 105,
+              "changed": 105,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "ruler_vt": {
+              "n": 105,
+              "changed": 105,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            }
+          },
+          "missing_rows": []
+        },
+        "iii_qa_rows_present": {
+          "value": [],
+          "threshold": [],
+          "pass": true
+        },
+        "iii_qa1to3_drop_le_2pp_e21a": {
+          "value": 20.666666666666668,
+          "threshold": 2.0,
+          "pass": false,
+          "e21a": {
+            "n": 300,
+            "n_changed": 300,
+            "drop_pp": 20.666666666666668,
+            "drop_all_rows_pp": 20.666666666666668,
+            "pass": false
+          }
+        },
+        "render_variant": {
+          "value": "a",
+          "threshold": "a only if paired CI of (a) - (b) on state rows > 0",
+          "pass": null,
+          "deciding": false,
+          "ci": {
+            "n": 647,
+            "mean_pp": 20.556414219474497,
+            "ci_low_pp": 17.125193199381762,
+            "ci_high_pp": 24.049459041731065
+          }
+        }
+      },
+      "details": {
+        "slices_reported": {},
+        "render_variant": "a"
+      }
+    },
+    "b": {
+      "rule": "E-S3",
+      "inputs_hash": "12c8688571232c60c6a627d359511209e6a7df872192fa0b0558cdbc735e5563",
+      "config_hash_fields": {},
+      "verdict": "FAIL",
+      "clauses": {
+        "i_authority_precision_rises": {
+          "value": 0.8148148148148148,
+          "threshold": 0.9045226130653267,
+          "pass": false,
+          "without": {
+            "k": 540,
+            "n": 597,
+            "p": 0.9045226130653267,
+            "wilson_low": 0.8782965594886072,
+            "wilson_high": 0.9255760643280178
+          },
+          "with_cv": {
+            "k": 22,
+            "n": 27,
+            "p": 0.8148148148148148,
+            "wilson_low": 0.6330131638145156,
+            "wilson_high": 0.9181929285702346
+          }
+        },
+        "ii_pooled_ni_lower_ge_-0.5pp": {
+          "value": -21.35135135135135,
+          "threshold": -0.5,
+          "pass": false,
+          "ci": {
+            "n": 1110,
+            "mean_pp": -21.35135135135135,
+            "ci_low_pp": -23.83783783783784,
+            "ci_high_pp": -18.9009009009009
+          },
+          "counts": {
+            "2wikimultihopqa_corpus": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa1": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa15": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa16": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa2": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "babilong_qa3": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "hotpotqa_corpus": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "longmemeval_s": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "musique_corpus": {
+              "n": 100,
+              "changed": 100,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "ruler_niah_multikey_3": {
+              "n": 105,
+              "changed": 105,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            },
+            "ruler_vt": {
+              "n": 105,
+              "changed": 105,
+              "zeroed": 0,
+              "zeroed_negative": 0
+            }
+          },
+          "missing_rows": []
+        },
+        "iii_qa_rows_present": {
+          "value": [],
+          "threshold": [],
+          "pass": true
+        },
+        "iii_qa1to3_drop_le_2pp_e21a": {
+          "value": 45.333333333333336,
+          "threshold": 2.0,
+          "pass": false,
+          "e21a": {
+            "n": 300,
+            "n_changed": 300,
+            "drop_pp": 45.333333333333336,
+            "drop_all_rows_pp": 45.333333333333336,
+            "pass": false
+          }
+        },
+        "render_variant": {
+          "value": "a",
+          "threshold": "a only if paired CI of (a) - (b) on state rows > 0",
+          "pass": null,
+          "deciding": false,
+          "ci": {
+            "n": 647,
+            "mean_pp": 20.556414219474497,
+            "ci_low_pp": 17.125193199381762,
+            "ci_high_pp": 24.049459041731065
+          }
+        }
+      },
+      "details": {
+        "slices_reported": {},
+        "render_variant": "a"
+      }
+    }
+  },
+  "render_variant_suite_level_state": {
+    "ci_pp": {
+      "n": 705,
+      "mean_pp": 18.865248226950353,
+      "ci_low_pp": 15.687943262411347,
+      "ci_high_pp": 22.01418439716312
+    },
+    "would_choose": "a"
+  },
+  "slices": {},
+  "verdict": {
+    "rule": "E-S3",
+    "inputs_hash": "1a94076b76dac8a275ac7ece4e019e11d5e589cd9895382b55ca8f8816f3a058",
+    "config_hash_fields": {},
+    "verdict": "FAIL",
+    "clauses": {
+      "i_authority_precision_rises": {
+        "value": 0.8148148148148148,
+        "threshold": 0.9045226130653267,
+        "pass": false,
+        "without": {
+          "k": 540,
+          "n": 597,
+          "p": 0.9045226130653267,
+          "wilson_low": 0.8782965594886072,
+          "wilson_high": 0.9255760643280178
+        },
+        "with_cv": {
+          "k": 22,
+          "n": 27,
+          "p": 0.8148148148148148,
+          "wilson_low": 0.6330131638145156,
+          "wilson_high": 0.9181929285702346
+        }
+      },
+      "ii_pooled_ni_lower_ge_-0.5pp": {
+        "value": -9.54954954954955,
+        "threshold": -0.5,
+        "pass": false,
+        "ci": {
+          "n": 1110,
+          "mean_pp": -9.54954954954955,
+          "ci_low_pp": -12.126576576576573,
+          "ci_high_pp": -6.990990990990991
+        },
+        "counts": {
+          "2wikimultihopqa_corpus": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "babilong_qa1": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "babilong_qa15": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "babilong_qa16": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "babilong_qa2": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "babilong_qa3": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "hotpotqa_corpus": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "longmemeval_s": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "musique_corpus": {
+            "n": 100,
+            "changed": 100,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "ruler_niah_multikey_3": {
+            "n": 105,
+            "changed": 105,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          },
+          "ruler_vt": {
+            "n": 105,
+            "changed": 105,
+            "zeroed": 0,
+            "zeroed_negative": 0
+          }
+        },
+        "missing_rows": []
+      },
+      "iii_qa_rows_present": {
+        "value": [],
+        "threshold": [],
+        "pass": true
+      },
+      "iii_qa1to3_drop_le_2pp_e21a": {
+        "value": 20.666666666666668,
+        "threshold": 2.0,
+        "pass": false,
+        "e21a": {
+          "n": 300,
+          "n_changed": 300,
+          "drop_pp": 20.666666666666668,
+          "drop_all_rows_pp": 20.666666666666668,
+          "pass": false
+        }
+      },
+      "render_variant": {
+        "value": "a",
+        "threshold": "a only if paired CI of (a) - (b) on state rows > 0",
+        "pass": null,
+        "deciding": false,
+        "ci": {
+          "n": 647,
+          "mean_pp": 20.556414219474497,
+          "ci_low_pp": 17.125193199381762,
+          "ci_high_pp": 24.049459041731065
+        }
+      }
+    },
+    "details": {
+      "slices_reported": {},
+      "render_variant": "a"
+    }
+  }
+}

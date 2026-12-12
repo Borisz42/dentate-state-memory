@@ -1,0 +1,8 @@
+Code release for "Computed State, Presentation, or Task Modules? Decomposing a State Memory's Gain for Small Language Models".
+Copyright 2026 Dávid Borbély
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party material: HippoRAG (MIT License, Copyright (c) 2025 OSU Natural Language Processing),
+RULER (Apache License 2.0, Copyright (c) 2024, NVIDIA CORPORATION), BABILong (Apache License 2.0), and the ACL style
+files used to build the paper. See THIRD_PARTY_NOTICES.md for details and license texts.

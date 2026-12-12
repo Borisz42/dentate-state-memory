@@ -1,0 +1,1710 @@
+{
+  "bootstrap_resamples": 10000,
+  "d_gpu_helper": {
+    "budget_hours": 4.0,
+    "per_arm_hours": {
+      "base_llm_window": 0.821576,
+      "dense_rag": 0.748663,
+      "dentate": 1.645203,
+      "hipporag2": 5.294118,
+      "hybrid_rag": 0.767681,
+      "llm_modulo_tools": 0.785991,
+      "oracle_evidence": 0.483796
+    },
+    "per_arm_ratio_to_budget": {
+      "base_llm_window": 0.205394,
+      "dense_rag": 0.187166,
+      "dentate": 0.411301,
+      "hipporag2": 1.323529,
+      "hybrid_rag": 0.19192,
+      "llm_modulo_tools": 0.196498,
+      "oracle_evidence": 0.120949
+    },
+    "rank": 2,
+    "ratio_measured_to_budget_excluding_partial": 1.313228,
+    "ratio_measured_to_budget_including_partial": 2.636757,
+    "total_measured_hours_excluding_partial": 5.25291,
+    "total_measured_hours_including_partial": 10.547028
+  },
+  "exp_id": "EXP-66",
+  "partial_arms": {
+    "hipporag2": {
+      "excluded_from_pooled": true,
+      "expected": 1110,
+      "n": 319
+    }
+  },
+  "per_arm_suite": {
+    "base_llm_window": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.12,
+        "median_s": 2.599493,
+        "n": 100,
+        "p90_s": 3.525131,
+        "total_wall_hours": 0.073103
+      },
+      "babilong_qa1": {
+        "mean_score": 0.12,
+        "median_s": 2.28677,
+        "n": 100,
+        "p90_s": 3.788715,
+        "total_wall_hours": 0.071324
+      },
+      "babilong_qa15": {
+        "mean_score": 0.05,
+        "median_s": 2.385422,
+        "n": 100,
+        "p90_s": 4.177745,
+        "total_wall_hours": 0.071666
+      },
+      "babilong_qa16": {
+        "mean_score": 0.07,
+        "median_s": 1.963431,
+        "n": 100,
+        "p90_s": 2.794496,
+        "total_wall_hours": 0.057254
+      },
+      "babilong_qa2": {
+        "mean_score": 0.02,
+        "median_s": 2.389826,
+        "n": 100,
+        "p90_s": 3.360334,
+        "total_wall_hours": 0.067877
+      },
+      "babilong_qa3": {
+        "mean_score": 0.06,
+        "median_s": 2.33269,
+        "n": 100,
+        "p90_s": 3.420044,
+        "total_wall_hours": 0.069333
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.07,
+        "median_s": 2.77762,
+        "n": 100,
+        "p90_s": 4.389695,
+        "total_wall_hours": 0.083898
+      },
+      "longmemeval_s": {
+        "mean_score": 0.04,
+        "median_s": 2.33426,
+        "n": 100,
+        "p90_s": 4.232112,
+        "total_wall_hours": 0.074624
+      },
+      "musique_corpus": {
+        "mean_score": 0.02,
+        "median_s": 2.88006,
+        "n": 100,
+        "p90_s": 4.475763,
+        "total_wall_hours": 0.087164
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 0.314286,
+        "median_s": 2.150938,
+        "n": 105,
+        "p90_s": 4.183389,
+        "total_wall_hours": 0.076204
+      },
+      "ruler_vt": {
+        "mean_score": 0.270476,
+        "median_s": 2.445256,
+        "n": 105,
+        "p90_s": 4.546926,
+        "total_wall_hours": 0.089128
+      }
+    },
+    "dense_rag": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.39,
+        "median_s": 2.190201,
+        "n": 100,
+        "p90_s": 3.820289,
+        "total_wall_hours": 0.071554
+      },
+      "babilong_qa1": {
+        "mean_score": 0.54,
+        "median_s": 1.403868,
+        "n": 100,
+        "p90_s": 2.490219,
+        "total_wall_hours": 0.044589
+      },
+      "babilong_qa15": {
+        "mean_score": 0.08,
+        "median_s": 2.043315,
+        "n": 100,
+        "p90_s": 3.452415,
+        "total_wall_hours": 0.06009
+      },
+      "babilong_qa16": {
+        "mean_score": 0.15,
+        "median_s": 1.68352,
+        "n": 100,
+        "p90_s": 2.908818,
+        "total_wall_hours": 0.051556
+      },
+      "babilong_qa2": {
+        "mean_score": 0.07,
+        "median_s": 1.493291,
+        "n": 100,
+        "p90_s": 2.65795,
+        "total_wall_hours": 0.046288
+      },
+      "babilong_qa3": {
+        "mean_score": 0.09,
+        "median_s": 2.000939,
+        "n": 100,
+        "p90_s": 3.322674,
+        "total_wall_hours": 0.061157
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.36,
+        "median_s": 2.460903,
+        "n": 100,
+        "p90_s": 4.319005,
+        "total_wall_hours": 0.078332
+      },
+      "longmemeval_s": {
+        "mean_score": 0.29,
+        "median_s": 2.518642,
+        "n": 100,
+        "p90_s": 3.760495,
+        "total_wall_hours": 0.074133
+      },
+      "musique_corpus": {
+        "mean_score": 0.17,
+        "median_s": 2.687055,
+        "n": 100,
+        "p90_s": 4.31536,
+        "total_wall_hours": 0.083318
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 0.990476,
+        "median_s": 2.608175,
+        "n": 105,
+        "p90_s": 5.018263,
+        "total_wall_hours": 0.092105
+      },
+      "ruler_vt": {
+        "mean_score": 0.784762,
+        "median_s": 2.429938,
+        "n": 105,
+        "p90_s": 4.537149,
+        "total_wall_hours": 0.08554
+      }
+    },
+    "dentate": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.46,
+        "median_s": 4.664745,
+        "n": 100,
+        "p90_s": 8.059707,
+        "total_wall_hours": 0.258977
+      },
+      "babilong_qa1": {
+        "mean_score": 0.91,
+        "median_s": 2.200043,
+        "n": 100,
+        "p90_s": 4.121249,
+        "total_wall_hours": 0.073984
+      },
+      "babilong_qa15": {
+        "mean_score": 0.51,
+        "median_s": 3.040182,
+        "n": 100,
+        "p90_s": 4.722186,
+        "total_wall_hours": 0.100821
+      },
+      "babilong_qa16": {
+        "mean_score": 0.83,
+        "median_s": 2.111224,
+        "n": 100,
+        "p90_s": 3.707042,
+        "total_wall_hours": 0.077286
+      },
+      "babilong_qa2": {
+        "mean_score": 0.61,
+        "median_s": 2.805132,
+        "n": 100,
+        "p90_s": 5.370015,
+        "total_wall_hours": 0.092647
+      },
+      "babilong_qa3": {
+        "mean_score": 0.68,
+        "median_s": 2.736961,
+        "n": 100,
+        "p90_s": 4.34755,
+        "total_wall_hours": 0.084494
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.34,
+        "median_s": 5.810669,
+        "n": 100,
+        "p90_s": 25.362186,
+        "total_wall_hours": 0.436729
+      },
+      "longmemeval_s": {
+        "mean_score": 0.19,
+        "median_s": 3.300741,
+        "n": 100,
+        "p90_s": 5.232276,
+        "total_wall_hours": 0.13725
+      },
+      "musique_corpus": {
+        "mean_score": 0.16,
+        "median_s": 5.884816,
+        "n": 100,
+        "p90_s": 8.041108,
+        "total_wall_hours": 0.177479
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 1.0,
+        "median_s": 3.521625,
+        "n": 105,
+        "p90_s": 5.2997,
+        "total_wall_hours": 0.108161
+      },
+      "ruler_vt": {
+        "mean_score": 0.801905,
+        "median_s": 2.546294,
+        "n": 105,
+        "p90_s": 6.843279,
+        "total_wall_hours": 0.097376
+      }
+    },
+    "hipporag2": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.48,
+        "median_s": 3.274941,
+        "n": 25,
+        "p90_s": 5.814861,
+        "total_wall_hours": 0.027571
+      },
+      "babilong_qa1": {
+        "mean_score": 0.682927,
+        "median_s": 2.663944,
+        "n": 41,
+        "p90_s": 4.775022,
+        "total_wall_hours": 0.034001
+      },
+      "babilong_qa15": {
+        "mean_score": 0.08,
+        "median_s": 2.935524,
+        "n": 25,
+        "p90_s": 6.20586,
+        "total_wall_hours": 0.024008
+      },
+      "babilong_qa16": {
+        "mean_score": 0.12,
+        "median_s": 2.900816,
+        "n": 25,
+        "p90_s": 6.051795,
+        "total_wall_hours": 0.023533
+      },
+      "babilong_qa2": {
+        "mean_score": 0.04,
+        "median_s": 2.53942,
+        "n": 25,
+        "p90_s": 4.567833,
+        "total_wall_hours": 0.020823
+      },
+      "babilong_qa3": {
+        "mean_score": 0.0,
+        "median_s": 3.54596,
+        "n": 25,
+        "p90_s": 8.201199,
+        "total_wall_hours": 0.028847
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.4,
+        "median_s": 3.68645,
+        "n": 25,
+        "p90_s": 6.180806,
+        "total_wall_hours": 0.029539
+      },
+      "longmemeval_s": {
+        "mean_score": 0.5,
+        "median_s": 8.903029,
+        "n": 2,
+        "p90_s": 9.859716,
+        "total_wall_hours": 0.004946
+      },
+      "musique_corpus": {
+        "mean_score": 0.32,
+        "median_s": 4.405362,
+        "n": 25,
+        "p90_s": 7.189195,
+        "total_wall_hours": 0.034613
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 0.492958,
+        "median_s": 168.269311,
+        "n": 71,
+        "p90_s": 715.1823,
+        "total_wall_hours": 5.03561
+      },
+      "ruler_vt": {
+        "mean_score": 0.76,
+        "median_s": 3.192993,
+        "n": 30,
+        "p90_s": 4.672662,
+        "total_wall_hours": 0.030627
+      }
+    },
+    "hybrid_rag": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.34,
+        "median_s": 2.225825,
+        "n": 100,
+        "p90_s": 3.624299,
+        "total_wall_hours": 0.070428
+      },
+      "babilong_qa1": {
+        "mean_score": 0.7,
+        "median_s": 1.475981,
+        "n": 100,
+        "p90_s": 2.614618,
+        "total_wall_hours": 0.04681
+      },
+      "babilong_qa15": {
+        "mean_score": 0.14,
+        "median_s": 2.11051,
+        "n": 100,
+        "p90_s": 3.345782,
+        "total_wall_hours": 0.064402
+      },
+      "babilong_qa16": {
+        "mean_score": 0.19,
+        "median_s": 1.697212,
+        "n": 100,
+        "p90_s": 2.864257,
+        "total_wall_hours": 0.050595
+      },
+      "babilong_qa2": {
+        "mean_score": 0.06,
+        "median_s": 1.611423,
+        "n": 100,
+        "p90_s": 2.902575,
+        "total_wall_hours": 0.051444
+      },
+      "babilong_qa3": {
+        "mean_score": 0.1,
+        "median_s": 1.883936,
+        "n": 100,
+        "p90_s": 3.397029,
+        "total_wall_hours": 0.066474
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.4,
+        "median_s": 2.646757,
+        "n": 100,
+        "p90_s": 4.617566,
+        "total_wall_hours": 0.081876
+      },
+      "longmemeval_s": {
+        "mean_score": 0.34,
+        "median_s": 2.540281,
+        "n": 100,
+        "p90_s": 3.959665,
+        "total_wall_hours": 0.079715
+      },
+      "musique_corpus": {
+        "mean_score": 0.16,
+        "median_s": 3.000523,
+        "n": 100,
+        "p90_s": 4.704072,
+        "total_wall_hours": 0.08844
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 1.0,
+        "median_s": 2.520239,
+        "n": 105,
+        "p90_s": 5.325783,
+        "total_wall_hours": 0.092046
+      },
+      "ruler_vt": {
+        "mean_score": 0.386667,
+        "median_s": 2.190539,
+        "n": 105,
+        "p90_s": 4.037203,
+        "total_wall_hours": 0.07545
+      }
+    },
+    "llm_modulo_tools": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.33,
+        "median_s": 2.201163,
+        "n": 100,
+        "p90_s": 3.524224,
+        "total_wall_hours": 0.067098
+      },
+      "babilong_qa1": {
+        "mean_score": 0.73,
+        "median_s": 1.703296,
+        "n": 100,
+        "p90_s": 2.815861,
+        "total_wall_hours": 0.052619
+      },
+      "babilong_qa15": {
+        "mean_score": 0.14,
+        "median_s": 2.310643,
+        "n": 100,
+        "p90_s": 3.562662,
+        "total_wall_hours": 0.06785
+      },
+      "babilong_qa16": {
+        "mean_score": 0.19,
+        "median_s": 1.874339,
+        "n": 100,
+        "p90_s": 2.96985,
+        "total_wall_hours": 0.054394
+      },
+      "babilong_qa2": {
+        "mean_score": 0.09,
+        "median_s": 1.753131,
+        "n": 100,
+        "p90_s": 3.098035,
+        "total_wall_hours": 0.056268
+      },
+      "babilong_qa3": {
+        "mean_score": 0.13,
+        "median_s": 2.102481,
+        "n": 100,
+        "p90_s": 3.661679,
+        "total_wall_hours": 0.069795
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.4,
+        "median_s": 2.589488,
+        "n": 100,
+        "p90_s": 4.415375,
+        "total_wall_hours": 0.079777
+      },
+      "longmemeval_s": {
+        "mean_score": 0.34,
+        "median_s": 2.634594,
+        "n": 100,
+        "p90_s": 4.133565,
+        "total_wall_hours": 0.082277
+      },
+      "musique_corpus": {
+        "mean_score": 0.17,
+        "median_s": 2.976565,
+        "n": 100,
+        "p90_s": 4.757442,
+        "total_wall_hours": 0.088492
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 1.0,
+        "median_s": 2.604778,
+        "n": 105,
+        "p90_s": 5.272276,
+        "total_wall_hours": 0.091555
+      },
+      "ruler_vt": {
+        "mean_score": 0.386667,
+        "median_s": 2.239885,
+        "n": 105,
+        "p90_s": 4.046742,
+        "total_wall_hours": 0.075867
+      }
+    },
+    "oracle_evidence": {
+      "2wikimultihopqa_corpus": {
+        "mean_score": 0.52,
+        "median_s": 1.442107,
+        "n": 100,
+        "p90_s": 2.212244,
+        "total_wall_hours": 0.042347
+      },
+      "babilong_qa1": {
+        "mean_score": 0.91,
+        "median_s": 0.863742,
+        "n": 100,
+        "p90_s": 1.442975,
+        "total_wall_hours": 0.026268
+      },
+      "babilong_qa15": {
+        "mean_score": 0.3,
+        "median_s": 0.933936,
+        "n": 100,
+        "p90_s": 1.667897,
+        "total_wall_hours": 0.029354
+      },
+      "babilong_qa16": {
+        "mean_score": 0.47,
+        "median_s": 1.078251,
+        "n": 100,
+        "p90_s": 1.752,
+        "total_wall_hours": 0.034256
+      },
+      "babilong_qa2": {
+        "mean_score": 0.23,
+        "median_s": 1.11084,
+        "n": 100,
+        "p90_s": 2.300053,
+        "total_wall_hours": 0.035633
+      },
+      "babilong_qa3": {
+        "mean_score": 0.43,
+        "median_s": 1.322062,
+        "n": 100,
+        "p90_s": 2.261884,
+        "total_wall_hours": 0.04094
+      },
+      "hotpotqa_corpus": {
+        "mean_score": 0.56,
+        "median_s": 1.314383,
+        "n": 100,
+        "p90_s": 2.06986,
+        "total_wall_hours": 0.039049
+      },
+      "longmemeval_s": {
+        "mean_score": 0.385417,
+        "median_s": 1.339868,
+        "n": 96,
+        "p90_s": 2.214157,
+        "total_wall_hours": 0.041099
+      },
+      "musique_corpus": {
+        "mean_score": 0.54,
+        "median_s": 1.563733,
+        "n": 100,
+        "p90_s": 2.371337,
+        "total_wall_hours": 0.045045
+      },
+      "ruler_niah_multikey_3": {
+        "mean_score": 0.990476,
+        "median_s": 2.428706,
+        "n": 105,
+        "p90_s": 4.217418,
+        "total_wall_hours": 0.076106
+      },
+      "ruler_vt": {
+        "mean_score": 0.881905,
+        "median_s": 2.403035,
+        "n": 105,
+        "p90_s": 3.116605,
+        "total_wall_hours": 0.073698
+      }
+    }
+  },
+  "plan08_to_r_dev_deltas": {
+    "arms": {
+      "dentate": {
+        "n_common_total": 1110,
+        "per_suite": {
+          "2wikimultihopqa_corpus": {
+            "delta": 0.0,
+            "n_common": 100,
+            "plan08_mean": 0.46,
+            "r_dev_mean": 0.46
+          },
+          "babilong_qa1": {
+            "delta": 0.07,
+            "n_common": 100,
+            "plan08_mean": 0.84,
+            "r_dev_mean": 0.91
+          },
+          "babilong_qa15": {
+            "delta": 0.4,
+            "n_common": 100,
+            "plan08_mean": 0.11,
+            "r_dev_mean": 0.51
+          },
+          "babilong_qa16": {
+            "delta": 0.78,
+            "n_common": 100,
+            "plan08_mean": 0.05,
+            "r_dev_mean": 0.83
+          },
+          "babilong_qa2": {
+            "delta": 0.2,
+            "n_common": 100,
+            "plan08_mean": 0.41,
+            "r_dev_mean": 0.61
+          },
+          "babilong_qa3": {
+            "delta": 0.42,
+            "n_common": 100,
+            "plan08_mean": 0.26,
+            "r_dev_mean": 0.68
+          },
+          "hotpotqa_corpus": {
+            "delta": -0.14,
+            "n_common": 100,
+            "plan08_mean": 0.48,
+            "r_dev_mean": 0.34
+          },
+          "longmemeval_s": {
+            "delta": -0.06,
+            "n_common": 100,
+            "plan08_mean": 0.25,
+            "r_dev_mean": 0.19
+          },
+          "musique_corpus": {
+            "delta": -0.02,
+            "n_common": 100,
+            "plan08_mean": 0.18,
+            "r_dev_mean": 0.16
+          },
+          "ruler_niah_multikey_3": {
+            "delta": 0.028571,
+            "n_common": 105,
+            "plan08_mean": 0.971429,
+            "r_dev_mean": 1.0
+          },
+          "ruler_vt": {
+            "delta": 0.430476,
+            "n_common": 105,
+            "plan08_mean": 0.371429,
+            "r_dev_mean": 0.801905
+          }
+        },
+        "pooled_delta": 0.192072,
+        "pooled_plan08_mean": 0.400901,
+        "pooled_r_dev_mean": 0.592973
+      },
+      "hybrid_rag": {
+        "n_common_total": 1110,
+        "per_suite": {
+          "2wikimultihopqa_corpus": {
+            "delta": 0.01,
+            "n_common": 100,
+            "plan08_mean": 0.33,
+            "r_dev_mean": 0.34
+          },
+          "babilong_qa1": {
+            "delta": 0.34,
+            "n_common": 100,
+            "plan08_mean": 0.36,
+            "r_dev_mean": 0.7
+          },
+          "babilong_qa15": {
+            "delta": 0.0,
+            "n_common": 100,
+            "plan08_mean": 0.14,
+            "r_dev_mean": 0.14
+          },
+          "babilong_qa16": {
+            "delta": 0.11,
+            "n_common": 100,
+            "plan08_mean": 0.08,
+            "r_dev_mean": 0.19
+          },
+          "babilong_qa2": {
+            "delta": 0.03,
+            "n_common": 100,
+            "plan08_mean": 0.03,
+            "r_dev_mean": 0.06
+          },
+          "babilong_qa3": {
+            "delta": 0.06,
+            "n_common": 100,
+            "plan08_mean": 0.04,
+            "r_dev_mean": 0.1
+          },
+          "hotpotqa_corpus": {
+            "delta": -0.08,
+            "n_common": 100,
+            "plan08_mean": 0.48,
+            "r_dev_mean": 0.4
+          },
+          "longmemeval_s": {
+            "delta": 0.05,
+            "n_common": 100,
+            "plan08_mean": 0.29,
+            "r_dev_mean": 0.34
+          },
+          "musique_corpus": {
+            "delta": 0.02,
+            "n_common": 100,
+            "plan08_mean": 0.14,
+            "r_dev_mean": 0.16
+          },
+          "ruler_niah_multikey_3": {
+            "delta": 0.009524,
+            "n_common": 105,
+            "plan08_mean": 0.990476,
+            "r_dev_mean": 1.0
+          },
+          "ruler_vt": {
+            "delta": 0.11619,
+            "n_common": 105,
+            "plan08_mean": 0.270476,
+            "r_dev_mean": 0.386667
+          }
+        },
+        "pooled_delta": 0.060541,
+        "pooled_plan08_mean": 0.28955,
+        "pooled_r_dev_mean": 0.35009
+      }
+    },
+    "label": "platform change LM Studio LFM3 -> llama-server Qwen3.5-2B, G40: descriptive, never one comparison"
+  },
+  "pooled_by_arm": {
+    "base_llm_window": {
+      "mean_score": 0.106667,
+      "median_s": 2.422815,
+      "n": 1110,
+      "p90_s": 4.032651,
+      "total_wall_hours": 0.821576
+    },
+    "dense_rag": {
+      "mean_score": 0.360721,
+      "median_s": 2.154336,
+      "n": 1110,
+      "p90_s": 3.918658,
+      "total_wall_hours": 0.748663
+    },
+    "dentate": {
+      "mean_score": 0.592973,
+      "median_s": 3.367267,
+      "n": 1110,
+      "p90_s": 6.672805,
+      "total_wall_hours": 1.645203
+    },
+    "hybrid_rag": {
+      "mean_score": 0.35009,
+      "median_s": 2.187676,
+      "n": 1110,
+      "p90_s": 3.964835,
+      "total_wall_hours": 0.767681
+    },
+    "llm_modulo_tools": {
+      "mean_score": 0.358198,
+      "median_s": 2.247156,
+      "n": 1110,
+      "p90_s": 4.009239,
+      "total_wall_hours": 0.785991
+    },
+    "oracle_evidence": {
+      "mean_score": 0.569259,
+      "median_s": 1.339288,
+      "n": 1106,
+      "p90_s": 2.69144,
+      "total_wall_hours": 0.483796
+    }
+  },
+  "row_groups": {
+    "controls": {
+      "arms": {
+        "base_llm_window": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.131072,
+          "n": 405,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "dense_rag": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.477619,
+          "n": 405,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "dentate": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.49,
+          "n": 405,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "hipporag2": {
+          "excluded_from_pooled": true,
+          "macro_mean_score": 0.423239,
+          "n": 146,
+          "partial": true,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "hybrid_rag": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.475,
+          "n": 405,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "llm_modulo_tools": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.475,
+          "n": 405,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "oracle_evidence": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.652619,
+          "n": 405,
+          "suites_present": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        }
+      },
+      "comparisons": {
+        "dentate_minus_base_llm_window": {
+          "ci_high": 0.404887,
+          "ci_low": 0.314762,
+          "n_paired": 405,
+          "point_diff": 0.358929,
+          "suites_used": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        },
+        "dentate_minus_hybrid_rag": {
+          "ci_high": 0.055,
+          "ci_low": -0.025,
+          "n_paired": 405,
+          "point_diff": 0.015,
+          "suites_used": [
+            "ruler_niah_multikey_3",
+            "musique_corpus",
+            "2wikimultihopqa_corpus",
+            "hotpotqa_corpus"
+          ]
+        }
+      },
+      "suites": [
+        "ruler_niah_multikey_3",
+        "musique_corpus",
+        "2wikimultihopqa_corpus",
+        "hotpotqa_corpus"
+      ]
+    },
+    "state_natural": {
+      "arms": {
+        "base_llm_window": {
+          "excluded_from_pooled": false,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 0.133333,
+              "median_s": 2.133016,
+              "n": 15,
+              "p90_s": 3.1762,
+              "total_wall_hours": 0.009392
+            },
+            "multi-session": {
+              "mean_score": 0.0,
+              "median_s": 2.299222,
+              "n": 27,
+              "p90_s": 4.284676,
+              "total_wall_hours": 0.019925
+            },
+            "single-session-assistant": {
+              "mean_score": 0.090909,
+              "median_s": 2.149144,
+              "n": 11,
+              "p90_s": 4.276891,
+              "total_wall_hours": 0.008098
+            },
+            "single-session-preference": {
+              "mean_score": 0.0,
+              "median_s": 2.488281,
+              "n": 6,
+              "p90_s": 2.845888,
+              "total_wall_hours": 0.004159
+            },
+            "single-session-user": {
+              "mean_score": 0.0,
+              "median_s": 2.294592,
+              "n": 14,
+              "p90_s": 2.693606,
+              "total_wall_hours": 0.009631
+            },
+            "temporal-reasoning": {
+              "mean_score": 0.037037,
+              "median_s": 2.587683,
+              "n": 27,
+              "p90_s": 4.712449,
+              "total_wall_hours": 0.023419
+            }
+          },
+          "macro_mean_score": 0.04,
+          "n": 100,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        },
+        "dense_rag": {
+          "excluded_from_pooled": false,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 0.6,
+              "median_s": 2.650677,
+              "n": 15,
+              "p90_s": 4.761356,
+              "total_wall_hours": 0.012261
+            },
+            "multi-session": {
+              "mean_score": 0.333333,
+              "median_s": 2.439321,
+              "n": 27,
+              "p90_s": 4.006438,
+              "total_wall_hours": 0.020299
+            },
+            "single-session-assistant": {
+              "mean_score": 0.181818,
+              "median_s": 2.486218,
+              "n": 11,
+              "p90_s": 3.063726,
+              "total_wall_hours": 0.007721
+            },
+            "single-session-preference": {
+              "mean_score": 0.0,
+              "median_s": 2.90775,
+              "n": 6,
+              "p90_s": 3.694274,
+              "total_wall_hours": 0.004774
+            },
+            "single-session-user": {
+              "mean_score": 0.357143,
+              "median_s": 1.796004,
+              "n": 14,
+              "p90_s": 3.394557,
+              "total_wall_hours": 0.009131
+            },
+            "temporal-reasoning": {
+              "mean_score": 0.148148,
+              "median_s": 2.751741,
+              "n": 27,
+              "p90_s": 3.437064,
+              "total_wall_hours": 0.019948
+            }
+          },
+          "macro_mean_score": 0.29,
+          "n": 100,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        },
+        "dentate": {
+          "excluded_from_pooled": false,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 0.466667,
+              "median_s": 3.454036,
+              "n": 15,
+              "p90_s": 5.057421,
+              "total_wall_hours": 0.015513
+            },
+            "multi-session": {
+              "mean_score": 0.111111,
+              "median_s": 3.332436,
+              "n": 27,
+              "p90_s": 4.881676,
+              "total_wall_hours": 0.027707
+            },
+            "single-session-assistant": {
+              "mean_score": 0.181818,
+              "median_s": 3.818363,
+              "n": 11,
+              "p90_s": 4.293745,
+              "total_wall_hours": 0.011278
+            },
+            "single-session-preference": {
+              "mean_score": 0.0,
+              "median_s": 3.397688,
+              "n": 6,
+              "p90_s": 4.297937,
+              "total_wall_hours": 0.006014
+            },
+            "single-session-user": {
+              "mean_score": 0.142857,
+              "median_s": 2.936048,
+              "n": 14,
+              "p90_s": 5.402903,
+              "total_wall_hours": 0.044294
+            },
+            "temporal-reasoning": {
+              "mean_score": 0.185185,
+              "median_s": 3.390041,
+              "n": 27,
+              "p90_s": 5.654599,
+              "total_wall_hours": 0.032444
+            }
+          },
+          "macro_mean_score": 0.19,
+          "n": 100,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        },
+        "hipporag2": {
+          "excluded_from_pooled": true,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 1.0,
+              "median_s": 7.707171,
+              "n": 1,
+              "p90_s": 7.707171,
+              "total_wall_hours": 0.002141
+            },
+            "multi-session": {
+              "mean_score": 0.0,
+              "median_s": 10.098887,
+              "n": 1,
+              "p90_s": 10.098887,
+              "total_wall_hours": 0.002805
+            }
+          },
+          "macro_mean_score": 0.5,
+          "n": 2,
+          "partial": true,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        },
+        "hybrid_rag": {
+          "excluded_from_pooled": false,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 0.6,
+              "median_s": 2.640876,
+              "n": 15,
+              "p90_s": 4.033303,
+              "total_wall_hours": 0.012142
+            },
+            "multi-session": {
+              "mean_score": 0.481481,
+              "median_s": 2.763304,
+              "n": 27,
+              "p90_s": 4.609533,
+              "total_wall_hours": 0.025427
+            },
+            "single-session-assistant": {
+              "mean_score": 0.272727,
+              "median_s": 2.168025,
+              "n": 11,
+              "p90_s": 2.567833,
+              "total_wall_hours": 0.006548
+            },
+            "single-session-preference": {
+              "mean_score": 0.0,
+              "median_s": 3.10047,
+              "n": 6,
+              "p90_s": 4.133029,
+              "total_wall_hours": 0.005259
+            },
+            "single-session-user": {
+              "mean_score": 0.357143,
+              "median_s": 2.328286,
+              "n": 14,
+              "p90_s": 3.411017,
+              "total_wall_hours": 0.00947
+            },
+            "temporal-reasoning": {
+              "mean_score": 0.148148,
+              "median_s": 2.605402,
+              "n": 27,
+              "p90_s": 3.589923,
+              "total_wall_hours": 0.020868
+            }
+          },
+          "macro_mean_score": 0.34,
+          "n": 100,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        },
+        "llm_modulo_tools": {
+          "excluded_from_pooled": false,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 0.6,
+              "median_s": 2.741114,
+              "n": 15,
+              "p90_s": 4.148042,
+              "total_wall_hours": 0.011929
+            },
+            "multi-session": {
+              "mean_score": 0.481481,
+              "median_s": 2.579834,
+              "n": 27,
+              "p90_s": 4.06492,
+              "total_wall_hours": 0.024683
+            },
+            "single-session-assistant": {
+              "mean_score": 0.272727,
+              "median_s": 2.344846,
+              "n": 11,
+              "p90_s": 2.973057,
+              "total_wall_hours": 0.00705
+            },
+            "single-session-preference": {
+              "mean_score": 0.0,
+              "median_s": 3.779804,
+              "n": 6,
+              "p90_s": 4.554847,
+              "total_wall_hours": 0.006043
+            },
+            "single-session-user": {
+              "mean_score": 0.357143,
+              "median_s": 2.354824,
+              "n": 14,
+              "p90_s": 4.037514,
+              "total_wall_hours": 0.010208
+            },
+            "temporal-reasoning": {
+              "mean_score": 0.148148,
+              "median_s": 2.888053,
+              "n": 27,
+              "p90_s": 3.934194,
+              "total_wall_hours": 0.022364
+            }
+          },
+          "macro_mean_score": 0.34,
+          "n": 100,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        },
+        "oracle_evidence": {
+          "excluded_from_pooled": false,
+          "longmemeval_s_by_type": {
+            "knowledge-update": {
+              "mean_score": 0.461538,
+              "median_s": 1.426415,
+              "n": 13,
+              "p90_s": 1.882966,
+              "total_wall_hours": 0.005359
+            },
+            "multi-session": {
+              "mean_score": 0.56,
+              "median_s": 1.485483,
+              "n": 25,
+              "p90_s": 2.427353,
+              "total_wall_hours": 0.012347
+            },
+            "single-session-assistant": {
+              "mean_score": 0.272727,
+              "median_s": 1.392883,
+              "n": 11,
+              "p90_s": 2.068544,
+              "total_wall_hours": 0.004699
+            },
+            "single-session-preference": {
+              "mean_score": 0.0,
+              "median_s": 1.547478,
+              "n": 6,
+              "p90_s": 2.280867,
+              "total_wall_hours": 0.002899
+            },
+            "single-session-user": {
+              "mean_score": 0.571429,
+              "median_s": 1.054035,
+              "n": 14,
+              "p90_s": 1.252151,
+              "total_wall_hours": 0.00413
+            },
+            "temporal-reasoning": {
+              "mean_score": 0.222222,
+              "median_s": 1.470593,
+              "n": 27,
+              "p90_s": 2.210025,
+              "total_wall_hours": 0.011666
+            }
+          },
+          "macro_mean_score": 0.385417,
+          "n": 96,
+          "suites_present": [
+            "longmemeval_s"
+          ]
+        }
+      },
+      "comparisons": {
+        "dentate_minus_base_llm_window": {
+          "ci_high": 0.23,
+          "ci_low": 0.07,
+          "n_paired": 100,
+          "point_diff": 0.15,
+          "suites_used": [
+            "longmemeval_s"
+          ]
+        },
+        "dentate_minus_hybrid_rag": {
+          "ci_high": -0.06,
+          "ci_low": -0.24,
+          "n_paired": 100,
+          "point_diff": -0.15,
+          "suites_used": [
+            "longmemeval_s"
+          ]
+        }
+      },
+      "suites": [
+        "longmemeval_s"
+      ]
+    },
+    "state_synthetic": {
+      "arms": {
+        "base_llm_window": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.098413,
+          "n": 605,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "dense_rag": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.285794,
+          "n": 605,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "dentate": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.723651,
+          "n": 605,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "hipporag2": {
+          "excluded_from_pooled": true,
+          "macro_mean_score": 0.280488,
+          "n": 171,
+          "partial": true,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "hybrid_rag": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.262778,
+          "n": 605,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "llm_modulo_tools": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.277778,
+          "n": 605,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "oracle_evidence": {
+          "excluded_from_pooled": false,
+          "macro_mean_score": 0.536984,
+          "n": 605,
+          "suites_present": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        }
+      },
+      "comparisons": {
+        "dentate_minus_base_llm_window": {
+          "ci_high": 0.662222,
+          "ci_low": 0.587381,
+          "n_paired": 605,
+          "point_diff": 0.625238,
+          "suites_used": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        },
+        "dentate_minus_hybrid_rag": {
+          "ci_high": 0.501669,
+          "ci_low": 0.420079,
+          "n_paired": 605,
+          "point_diff": 0.460873,
+          "suites_used": [
+            "babilong_qa1",
+            "babilong_qa2",
+            "babilong_qa3",
+            "babilong_qa15",
+            "babilong_qa16",
+            "ruler_vt"
+          ]
+        }
+      },
+      "suites": [
+        "babilong_qa1",
+        "babilong_qa2",
+        "babilong_qa3",
+        "babilong_qa15",
+        "babilong_qa16",
+        "ruler_vt"
+      ]
+    }
+  },
+  "run_dirs": {
+    "base_llm_window": "output\\benchmark_runs\\run_20261125_020948_cal_base_llm_window",
+    "dense_rag": "output\\benchmark_runs\\run_20261125_025917_cal_dense_rag",
+    "dentate": "output\\benchmark_runs\\run_20261124_233753_cal_dentate",
+    "hipporag2": "output\\benchmark_runs\\run_20261125_034541_cal_hipporag2",
+    "hybrid_rag": "output\\benchmark_runs\\run_20261125_012215_cal_hybrid_rag",
+    "llm_modulo_tools": "output\\benchmark_runs\\run_20261125_041938_cal_llm_modulo_tools",
+    "oracle_evidence": "output\\benchmark_runs\\run_20261125_034748_cal_oracle_evidence"
+  },
+  "run_gates": {
+    "base_llm_window": {
+      "all_passed": true,
+      "exp_id": "EXP-66",
+      "failed_gates": 0,
+      "gates": [
+        {
+          "actual": 0,
+          "details": "11 cells complete",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 0,
+          "details": "1110 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 4,
+      "timestamp": "2026-11-25T02:59:09.817851",
+      "total_gates": 4
+    },
+    "dense_rag": {
+      "all_passed": true,
+      "exp_id": "EXP-66",
+      "failed_gates": 0,
+      "gates": [
+        {
+          "actual": 0,
+          "details": "11 cells complete",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 0,
+          "details": "1110 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 4,
+      "timestamp": "2026-11-25T03:45:32.235674",
+      "total_gates": 4
+    },
+    "dentate": {
+      "all_passed": false,
+      "exp_id": "EXP-66",
+      "failed_gates": 1,
+      "gates": [
+        {
+          "actual": 0,
+          "details": "11 cells complete",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 1,
+          "details": "1110 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": false,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 3,
+      "timestamp": "2026-11-25T01:21:51.779572",
+      "total_gates": 4
+    },
+    "hipporag2": {
+      "all_passed": false,
+      "exp_id": "EXP-66",
+      "failed_gates": 1,
+      "gates": [
+        {
+          "actual": 11,
+          "details": "hipporag2/ruler_niah_multikey_3: 0+30 of 105; hipporag2/ruler_vt: 30+0 of 105; hipporag2/babilong_qa1: 41+0 of 100; hipporag2/babilong_qa2: 25+0 of 100; hipporag2/babilong_qa3: 25+0 of 100; hipporag2/babilong_qa15: 25+0 of 100; hipporag2/babilong_qa16: 25+0 of 100; hipporag2/musique_corpus: 25+0 of 100; hipporag2/2wikimultihopqa_corpus: 25+0 of 100; hipporag2/hotpotqa_corpus: 25+0 of 100; hipporag2/longmemeval_s: 2+0 of 100",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": false,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 0,
+          "details": "278 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 3,
+      "timestamp": "2026-11-25T06:12:15.957092",
+      "total_gates": 4
+    },
+    "hybrid_rag": {
+      "all_passed": false,
+      "exp_id": "EXP-66",
+      "failed_gates": 1,
+      "gates": [
+        {
+          "actual": 0,
+          "details": "11 cells complete",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 1,
+          "details": "1110 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": false,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 3,
+      "timestamp": "2026-11-25T02:09:39.353769",
+      "total_gates": 4
+    },
+    "llm_modulo_tools": {
+      "all_passed": false,
+      "exp_id": "EXP-66",
+      "failed_gates": 1,
+      "gates": [
+        {
+          "actual": 0,
+          "details": "11 cells complete",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 1,
+          "details": "1110 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": false,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 3,
+      "timestamp": "2026-11-25T05:08:05.646348",
+      "total_gates": 4
+    },
+    "oracle_evidence": {
+      "all_passed": false,
+      "exp_id": "EXP-66",
+      "failed_gates": 1,
+      "gates": [
+        {
+          "actual": 1,
+          "details": "oracle_evidence/longmemeval_s: 96+0 of 100",
+          "name": "all_cells_completed",
+          "operator": "==",
+          "passed": false,
+          "threshold": 0
+        },
+        {
+          "actual": false,
+          "details": "",
+          "name": "call_error_aborts",
+          "operator": "==",
+          "passed": true,
+          "threshold": false
+        },
+        {
+          "actual": 0,
+          "details": "1106 rows of this run",
+          "name": "schema_violations",
+          "operator": "==",
+          "passed": true,
+          "threshold": 0
+        },
+        {
+          "actual": true,
+          "details": "",
+          "name": "split_hash_matches",
+          "operator": "==",
+          "passed": true,
+          "threshold": true
+        }
+      ],
+      "passed_gates": 3,
+      "timestamp": "2026-11-25T04:19:31.107915",
+      "total_gates": 4
+    }
+  },
+  "seed": 20261123,
+  "step": "3.0"
+}

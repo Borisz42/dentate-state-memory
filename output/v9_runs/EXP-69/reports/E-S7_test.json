@@ -1,0 +1,709 @@
+{
+ "arms": [
+  "dentate",
+  "hybrid_rag",
+  "base_llm_window",
+  "dense_rag",
+  "llm_modulo_tools"
+ ],
+ "judge_status": "judged",
+ "n_boot": 2000,
+ "report_only": true,
+ "seed": 20261123,
+ "split": "test",
+ "suites": {
+  "structmemeval_ledger": {
+   "arms": {
+    "base_llm_window": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "n": 8,
+     "settlement_set_match": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     }
+    },
+    "dense_rag": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "n": 8,
+     "settlement_set_match": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     }
+    },
+    "dentate": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "n": 8,
+     "settlement_set_match": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     }
+    },
+    "hybrid_rag": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "n": 8,
+     "settlement_set_match": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     }
+    },
+    "llm_modulo_tools": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "n": 8,
+     "settlement_set_match": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     }
+    }
+   },
+   "n": 8,
+   "n_cases": 8
+  },
+  "structmemeval_state": {
+   "arms": {
+    "base_llm_window": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.25,
+       0.6071
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.2857,
+        0.1429
+       ],
+       "mean": -0.0714
+      },
+      "mean": 0.4286
+     },
+     "n": 28
+    },
+    "dense_rag": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.1429,
+       0.5
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.1786,
+        0.25
+       ],
+       "mean": 0.0357
+      },
+      "mean": 0.3214
+     },
+     "n": 28
+    },
+    "dentate": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.1786,
+       0.5357
+      ],
+      "mean": 0.3571
+     },
+     "n": 28
+    },
+    "hybrid_rag": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.1071,
+       0.4286
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.1071,
+        0.3214
+       ],
+       "mean": 0.1071
+      },
+      "mean": 0.25
+     },
+     "n": 28
+    },
+    "llm_modulo_tools": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.1071,
+       0.4286
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.1071,
+        0.3214
+       ],
+       "mean": 0.1071
+      },
+      "mean": 0.25
+     },
+     "n": 28
+    }
+   },
+   "n": 28,
+   "n_cases": 28
+  },
+  "structmemeval_tree": {
+   "arms": {
+    "base_llm_window": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.7564,
+       0.8608
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.0653,
+        0.0426
+       ],
+       "mean": -0.0172
+      },
+      "mean": 0.8109
+     },
+     "n": 349
+    },
+    "dense_rag": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.7393,
+       0.8237
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.026,
+        0.054
+       ],
+       "mean": 0.0115
+      },
+      "mean": 0.7822
+     },
+     "n": 349
+    },
+    "dentate": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.7708,
+       0.8182
+      ],
+      "mean": 0.7937
+     },
+     "n": 349
+    },
+    "hybrid_rag": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.8023,
+       0.8324
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.0544,
+        0.0029
+       ],
+       "mean": -0.0258
+      },
+      "mean": 0.8195
+     },
+     "n": 349
+    },
+    "llm_modulo_tools": {
+     "contains": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "em": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0
+      },
+      "mean": 0.0
+     },
+     "judge": {
+      "ci": [
+       0.8023,
+       0.8324
+      ],
+      "dentate_minus_arm": {
+       "ci": [
+        -0.0544,
+        0.0029
+       ],
+       "mean": -0.0258
+      },
+      "mean": 0.8195
+     },
+     "n": 349
+    }
+   },
+   "n": 349,
+   "n_cases": 11
+  }
+ }
+}
